@@ -1,0 +1,279 @@
+/*
+ * Hepatic mass — differential sign registry for Evidens.
+ * Morphology signs are independent of imaging modality; US/CT/MRI signs are
+ * technique-dependent. IDs are stable ASCII; labels are display-only English.
+ * NOT FOR CLINICAL USE.
+ */
+{
+  "schema_version": 1,
+  "title": "Hepatic mass — skeleton sign registry",
+  "notes": "Skeleton bundle: all likelihood ratios are neutral placeholders.",
+  "signs": [
+    {
+      "id": "morph_cystic_fluid",
+      "label": "Cystic / fluid lesion",
+      "category": "Morphology (modality-independent)",
+      "definition": "Lesion is a simple fluid collection without a solid component.",
+      "order": 10
+    },
+    {
+      "id": "morph_septations",
+      "label": "Internal septations",
+      "category": "Morphology (modality-independent)",
+      "definition": "Internal septations are present within the lesion.",
+      "order": 20
+    },
+    {
+      "id": "morph_daughter_cysts",
+      "label": "Daughter cysts / detached membrane",
+      "category": "Morphology (modality-independent)",
+      "definition": "Daughter cysts, hydatid sand, or a detached germinal membrane are present.",
+      "order": 30
+    },
+    {
+      "id": "morph_calcification",
+      "label": "Calcification",
+      "category": "Morphology (modality-independent)",
+      "definition": "Calcification is present in the lesion wall or matrix.",
+      "order": 40
+    },
+    {
+      "id": "morph_macroscopic_fat",
+      "label": "Macroscopic fat",
+      "category": "Morphology (modality-independent)",
+      "definition": "Gross fat is present within the lesion, not merely intracellular lipid.",
+      "order": 50
+    },
+    {
+      "id": "morph_hemorrhage",
+      "label": "Intralesional hemorrhage",
+      "category": "Morphology (modality-independent)",
+      "definition": "Blood products are present within the lesion.",
+      "order": 60
+    },
+    {
+      "id": "morph_necrosis",
+      "label": "Necrosis / liquefaction",
+      "category": "Morphology (modality-independent)",
+      "definition": "Central necrosis, liquefaction, or debris is present.",
+      "order": 70
+    },
+    {
+      "id": "morph_intralesional_gas",
+      "label": "Intralesional gas",
+      "category": "Morphology (modality-independent)",
+      "definition": "Gas is present within the lesion.",
+      "order": 80
+    },
+    {
+      "id": "morph_central_scar",
+      "label": "Central scar",
+      "category": "Morphology (modality-independent)",
+      "definition": "A central scar is present.",
+      "order": 90
+    },
+    {
+      "id": "morph_capsule",
+      "label": "Enhancing capsule / pseudocapsule",
+      "category": "Morphology (modality-independent)",
+      "definition": "An enhancing rim or pseudocapsule surrounds the lesion.",
+      "order": 100
+    },
+    {
+      "id": "morph_mural_nodule",
+      "label": "Mural nodule / soft-tissue component",
+      "category": "Morphology (modality-independent)",
+      "definition": "A mural nodule or soft-tissue component projects into a cystic lesion.",
+      "order": 110
+    },
+    {
+      "id": "morph_wall_thickening",
+      "label": "Thick irregular wall",
+      "category": "Morphology (modality-independent)",
+      "definition": "The wall of a cystic or necrotic lesion is thick and irregular.",
+      "order": 120
+    },
+    {
+      "id": "morph_biliary_dilatation",
+      "label": "Upstream biliary dilatation",
+      "category": "Morphology (modality-independent)",
+      "definition": "Intrahepatic bile ducts proximal to the lesion are dilated.",
+      "order": 130
+    },
+    {
+      "id": "morph_capsular_retraction",
+      "label": "Capsular retraction",
+      "category": "Morphology (modality-independent)",
+      "definition": "The liver capsule is retracted adjacent to the lesion.",
+      "order": 140
+    },
+    {
+      "id": "morph_no_mass_effect",
+      "label": "No mass effect",
+      "category": "Morphology (modality-independent)",
+      "definition": "Lesion is geographic and does not displace vessels or distort architecture.",
+      "order": 150
+    },
+    {
+      "id": "us_hyperechoic",
+      "label": "Hyperechoic on US",
+      "category": "Ultrasound",
+      "definition": "Lesion is hyperechoic relative to liver on B-mode US.",
+      "order": 200
+    },
+    {
+      "id": "us_hypoechoic",
+      "label": "Hypoechoic on US",
+      "category": "Ultrasound",
+      "definition": "Lesion is hypoechoic relative to liver on B-mode US.",
+      "order": 210
+    },
+    {
+      "id": "us_posterior_acoustic_enhancement",
+      "label": "Posterior acoustic enhancement",
+      "category": "Ultrasound",
+      "definition": "Increased through-transmission behind the lesion on B-mode US.",
+      "order": 220
+    },
+    {
+      "id": "us_doppler_flow",
+      "label": "Internal flow on Doppler US",
+      "category": "Ultrasound",
+      "definition": "Internal flow is detected on color or power Doppler US.",
+      "order": 230
+    },
+    {
+      "id": "us_ceus_centripetal_fill_in",
+      "label": "CEUS centripetal fill-in",
+      "category": "Ultrasound",
+      "definition": "CEUS shows peripheral nodular enhancement with centripetal fill-in.",
+      "order": 240
+    },
+    {
+      "id": "us_ceus_washout",
+      "label": "CEUS washout",
+      "category": "Ultrasound",
+      "definition": "CEUS shows late-phase washout relative to surrounding liver.",
+      "order": 250
+    },
+    {
+      "id": "us_ceus_spokewheel",
+      "label": "CEUS spoke-wheel pattern",
+      "category": "Ultrasound",
+      "definition": "CEUS shows a spoke-wheel arterial vascular pattern.",
+      "order": 260
+    },
+    {
+      "id": "ct_fluid_attenuation",
+      "label": "Fluid attenuation on CT",
+      "category": "CT",
+      "definition": "Non-contrast CT attenuation is in the fluid range (0-20 HU).",
+      "order": 300
+    },
+    {
+      "id": "ct_fat_attenuation",
+      "label": "Fat attenuation on CT",
+      "category": "CT",
+      "definition": "Non-contrast CT attenuation is negative (fat density).",
+      "order": 310
+    },
+    {
+      "id": "ct_hyperdense_hemorrhage",
+      "label": "Hyperdense hemorrhage on CT",
+      "category": "CT",
+      "definition": "Non-contrast CT shows hyperdense acute hemorrhage.",
+      "order": 320
+    },
+    {
+      "id": "ct_arterial_hyperenhancement",
+      "label": "Arterial hyperenhancement on CT",
+      "category": "CT",
+      "definition": "Arterial-phase CT shows enhancement greater than liver.",
+      "order": 330
+    },
+    {
+      "id": "ct_portal_washout",
+      "label": "Portal/delayed washout on CT",
+      "category": "CT",
+      "definition": "Portal venous or delayed CT shows washout relative to liver.",
+      "order": 340
+    },
+    {
+      "id": "ct_delayed_enhancement",
+      "label": "Progressive delayed enhancement on CT",
+      "category": "CT",
+      "definition": "Enhancement persists or increases on delayed CT phases.",
+      "order": 350
+    },
+    {
+      "id": "ct_target_sign",
+      "label": "Target sign on CT",
+      "category": "CT",
+      "definition": "CT shows a peripheral enhancing rim with central low attenuation.",
+      "order": 360
+    },
+    {
+      "id": "mr_t2_marked_hyperintense",
+      "label": "Marked T2 hyperintensity",
+      "category": "MRI",
+      "definition": "Lesion is markedly hyperintense on T2-weighted MRI (lightbulb sign).",
+      "order": 400
+    },
+    {
+      "id": "mr_t1_hyperintense",
+      "label": "T1 hyperintensity",
+      "category": "MRI",
+      "definition": "Lesion is hyperintense on T1-weighted MRI relative to liver.",
+      "order": 410
+    },
+    {
+      "id": "mr_diffusion_restriction",
+      "label": "Diffusion restriction",
+      "category": "MRI",
+      "definition": "High b-value DWI hyperintensity with corresponding low ADC.",
+      "order": 420
+    },
+    {
+      "id": "mr_arterial_hyperenhancement",
+      "label": "Arterial hyperenhancement on MRI",
+      "category": "MRI",
+      "definition": "Arterial-phase MRI shows enhancement greater than liver.",
+      "order": 430
+    },
+    {
+      "id": "mr_washout",
+      "label": "Washout on MRI",
+      "category": "MRI",
+      "definition": "Portal venous or delayed MRI shows washout relative to liver.",
+      "order": 440
+    },
+    {
+      "id": "mr_hbp_hypointense",
+      "label": "Hepatobiliary phase hypointensity",
+      "category": "MRI",
+      "definition": "Lesion is hypointense relative to liver on hepatobiliary-phase MRI.",
+      "order": 450
+    },
+    {
+      "id": "mr_hbp_isohyperintense",
+      "label": "Hepatobiliary phase iso/hyperintensity",
+      "category": "MRI",
+      "definition": "Lesion is iso- or hyperintense relative to liver on hepatobiliary-phase MRI.",
+      "order": 460
+    },
+    {
+      "id": "mr_opposed_phase_drop",
+      "label": "Opposed-phase signal drop",
+      "category": "MRI",
+      "definition": "Signal drops on opposed-phase compared with in-phase GRE MRI.",
+      "order": 470
+    },
+    {
+      "id": "mr_progressive_fill_in",
+      "label": "MRI progressive centripetal fill-in",
+      "category": "MRI",
+      "definition": "MRI shows peripheral nodular enhancement with progressive centripetal fill-in.",
+      "order": 480
+    }
+  ]
+}

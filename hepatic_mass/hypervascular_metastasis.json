@@ -1,0 +1,129 @@
+/**
+ * Hypervascular metastasis (NET / melanoma / renal) (hypervascular_metastasis) — imaging sign likelihood ratios.
+ * Citations are // comments beside the values they justify.
+ * Prior: Grouped hypervascular metastases; less frequent than colorectal metastases but important mimics of hemangioma/HCC.
+ * NOT FOR CLINICAL USE.
+ */
+{
+  "schema_version": 1,
+  "id": "hypervascular_metastasis",
+  "name": "Hypervascular metastasis (NET / melanoma / renal)",
+  "prior_prob": 0.05,
+  "lr_reference": "CEUS and MRI cohorts of hypervascular metastases (PMID 12811698; PMID 42163168).",
+  "signs": {
+    // morph_cystic_fluid — Lesion is a simple fluid collection without a solid component.
+    // Derived: hypervascular metastases are solid lesions.
+    "morph_cystic_fluid": {"lr_pos": 0.1, "lr_neg": 1.8, "source": "PMID 42163168", "definition": "Lesion is a simple fluid collection without a solid component."},
+    // morph_septations — Internal septations are present within the lesion.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "morph_septations": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Internal septations are present within the lesion."},
+    // morph_daughter_cysts — Daughter cysts, hydatid sand, or a detached germinal membrane are present.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "morph_daughter_cysts": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Daughter cysts, hydatid sand, or a detached germinal membrane are present."},
+    // morph_calcification — Calcification is present in the lesion wall or matrix.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "morph_calcification": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Calcification is present in the lesion wall or matrix."},
+    // morph_macroscopic_fat — Gross fat is present within the lesion, not merely intracellular lipid.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "morph_macroscopic_fat": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Gross fat is present within the lesion, not merely intracellular lipid."},
+    // morph_hemorrhage — Blood products are present within the lesion.
+    // Derived: melanoma and renal metastases may hemorrhage.
+    "morph_hemorrhage": {"lr_pos": 3.0, "lr_neg": 0.5, "source": "PMID 42163168", "definition": "Blood products are present within the lesion."},
+    // morph_necrosis — Central necrosis, liquefaction, or debris is present.
+    // Derived: hemorrhage and necrosis can occur in hypervascular metastases.
+    "morph_necrosis": {"lr_pos": 2.0, "lr_neg": 0.7, "source": "PMID 42163168", "definition": "Central necrosis, liquefaction, or debris is present."},
+    // morph_intralesional_gas — Gas is present within the lesion.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "morph_intralesional_gas": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Gas is present within the lesion."},
+    // morph_central_scar — A central scar is present.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "morph_central_scar": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "A central scar is present."},
+    // morph_capsule — An enhancing rim or pseudocapsule surrounds the lesion.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "morph_capsule": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "An enhancing rim or pseudocapsule surrounds the lesion."},
+    // morph_mural_nodule — A mural nodule or soft-tissue component projects into a cystic lesion.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "morph_mural_nodule": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "A mural nodule or soft-tissue component projects into a cystic lesion."},
+    // morph_wall_thickening — The wall of a cystic or necrotic lesion is thick and irregular.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "morph_wall_thickening": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "The wall of a cystic or necrotic lesion is thick and irregular."},
+    // morph_biliary_dilatation — Intrahepatic bile ducts proximal to the lesion are dilated.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "morph_biliary_dilatation": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Intrahepatic bile ducts proximal to the lesion are dilated."},
+    // morph_capsular_retraction — The liver capsule is retracted adjacent to the lesion.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "morph_capsular_retraction": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "The liver capsule is retracted adjacent to the lesion."},
+    // morph_no_mass_effect — Lesion is geographic and does not displace vessels or distort architecture.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "morph_no_mass_effect": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Lesion is geographic and does not displace vessels or distort architecture."},
+    // us_hyperechoic — Lesion is hyperechoic relative to liver on B-mode US.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "us_hyperechoic": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Lesion is hyperechoic relative to liver on B-mode US."},
+    // us_hypoechoic — Lesion is hypoechoic relative to liver on B-mode US.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "us_hypoechoic": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Lesion is hypoechoic relative to liver on B-mode US."},
+    // us_posterior_acoustic_enhancement — Increased through-transmission behind the lesion on B-mode US.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "us_posterior_acoustic_enhancement": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Increased through-transmission behind the lesion on B-mode US."},
+    // us_doppler_flow — Internal flow is detected on color or power Doppler US.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "us_doppler_flow": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Internal flow is detected on color or power Doppler US."},
+    // us_ceus_centripetal_fill_in — CEUS shows peripheral nodular enhancement with centripetal fill-in.
+    // Derived: hemangioma-like metastases mimic hemangioma, but true progressive centripetal fill-in favors benign hemangioma.
+    "us_ceus_centripetal_fill_in": {"lr_pos": 0.1, "lr_neg": 2.0, "source": "PMID 42163168", "definition": "CEUS shows peripheral nodular enhancement with centripetal fill-in."},
+    // us_ceus_washout — CEUS shows late-phase washout relative to surrounding liver.
+    // All 27 metastases in the cited CEUS series showed little/no portal-venous and delayed enhancement.
+    "us_ceus_washout": {"lr_pos": 10, "lr_neg": 0.2, "source": "PMID 12811698; PMID 42163168", "definition": "CEUS shows late-phase washout relative to surrounding liver."},
+    // us_ceus_spokewheel — CEUS shows a spoke-wheel arterial vascular pattern.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "us_ceus_spokewheel": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "CEUS shows a spoke-wheel arterial vascular pattern."},
+    // ct_fluid_attenuation — Non-contrast CT attenuation is in the fluid range (0-20 HU).
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "ct_fluid_attenuation": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Non-contrast CT attenuation is in the fluid range (0-20 HU)."},
+    // ct_fat_attenuation — Non-contrast CT attenuation is negative (fat density).
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "ct_fat_attenuation": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Non-contrast CT attenuation is negative (fat density)."},
+    // ct_hyperdense_hemorrhage — Non-contrast CT shows hyperdense acute hemorrhage.
+    // Derived: hemorrhagic metastases can be hyperdense.
+    "ct_hyperdense_hemorrhage": {"lr_pos": 3.0, "lr_neg": 0.5, "source": "PMID 42163168", "definition": "Non-contrast CT shows hyperdense acute hemorrhage."},
+    // ct_arterial_hyperenhancement — Arterial-phase CT shows enhancement greater than liver.
+    // Derived: hypervascular metastases show arterial enhancement but wash out on portal/delayed phases.
+    "ct_arterial_hyperenhancement": {"lr_pos": 6.0, "lr_neg": 0.3, "source": "PMID 12811698; PMID 42163168", "definition": "Arterial-phase CT shows enhancement greater than liver."},
+    // ct_portal_washout — Portal venous or delayed CT shows washout relative to liver.
+    // All 27 metastases showed little/no portal-venous and delayed enhancement on CEUS; CT magnitude derived.
+    "ct_portal_washout": {"lr_pos": 8.0, "lr_neg": 0.25, "source": "PMID 12811698", "definition": "Portal venous or delayed CT shows washout relative to liver."},
+    // ct_delayed_enhancement — Enhancement persists or increases on delayed CT phases.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "ct_delayed_enhancement": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Enhancement persists or increases on delayed CT phases."},
+    // ct_target_sign — CT shows a peripheral enhancing rim with central low attenuation.
+    // Derived: target-like peripheral enhancement can occur.
+    "ct_target_sign": {"lr_pos": 3.0, "lr_neg": 0.7, "source": "PMID 42163168", "definition": "CT shows a peripheral enhancing rim with central low attenuation."},
+    // mr_t2_marked_hyperintense — Lesion is markedly hyperintense on T2-weighted MRI (lightbulb sign).
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "mr_t2_marked_hyperintense": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Lesion is markedly hyperintense on T2-weighted MRI (lightbulb sign)."},
+    // mr_t1_hyperintense — Lesion is hyperintense on T1-weighted MRI relative to liver.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "mr_t1_hyperintense": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Lesion is hyperintense on T1-weighted MRI relative to liver."},
+    // mr_diffusion_restriction — High b-value DWI hyperintensity with corresponding low ADC.
+    // Derived: hypervascular metastases typically restrict diffusion.
+    "mr_diffusion_restriction": {"lr_pos": 5.0, "lr_neg": 0.3, "source": "PMID 42163168", "definition": "High b-value DWI hyperintensity with corresponding low ADC."},
+    // mr_arterial_hyperenhancement — Arterial-phase MRI shows enhancement greater than liver.
+    // Derived from hypervascular metastasis vascular patterns.
+    "mr_arterial_hyperenhancement": {"lr_pos": 6.0, "lr_neg": 0.3, "source": "PMID 12811698; PMID 42163168", "definition": "Arterial-phase MRI shows enhancement greater than liver."},
+    // mr_washout — Portal venous or delayed MRI shows washout relative to liver.
+    // Derived from portal/delayed washout descriptions.
+    "mr_washout": {"lr_pos": 8.0, "lr_neg": 0.25, "source": "PMID 12811698; PMID 42163168", "definition": "Portal venous or delayed MRI shows washout relative to liver."},
+    // mr_hbp_hypointense — Lesion is hypointense relative to liver on hepatobiliary-phase MRI.
+    // Derived: metastases lack hepatocytes and are hypointense on HBP.
+    "mr_hbp_hypointense": {"lr_pos": 8.0, "lr_neg": 0.2, "source": "PMID 42163168", "definition": "Lesion is hypointense relative to liver on hepatobiliary-phase MRI."},
+    // mr_hbp_isohyperintense — Lesion is iso- or hyperintense relative to liver on hepatobiliary-phase MRI.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "mr_hbp_isohyperintense": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Lesion is iso- or hyperintense relative to liver on hepatobiliary-phase MRI."},
+    // mr_opposed_phase_drop — Signal drops on opposed-phase compared with in-phase GRE MRI.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "mr_opposed_phase_drop": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Signal drops on opposed-phase compared with in-phase GRE MRI."},
+    // mr_progressive_fill_in — MRI shows peripheral nodular enhancement with progressive centripetal fill-in.
+    // Hemangioma-like metastases are a known mimic, but true progressive fill-in favors benign hemangioma.
+    "mr_progressive_fill_in": {"lr_pos": 0.1, "lr_neg": 2.0, "source": "PMID 42163168", "definition": "MRI shows peripheral nodular enhancement with progressive centripetal fill-in."}
+  }
+}

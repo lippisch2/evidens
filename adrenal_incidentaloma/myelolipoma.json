@@ -1,0 +1,52 @@
+/**
+ * Adrenal myelolipoma (myelolipoma) — imaging sign likelihood ratios.
+ * Citations are // comments beside the values they justify.
+ * Prior: adrenal myelolipoma is an uncommon benign incidentaloma
+ * (working weight; no single prevalence source located).
+ * NOT FOR CLINICAL USE.
+ */
+{
+  "schema_version": 1,
+  "id": "myelolipoma",
+  "name": "Adrenal myelolipoma",
+  "prior_prob": 0.15,
+  "lr_reference": "Comparator cohorts of the cited studies; not a single common reference.",
+  "signs": {
+    // nc_ct_lt_10hu — Unenhanced CT attenuation below 10 HU.
+    // Derived: myelolipoma contains macroscopic fat and is often low attenuation.
+    "nc_ct_lt_10hu": {"lr_pos": 2.5, "lr_neg": 0.6, "source": "general radiology review (derived)", "definition": "Unenhanced CT attenuation of the adrenal lesion is below 10 Hounsfield units (lipid-rich attenuation)."},
+    // ct_rapid_washout — Absolute washout >50% on delayed CT.
+    // Derived: washout behaviour of myelolipoma is not well characterised; neutral.
+    "ct_rapid_washout": {"lr_pos": 1.0, "lr_neg": 1.0, "source": "assumption: no discriminative evidence located; neutral LR", "definition": "Absolute washout >50% (or relative washout >40%) on delayed contrast-enhanced CT, typical of adenoma."},
+    // nc_ct_hyperdense_hemorrhage — Markedly high attenuation (>60 HU) on non-contrast CT.
+    // Derived: myelolipoma is fat attenuation, not acutely hyperdense blood.
+    "nc_ct_hyperdense_hemorrhage": {"lr_pos": 0.05, "lr_neg": 1.1, "source": "general radiology review (derived)", "definition": "Unenhanced CT attenuation is markedly high (about >60 HU), consistent with acute blood."},
+    // cystic_fluid_attenuation — Water-density attenuation with no solid component.
+    // Derived: myelolipoma is fat/soft tissue, not simple water-density fluid.
+    "cystic_fluid_attenuation": {"lr_pos": 0.05, "lr_neg": 1.2, "source": "general radiology review (derived)", "definition": "Lesion attenuation is at water density (about 0-20 HU) with no enhancing solid component."},
+    // size_gt_4cm — Largest diameter exceeds 4 cm.
+    // Derived: myelolipomas can be large; weak positive association.
+    "size_gt_4cm": {"lr_pos": 1.5, "lr_neg": 0.8, "source": "general radiology review (derived)", "definition": "Largest adrenal lesion diameter exceeds 4 cm."},
+    // morph_heterogeneous — Heterogeneous attenuation / necrosis.
+    // Derived: fat plus soft tissue can look heterogeneous; neutral.
+    "morph_heterogeneous": {"lr_pos": 1.0, "lr_neg": 1.0, "source": "assumption: no discriminative evidence located; neutral LR", "definition": "Lesion shows heterogeneous attenuation, necrosis, or cystic/necrotic areas."},
+    // morph_calcification — Calcification within the lesion.
+    // Derived: not a defining feature; neutral.
+    "morph_calcification": {"lr_pos": 1.0, "lr_neg": 1.0, "source": "assumption: no discriminative evidence located; neutral LR", "definition": "Calcification is present within the adrenal lesion."},
+    // bilateral — Adrenal lesions on both sides.
+    // Derived: myelolipomas are usually unilateral.
+    "bilateral": {"lr_pos": 0.30, "lr_neg": 1.3, "source": "general radiology review (derived)", "definition": "Adrenal lesions are present on both sides."},
+    // bilateral_multiple_nodules — Bilateral multiple small nodules.
+    // Derived: myelolipomas are usually a solitary unilateral mass.
+    "bilateral_multiple_nodules": {"lr_pos": 0.10, "lr_neg": 1.4, "source": "general radiology review (derived)", "definition": "Both adrenals are enlarged with multiple small nodules (hyperplasia pattern), rather than a single dominant mass."},
+    // local_invasion — Infiltration of adjacent organs or vessels.
+    // Derived: myelolipomas are benign and non-invasive.
+    "local_invasion": {"lr_pos": 0.05, "lr_neg": 2.0, "source": "general radiology review (derived)", "definition": "Lesion infiltrates adjacent organs or vessels (locally invasive)."},
+    // morph_smooth_well_circumscribed — Smooth, well-defined borders.
+    // Derived: myelolipomas are typically well-circumscribed.
+    "morph_smooth_well_circumscribed": {"lr_pos": 2.5, "lr_neg": 0.6, "source": "general radiology review (derived)", "definition": "Lesion has smooth, well-defined borders."},
+    // fat_within_lesion — Gross fat within the lesion.
+    // Derived: macroscopic fat within an adrenal lesion is essentially diagnostic of myelolipoma.
+    "fat_within_lesion": {"lr_pos": 50, "lr_neg": 0.05, "source": "general radiology review (derived)", "definition": "Gross fat (negative HU) is present within the adrenal lesion (adrenal myelolipoma pattern)."}
+  }
+}

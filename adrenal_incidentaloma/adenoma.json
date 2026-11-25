@@ -1,0 +1,54 @@
+/**
+ * Adrenal adenoma (adenoma) — imaging sign likelihood ratios.
+ * Citations are // comments beside the values they justify.
+ * Prior: adrenal adenoma is the most common adrenal incidentaloma in adults
+ * (working weight; no single prevalence source located).
+ * NOT FOR CLINICAL USE.
+ */
+{
+  "schema_version": 1,
+  "id": "adenoma",
+  "name": "Adrenal adenoma",
+  "prior_prob": 0.55,
+  "lr_reference": "Comparator cohorts of the cited studies; not a single common reference.",
+  "signs": {
+    // nc_ct_lt_10hu — Unenhanced CT attenuation below 10 HU (lipid-rich attenuation).
+    // Derived: lipid-rich adenomas characteristically measure <10 HU on non-contrast CT.
+    // No pooled sign-level sens/spec located; high-specificity conservative value used.
+    "nc_ct_lt_10hu": {"lr_pos": 12, "lr_neg": 0.15, "source": "general radiology review (derived)", "definition": "Unenhanced CT attenuation of the adrenal lesion is below 10 Hounsfield units (lipid-rich attenuation)."},
+    // ct_rapid_washout — Absolute washout >50% (or relative washout >40%) on delayed CT.
+    // Derived: adenomas show rapid washout on contrast CT; malignancies wash out slowly.
+    // No pooled sign-level sens/spec located; conservative high-specificity value used.
+    "ct_rapid_washout": {"lr_pos": 10, "lr_neg": 0.12, "source": "general radiology review (derived)", "definition": "Absolute washout >50% (or relative washout >40%) on delayed contrast-enhanced CT, typical of adenoma."},
+    // nc_ct_hyperdense_hemorrhage — Markedly high attenuation (>60 HU) on non-contrast CT.
+    // Derived: adenomas are lipid-rich/low attenuation, not acutely hyperdense.
+    "nc_ct_hyperdense_hemorrhage": {"lr_pos": 0.10, "lr_neg": 1.1, "source": "general radiology review (derived)", "definition": "Unenhanced CT attenuation is markedly high (about >60 HU), consistent with acute blood."},
+    // cystic_fluid_attenuation — Water-density attenuation with no solid component.
+    // Derived: adenomas are solid soft-tissue attenuations, not simple water-density cysts.
+    "cystic_fluid_attenuation": {"lr_pos": 0.10, "lr_neg": 1.2, "source": "general radiology review (derived)", "definition": "Lesion attenuation is at water density (about 0-20 HU) with no enhancing solid component."},
+    // size_gt_4cm — Largest adrenal lesion diameter exceeds 4 cm.
+    // Derived: adenomas are usually smaller than 4 cm; size alone is not discriminative.
+    "size_gt_4cm": {"lr_pos": 0.30, "lr_neg": 1.5, "source": "general radiology review (derived)", "definition": "Largest adrenal lesion diameter exceeds 4 cm."},
+    // morph_heterogeneous — Heterogeneous attenuation, necrosis, or cystic/necrotic areas.
+    // Derived: adenomas are usually homogeneous; heterogeneity argues against adenoma.
+    "morph_heterogeneous": {"lr_pos": 0.25, "lr_neg": 1.6, "source": "general radiology review (derived)", "definition": "Lesion shows heterogeneous attenuation, necrosis, or cystic/necrotic areas."},
+    // morph_calcification — Calcification within the adrenal lesion.
+    // Derived: calcification is uncommon in adenoma; weak inverse association.
+    "morph_calcification": {"lr_pos": 0.50, "lr_neg": 1.2, "source": "general radiology review (derived)", "definition": "Calcification is present within the adrenal lesion."},
+    // bilateral — Adrenal lesions present on both sides.
+    // Derived: adenomas are usually unilateral; bilaterality argues against adenoma.
+    "bilateral": {"lr_pos": 0.25, "lr_neg": 1.4, "source": "general radiology review (derived)", "definition": "Adrenal lesions are present on both sides."},
+    // bilateral_multiple_nodules — Bilateral multiple small nodules.
+    // Derived: adenomas are usually a solitary unilateral nodule.
+    "bilateral_multiple_nodules": {"lr_pos": 0.20, "lr_neg": 1.3, "source": "general radiology review (derived)", "definition": "Both adrenals are enlarged with multiple small nodules (hyperplasia pattern), rather than a single dominant mass."},
+    // local_invasion — Lesion infiltrates adjacent organs or vessels.
+    // Derived: adenomas are benign and non-invasive; invasion strongly argues against adenoma.
+    "local_invasion": {"lr_pos": 0.05, "lr_neg": 2.0, "source": "general radiology review (derived)", "definition": "Lesion infiltrates adjacent organs or vessels (locally invasive)."},
+    // morph_smooth_well_circumscribed — Smooth, well-defined borders.
+    // Derived: adenomas are typically well-circumscribed; supports adenoma.
+    "morph_smooth_well_circumscribed": {"lr_pos": 2.5, "lr_neg": 0.5, "source": "general radiology review (derived)", "definition": "Lesion has smooth, well-defined borders."},
+    // fat_within_lesion — Gross fat (negative HU) within the adrenal lesion.
+    // Derived: adenomas contain microscopic (intracellular) lipid, not macroscopic fat.
+    "fat_within_lesion": {"lr_pos": 0.10, "lr_neg": 1.2, "source": "general radiology review (derived)", "definition": "Gross fat (negative HU) is present within the adrenal lesion (adrenal myelolipoma pattern)."}
+  }
+}

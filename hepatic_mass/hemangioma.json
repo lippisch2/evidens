@@ -1,0 +1,131 @@
+/**
+ * Cavernous hemangioma (hemangioma) — imaging sign likelihood ratios.
+ * Citations are // comments beside the values they justify.
+ * Prior: Most common benign solid liver tumor (PMID 31752038; PMID 14730031).
+ * NOT FOR CLINICAL USE.
+ */
+{
+  "schema_version": 1,
+  "id": "hemangioma",
+  "name": "Cavernous hemangioma",
+  "prior_prob": 0.14,
+  "lr_reference": "CEUS/CT/MRI reference cohorts in PMID 26649337 and typical-pattern cohorts.",
+  "signs": {
+    // morph_cystic_fluid — Lesion is a simple fluid collection without a solid component.
+    // Derived: hemangioma is a solid vascular lesion, not a simple fluid collection.
+    "morph_cystic_fluid": {"lr_pos": 0.08, "lr_neg": 2.0, "source": "PMID 11511877; PMID 26649337", "definition": "Lesion is a simple fluid collection without a solid component."},
+    // morph_septations — Internal septations are present within the lesion.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "morph_septations": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Internal septations are present within the lesion."},
+    // morph_daughter_cysts — Daughter cysts, hydatid sand, or a detached germinal membrane are present.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "morph_daughter_cysts": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Daughter cysts, hydatid sand, or a detached germinal membrane are present."},
+    // morph_calcification — Calcification is present in the lesion wall or matrix.
+    // Derived: phlebolith-like calcification is uncommon but possible.
+    "morph_calcification": {"lr_pos": 0.3, "lr_neg": 1.2, "source": "PMID 26649337", "definition": "Calcification is present in the lesion wall or matrix."},
+    // morph_macroscopic_fat — Gross fat is present within the lesion, not merely intracellular lipid.
+    // Derived: hemangioma is not a fat-containing tumor.
+    "morph_macroscopic_fat": {"lr_pos": 0.1, "lr_neg": 1.8, "source": "PMID 32318848", "definition": "Gross fat is present within the lesion, not merely intracellular lipid."},
+    // morph_hemorrhage — Blood products are present within the lesion.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "morph_hemorrhage": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Blood products are present within the lesion."},
+    // morph_necrosis — Central necrosis, liquefaction, or debris is present.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "morph_necrosis": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Central necrosis, liquefaction, or debris is present."},
+    // morph_intralesional_gas — Gas is present within the lesion.
+    // Derived: gas is not a feature of hemangioma.
+    "morph_intralesional_gas": {"lr_pos": 0.02, "lr_neg": 1.1, "source": "general imaging review (derived)", "definition": "Gas is present within the lesion."},
+    // morph_central_scar — A central scar is present.
+    // Derived: hemangioma shows centripetal fill-in, not a true central scar.
+    "morph_central_scar": {"lr_pos": 0.3, "lr_neg": 1.2, "source": "PMID 26649337", "definition": "A central scar is present."},
+    // morph_capsule — An enhancing rim or pseudocapsule surrounds the lesion.
+    // Derived: hemangioma lacks a true enhancing capsule.
+    "morph_capsule": {"lr_pos": 0.1, "lr_neg": 1.5, "source": "PMID 26649337", "definition": "An enhancing rim or pseudocapsule surrounds the lesion."},
+    // morph_mural_nodule — A mural nodule or soft-tissue component projects into a cystic lesion.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "morph_mural_nodule": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "A mural nodule or soft-tissue component projects into a cystic lesion."},
+    // morph_wall_thickening — The wall of a cystic or necrotic lesion is thick and irregular.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "morph_wall_thickening": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "The wall of a cystic or necrotic lesion is thick and irregular."},
+    // morph_biliary_dilatation — Intrahepatic bile ducts proximal to the lesion are dilated.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "morph_biliary_dilatation": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Intrahepatic bile ducts proximal to the lesion are dilated."},
+    // morph_capsular_retraction — The liver capsule is retracted adjacent to the lesion.
+    // Derived: hemangioma does not typically retract the capsule.
+    "morph_capsular_retraction": {"lr_pos": 0.1, "lr_neg": 1.5, "source": "PMID 26649337", "definition": "The liver capsule is retracted adjacent to the lesion."},
+    // morph_no_mass_effect — Lesion is geographic and does not displace vessels or distort architecture.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "morph_no_mass_effect": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Lesion is geographic and does not displace vessels or distort architecture."},
+    // us_hyperechoic — Lesion is hyperechoic relative to liver on B-mode US.
+    // Derived: hyperechogenicity is typical of hemangioma but not specific.
+    "us_hyperechoic": {"lr_pos": 4.0, "lr_neg": 0.35, "source": "PMID 11511877; PMID 15602218", "definition": "Lesion is hyperechoic relative to liver on B-mode US."},
+    // us_hypoechoic — Lesion is hypoechoic relative to liver on B-mode US.
+    // Derived: typical hemangioma is hyperechoic.
+    "us_hypoechoic": {"lr_pos": 0.25, "lr_neg": 1.8, "source": "PMID 11511877", "definition": "Lesion is hypoechoic relative to liver on B-mode US."},
+    // us_posterior_acoustic_enhancement — Increased through-transmission behind the lesion on B-mode US.
+    // Derived: solid hemangioma does not show marked posterior enhancement.
+    "us_posterior_acoustic_enhancement": {"lr_pos": 0.2, "lr_neg": 1.3, "source": "PMID 11511877", "definition": "Increased through-transmission behind the lesion on B-mode US."},
+    // us_doppler_flow — Internal flow is detected on color or power Doppler US.
+    // Derived: hemangioma may show flow, but typically less than malignant lesions on Doppler.
+    "us_doppler_flow": {"lr_pos": 0.5, "lr_neg": 1.5, "source": "PMID 35552066", "definition": "Internal flow is detected on color or power Doppler US."},
+    // us_ceus_centripetal_fill_in — CEUS shows peripheral nodular enhancement with centripetal fill-in.
+    // CEUS typical hemangioma pattern: sens 90.4%, spec 98.8%.
+    // LR+ 0.904/0.012 = 75.33; LR- 0.096/0.988 = 0.097.
+    "us_ceus_centripetal_fill_in": {"lr_pos": 75.33, "lr_neg": 0.097, "source": "PMID 26649337", "definition": "CEUS shows peripheral nodular enhancement with centripetal fill-in."},
+    // us_ceus_washout — CEUS shows late-phase washout relative to surrounding liver.
+    // Derived: typical hemangioma remains hyperenhanced on late CEUS.
+    "us_ceus_washout": {"lr_pos": 0.1, "lr_neg": 2.0, "source": "PMID 26649337", "definition": "CEUS shows late-phase washout relative to surrounding liver."},
+    // us_ceus_spokewheel — CEUS shows a spoke-wheel arterial vascular pattern.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "us_ceus_spokewheel": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "CEUS shows a spoke-wheel arterial vascular pattern."},
+    // ct_fluid_attenuation — Non-contrast CT attenuation is in the fluid range (0-20 HU).
+    // Derived: hemangioma is soft-tissue attenuation.
+    "ct_fluid_attenuation": {"lr_pos": 0.05, "lr_neg": 2.0, "source": "PMID 26649337", "definition": "Non-contrast CT attenuation is in the fluid range (0-20 HU)."},
+    // ct_fat_attenuation — Non-contrast CT attenuation is negative (fat density).
+    // Derived: hemangioma is not fat-density.
+    "ct_fat_attenuation": {"lr_pos": 0.05, "lr_neg": 2.0, "source": "PMID 32318848", "definition": "Non-contrast CT attenuation is negative (fat density)."},
+    // ct_hyperdense_hemorrhage — Non-contrast CT shows hyperdense acute hemorrhage.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "ct_hyperdense_hemorrhage": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Non-contrast CT shows hyperdense acute hemorrhage."},
+    // ct_arterial_hyperenhancement — Arterial-phase CT shows enhancement greater than liver.
+    // Derived: peripheral nodular arterial enhancement is typical of hemangioma.
+    "ct_arterial_hyperenhancement": {"lr_pos": 2.0, "lr_neg": 0.6, "source": "PMID 26649337", "definition": "Arterial-phase CT shows enhancement greater than liver."},
+    // ct_portal_washout — Portal venous or delayed CT shows washout relative to liver.
+    // Derived: hemangioma remains hyperenhanced/fills in on delayed imaging.
+    "ct_portal_washout": {"lr_pos": 0.1, "lr_neg": 2.0, "source": "PMID 26649337", "definition": "Portal venous or delayed CT shows washout relative to liver."},
+    // ct_delayed_enhancement — Enhancement persists or increases on delayed CT phases.
+    // Derived: progressive centripetal fill-in is the classic hemangioma pattern.
+    "ct_delayed_enhancement": {"lr_pos": 6.0, "lr_neg": 0.25, "source": "PMID 26649337; PMID 11511877", "definition": "Enhancement persists or increases on delayed CT phases."},
+    // ct_target_sign — CT shows a peripheral enhancing rim with central low attenuation.
+    // Derived: peripheral nodular globular enhancement, not a target sign.
+    "ct_target_sign": {"lr_pos": 0.1, "lr_neg": 1.8, "source": "PMID 26649337", "definition": "CT shows a peripheral enhancing rim with central low attenuation."},
+    // mr_t2_marked_hyperintense — Lesion is markedly hyperintense on T2-weighted MRI (lightbulb sign).
+    // Derived: marked T2 'lightbulb' hyperintensity is classic for hemangioma; no pooled sens/spec located.
+    "mr_t2_marked_hyperintense": {"lr_pos": 8.0, "lr_neg": 0.2, "source": "PMID 14730031; PMID 11511877", "definition": "Lesion is markedly hyperintense on T2-weighted MRI (lightbulb sign)."},
+    // mr_t1_hyperintense — Lesion is hyperintense on T1-weighted MRI relative to liver.
+    // Derived: hemangioma is T1 iso/hypointense.
+    "mr_t1_hyperintense": {"lr_pos": 0.1, "lr_neg": 1.8, "source": "PMID 14730031", "definition": "Lesion is hyperintense on T1-weighted MRI relative to liver."},
+    // mr_diffusion_restriction — High b-value DWI hyperintensity with corresponding low ADC.
+    // Derived: hemangiomas had higher ADC than metastases in the cited DWI study.
+    "mr_diffusion_restriction": {"lr_pos": 0.1, "lr_neg": 2.0, "source": "PMID 41196555", "definition": "High b-value DWI hyperintensity with corresponding low ADC."},
+    // mr_arterial_hyperenhancement — Arterial-phase MRI shows enhancement greater than liver.
+    // Derived: peripheral nodular arterial enhancement is typical.
+    "mr_arterial_hyperenhancement": {"lr_pos": 2.0, "lr_neg": 0.6, "source": "PMID 26649337", "definition": "Arterial-phase MRI shows enhancement greater than liver."},
+    // mr_washout — Portal venous or delayed MRI shows washout relative to liver.
+    // Derived: hemangioma fills in rather than washes out.
+    "mr_washout": {"lr_pos": 0.1, "lr_neg": 2.0, "source": "PMID 26649337", "definition": "Portal venous or delayed MRI shows washout relative to liver."},
+    // mr_hbp_hypointense — Lesion is hypointense relative to liver on hepatobiliary-phase MRI.
+    // Derived: hemangioma lacks hepatocytes and is HBP hypointense.
+    "mr_hbp_hypointense": {"lr_pos": 3.0, "lr_neg": 0.5, "source": "general imaging review (derived)", "definition": "Lesion is hypointense relative to liver on hepatobiliary-phase MRI."},
+    // mr_hbp_isohyperintense — Lesion is iso- or hyperintense relative to liver on hepatobiliary-phase MRI.
+    // Derived: hemangioma lacks hepatocytes.
+    "mr_hbp_isohyperintense": {"lr_pos": 0.15, "lr_neg": 1.8, "source": "general imaging review (derived)", "definition": "Lesion is iso- or hyperintense relative to liver on hepatobiliary-phase MRI."},
+    // mr_opposed_phase_drop — Signal drops on opposed-phase compared with in-phase GRE MRI.
+    // Derived: hemangioma is not fat-containing.
+    "mr_opposed_phase_drop": {"lr_pos": 0.1, "lr_neg": 1.8, "source": "PMID 32318848", "definition": "Signal drops on opposed-phase compared with in-phase GRE MRI."},
+    // mr_progressive_fill_in — MRI shows peripheral nodular enhancement with progressive centripetal fill-in.
+    // CEUS typical pattern sens 90.4%, spec 98.8%; MRI pattern described as progressive centripetal fill-in.
+    // Derived magnitude for MRI based on the CEUS accuracy anchor.
+    "mr_progressive_fill_in": {"lr_pos": 20, "lr_neg": 0.1, "source": "PMID 26649337; PMID 11511877", "definition": "MRI shows peripheral nodular enhancement with progressive centripetal fill-in."}
+  }
+}

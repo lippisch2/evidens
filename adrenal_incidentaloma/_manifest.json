@@ -1,0 +1,99 @@
+/*
+ * Adrenal incidentaloma — differential sign registry for Evidens.
+ * Signs are observable from CT/MRI imaging of an incidentally detected adrenal mass.
+ * IDs are stable ASCII; labels are display-only English.
+ * Likelihood ratios are derived from published radiology principles where counts are
+ * available, otherwise from general radiology review (clearly labelled "derived").
+ * NOT FOR CLINICAL USE.
+ */
+{
+  "schema_version": 1,
+  "title": "Adrenal incidentaloma — literature-anchored sign registry",
+  "notes": "Adults with an adrenal mass found incidentally on CT/MRI. Derived values are labelled in profile comments.",
+  "signs": [
+    {
+      "id": "nc_ct_lt_10hu",
+      "label": "Non-contrast CT attenuation <10 HU",
+      "category": "Imaging (CT)",
+      "definition": "Unenhanced CT attenuation of the adrenal lesion is below 10 Hounsfield units (lipid-rich attenuation).",
+      "order": 10
+    },
+    {
+      "id": "ct_rapid_washout",
+      "label": "Rapid contrast washout on CT",
+      "category": "Imaging (CT)",
+      "definition": "Absolute washout >50% (or relative washout >40%) on delayed contrast-enhanced CT, typical of adenoma.",
+      "order": 20
+    },
+    {
+      "id": "nc_ct_hyperdense_hemorrhage",
+      "label": "Hyperdense acute hemorrhage on non-contrast CT",
+      "category": "Imaging (CT)",
+      "definition": "Unenhanced CT attenuation is markedly high (about >60 HU), consistent with acute blood.",
+      "order": 30
+    },
+    {
+      "id": "cystic_fluid_attenuation",
+      "label": "Water-density cystic fluid attenuation",
+      "category": "Imaging (CT)",
+      "definition": "Lesion attenuation is at water density (about 0-20 HU) with no enhancing solid component.",
+      "order": 40
+    },
+    {
+      "id": "size_gt_4cm",
+      "label": "Size greater than 4 cm",
+      "category": "Morphology",
+      "definition": "Largest adrenal lesion diameter exceeds 4 cm.",
+      "order": 50
+    },
+    {
+      "id": "morph_heterogeneous",
+      "label": "Heterogeneous attenuation / necrosis",
+      "category": "Morphology",
+      "definition": "Lesion shows heterogeneous attenuation, necrosis, or cystic/necrotic areas.",
+      "order": 60
+    },
+    {
+      "id": "morph_calcification",
+      "label": "Calcification",
+      "category": "Morphology",
+      "definition": "Calcification is present within the adrenal lesion.",
+      "order": 70
+    },
+    {
+      "id": "bilateral",
+      "label": "Bilateral adrenal masses",
+      "category": "Morphology",
+      "definition": "Adrenal lesions are present on both sides.",
+      "order": 80
+    },
+    {
+      "id": "bilateral_multiple_nodules",
+      "label": "Bilateral multiple small nodules",
+      "category": "Morphology",
+      "definition": "Both adrenals are enlarged with multiple small nodules (hyperplasia pattern), rather than a single dominant mass.",
+      "order": 90
+    },
+    {
+      "id": "local_invasion",
+      "label": "Local invasion / infiltration",
+      "category": "Morphology",
+      "definition": "Lesion infiltrates adjacent organs or vessels (locally invasive).",
+      "order": 100
+    },
+    {
+      "id": "morph_smooth_well_circumscribed",
+      "label": "Smooth, well-circumscribed margins",
+      "category": "Morphology",
+      "definition": "Lesion has smooth, well-defined borders.",
+      "order": 110
+    },
+    {
+      "id": "fat_within_lesion",
+      "label": "Macroscopic fat within lesion",
+      "category": "Morphology",
+      "definition": "Gross fat (negative HU) is present within the adrenal lesion (adrenal myelolipoma pattern).",
+      "order": 120
+    }
+  ]
+}

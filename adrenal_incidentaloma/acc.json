@@ -1,0 +1,52 @@
+/**
+ * Adrenocortical carcinoma (acc) — imaging sign likelihood ratios.
+ * Citations are // comments beside the values they justify.
+ * Prior: adrenocortical carcinoma is a rare cause of adrenal incidentaloma
+ * (working weight; no single prevalence source located).
+ * NOT FOR CLINICAL USE.
+ */
+{
+  "schema_version": 1,
+  "id": "acc",
+  "name": "Adrenocortical carcinoma",
+  "prior_prob": 0.05,
+  "lr_reference": "Comparator cohorts of the cited studies; not a single common reference.",
+  "signs": {
+    // nc_ct_lt_10hu — Unenhanced CT attenuation below 10 HU.
+    // Derived: ACC is usually >10 HU and not lipid-rich.
+    "nc_ct_lt_10hu": {"lr_pos": 0.10, "lr_neg": 2.0, "source": "general radiology review (derived)", "definition": "Unenhanced CT attenuation of the adrenal lesion is below 10 Hounsfield units (lipid-rich attenuation)."},
+    // ct_rapid_washout — Absolute washout >50% on delayed CT.
+    // Derived: ACC shows slow washout; rapid washout argues against ACC.
+    "ct_rapid_washout": {"lr_pos": 0.10, "lr_neg": 2.5, "source": "general radiology review (derived)", "definition": "Absolute washout >50% (or relative washout >40%) on delayed contrast-enhanced CT, typical of adenoma."},
+    // nc_ct_hyperdense_hemorrhage — Markedly high attenuation (>60 HU) on non-contrast CT.
+    // Derived: ACC can contain hemorrhage but is not characteristically acutely hyperdense.
+    "nc_ct_hyperdense_hemorrhage": {"lr_pos": 0.20, "lr_neg": 1.1, "source": "general radiology review (derived)", "definition": "Unenhanced CT attenuation is markedly high (about >60 HU), consistent with acute blood."},
+    // cystic_fluid_attenuation — Water-density attenuation with no solid component.
+    // Derived: ACC is a solid mass, not a simple water-density cyst.
+    "cystic_fluid_attenuation": {"lr_pos": 0.05, "lr_neg": 1.5, "source": "general radiology review (derived)", "definition": "Lesion attenuation is at water density (about 0-20 HU) with no enhancing solid component."},
+    // size_gt_4cm — Largest diameter exceeds 4 cm.
+    // Derived: ACC is usually large (>4-5 cm); size strongly supports ACC.
+    "size_gt_4cm": {"lr_pos": 6.0, "lr_neg": 0.25, "source": "general radiology review (derived)", "definition": "Largest adrenal lesion diameter exceeds 4 cm."},
+    // morph_heterogeneous — Heterogeneous attenuation / necrosis.
+    // Derived: ACC is typically heterogeneous and often necrotic.
+    "morph_heterogeneous": {"lr_pos": 5.0, "lr_neg": 0.35, "source": "general radiology review (derived)", "definition": "Lesion shows heterogeneous attenuation, necrosis, or cystic/necrotic areas."},
+    // morph_calcification — Calcification within the lesion.
+    // Derived: calcification is common in ACC.
+    "morph_calcification": {"lr_pos": 2.5, "lr_neg": 0.6, "source": "general radiology review (derived)", "definition": "Calcification is present within the adrenal lesion."},
+    // bilateral — Adrenal lesions on both sides.
+    // Derived: ACC is usually unilateral; bilaterality argues against ACC.
+    "bilateral": {"lr_pos": 0.10, "lr_neg": 1.8, "source": "general radiology review (derived)", "definition": "Adrenal lesions are present on both sides."},
+    // bilateral_multiple_nodules — Bilateral multiple small nodules.
+    // Derived: ACC is usually a single large unilateral mass.
+    "bilateral_multiple_nodules": {"lr_pos": 0.05, "lr_neg": 1.8, "source": "general radiology review (derived)", "definition": "Both adrenals are enlarged with multiple small nodules (hyperplasia pattern), rather than a single dominant mass."},
+    // local_invasion — Infiltration of adjacent organs or vessels.
+    // Derived: local invasion is a hallmark of ACC; strongly supports ACC.
+    "local_invasion": {"lr_pos": 12, "lr_neg": 0.15, "source": "general radiology review (derived)", "definition": "Lesion infiltrates adjacent organs or vessels (locally invasive)."},
+    // morph_smooth_well_circumscribed — Smooth, well-defined borders.
+    // Derived: ACC is ill-defined and infiltrative; smooth margins argue against ACC.
+    "morph_smooth_well_circumscribed": {"lr_pos": 0.20, "lr_neg": 1.6, "source": "general radiology review (derived)", "definition": "Lesion has smooth, well-defined borders."},
+    // fat_within_lesion — Gross fat within the lesion.
+    // Derived: ACC does not contain macroscopic fat.
+    "fat_within_lesion": {"lr_pos": 0.05, "lr_neg": 1.1, "source": "general radiology review (derived)", "definition": "Gross fat (negative HU) is present within the adrenal lesion (adrenal myelolipoma pattern)."}
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "id": "prcc",
+  "name": "Papillary RCC",
+  "prior_prob": 0.18,
+  "lr_reference": "SYNTHETIC — no clinical reference population; values invented for demonstration",
+  "signs": {
+    "avid_corticomedullary_enhancement": {
+      "lr_pos": 1.6,
+      "lr_neg": 0.75,
+      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
+      "definition": "Marked enhancement during the corticomedullary phase relative to renal cortex."
+    },
+    "washout_on_equilibrium_phase": {
+      "lr_pos": 1.3,
+      "lr_neg": 0.85,
+      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
+      "definition": "Decrease in attenuation from corticomedullary to equilibrium phase."
+    },
+    "segmental_enhancement_inversion": {
+      "lr_pos": 0.3,
+      "lr_neg": 1.05,
+      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
+      "definition": "Reciprocal enhancement pattern between two segments of the mass."
+    },
+    "spoke_wheel_enhancement": {
+      "lr_pos": 0.25,
+      "lr_neg": 1.05,
+      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
+      "definition": "Central radiating enhancing strands with peripheral distribution."
+    },
+    "macroscopic_fat": {
+      "lr_pos": 0.1,
+      "lr_neg": 1.1,
+      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
+      "definition": "Fat density/intensity within the mass visible on CT or MRI."
+    },
+    "central_necrosis": {
+      "lr_pos": 1.4,
+      "lr_neg": 0.85,
+      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
+      "definition": "Central non-enhancing area of liquefactive debris."
+    },
+    "calcification": {
+      "lr_pos": 1.8,
+      "lr_neg": 0.8,
+      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
+      "definition": "Calcific foci within the mass on unenhanced CT."
+    },
+    "capsule": {
+      "lr_pos": 1.3,
+      "lr_neg": 0.9,
+      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
+      "definition": "Well-defined low-signal rim surrounding the lesion."
+    },
+    "intratumoral_gas": {
+      "lr_pos": 0.02,
+      "lr_neg": 1.0,
+      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
+      "definition": "Gas density within the mass; unexpected for a solid renal neoplasm."
+    },
+    "hemorrhage_on_mri": {
+      "lr_pos": 2.2,
+      "lr_neg": 0.7,
+      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
+      "definition": "Intracellular methemoglobin / susceptibility effect within the mass."
+    },
+    "loss_of_signal_opposed_phase": {
+      "lr_pos": 0.9,
+      "lr_neg": 1.02,
+      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
+      "definition": "Drop of signal on opposed-phase compared with in-phase GRE imaging."
+    },
+    "high_t2_signal": {
+      "lr_pos": 0.8,
+      "lr_neg": 1.05,
+      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
+      "definition": "Markedly hyperintense mass on heavily T2-weighted sequences."
+    },
+    "anemia": {
+      "lr_pos": 1.5,
+      "lr_neg": 0.9,
+      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
+      "definition": "Low hemoglobin attributed to erythropoietin dysregulation or chronic disease."
+    },
+    "erythrocytosis": {
+      "lr_pos": 1.0,
+      "lr_neg": 1.0,
+      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
+      "definition": "Elevated hemoglobin/hematocrit with suspected erythropoietin production."
+    },
+    "hypertension": {
+      "lr_pos": 1.3,
+      "lr_neg": 0.95,
+      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
+      "definition": "Elevated blood pressure, potentially renin-mediated."
+    }
+  }
+}

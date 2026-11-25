@@ -1,0 +1,1143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evidens (prototype) — Differential Evidence Engine</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#0b0f14; --panel:#111820; --panel-alt:#0e141b; --line:#25313d;
+    --line-soft:#1b2530; --ink:#dce5ee; --ink-strong:#f2f6fa; --muted:#8999a9;
+    --accent:#79a9ff; --accent-deep:#1d3a5f; --good:#5ac47a; --bad:#f0736b;
+    --warn:#d4a640; --res:#a88ad8;
+    --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}
+  header{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:14px 24px;border-bottom:1px solid var(--line);background:var(--panel)}
+  .brand-name{display:block;font-size:17px;font-weight:650;letter-spacing:.2px;color:var(--ink-strong)}
+  .brand-tag{font:10px/1 var(--mono);color:#d8bc74;vertical-align:2px;margin-left:4px}
+  .brand-sub{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+  .header-meta{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+  #bundle,.mode-chip{font:11px/1.2 var(--mono);color:var(--muted);background:#0d1319;border:1px solid var(--line);padding:6px 8px;border-radius:3px;white-space:nowrap}
+  #bundle{max-width:380px;overflow:hidden;text-overflow:ellipsis}
+  .mode-chip{color:#9fb6cf}
+  .notice{padding:9px 24px;background:#121820;color:#a9b7c5;font-size:11px;border-bottom:1px solid var(--line)}
+  .notice strong{color:#d8bc74;font-weight:600}
+  #app{display:grid;grid-template-columns:minmax(320px,360px) minmax(0,1fr);gap:18px;padding:18px 24px 36px;max-width:1600px;margin:0 auto;align-items:start}
+  @media(max-width:900px){#app{grid-template-columns:1fr;padding:14px}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:14px 16px;margin-bottom:14px}
+  .panel h2{margin:0 0 12px;font-size:13px;font-weight:600;color:var(--ink-strong);display:flex;align-items:center;gap:9px;text-transform:none;letter-spacing:0}
+  .step{font:10px/1 var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:4px 5px;min-width:26px;text-align:center}
+  #drop{border:1px solid var(--line);border-radius:4px;padding:13px 14px;cursor:pointer;background:var(--panel-alt);display:flex;align-items:center;gap:12px;transition:border-color .12s,background .12s}
+  #drop::before{content:"ZIP";font:10px/1 var(--mono);letter-spacing:.08em;color:var(--accent);border:1px solid var(--accent-deep);background:#101d2b;padding:6px 6px;border-radius:3px;flex:0 0 auto}
+  #drop:hover,#drop.over{border-color:var(--accent);background:#101b26}
+  #drop strong{display:block;font-size:12px;font-weight:600;color:var(--ink-strong)}
+  #drop span{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+  #file{display:none}
+  .validation-summary{font:11px/1.3 var(--mono);color:var(--muted);margin-bottom:8px;padding:6px 8px;background:#0d1319;border:1px solid var(--line-soft);border-radius:3px}
+  .report{max-height:210px;overflow:auto;font:11px/1.55 var(--mono)}
+  .report div{padding:3px 0;border-bottom:1px solid var(--line-soft);word-break:break-word}
+  .err{color:var(--bad)} .wrn{color:var(--warn)} .inf{color:var(--muted)} .ok{color:var(--good)}
+  .controls{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;align-items:end}
+  .control{display:grid;gap:5px;min-width:0}
+  .control label{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+  .control output{font:11px/1 var(--mono);color:var(--ink-strong)}
+  .control small{font-size:10px;color:#6f8294;line-height:1.3}
+  .control-actions{grid-column:1/-1;display:flex;gap:8px;border-top:1px solid var(--line-soft);padding-top:12px}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;background:#26333f;border-radius:2px;outline:none;margin:6px 0}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:13px;height:13px;border-radius:50%;background:var(--accent);border:2px solid #0d1319;cursor:pointer}
+  input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid #0d1319;cursor:pointer}
+  input[type=range]:disabled{opacity:.35}
+  button.btn{font-family:inherit;background:#16212c;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:7px 11px;cursor:pointer;font-size:12px;line-height:1.2}
+  button.btn:hover{background:#1b2a37;border-color:#3a5067}
+  button.btn:focus-visible,.tri button:focus-visible,#drop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .field-label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}
+  #filter{width:100%;background:#0d1319;border:1px solid var(--line);color:var(--ink);border-radius:4px;padding:8px 10px;font-size:12px}
+  #filter::placeholder{color:#657687}
+  .cat{margin:12px 0 5px;padding-bottom:4px;border-bottom:1px solid var(--line-soft);font:10px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#7790a8}
+  .cat-group+.cat-group{margin-top:8px}
+  .sign-row{display:grid;grid-template-columns:minmax(0,1fr) 78px 64px 28px;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line-soft)}
+  .sign-copy{display:flex;align-items:baseline;gap:6px;min-width:0;overflow:hidden}
+  .sign-label{font-size:12px;color:var(--ink);white-space:nowrap;flex:0 1 auto;max-width:46%;overflow:hidden;text-overflow:ellipsis}
+  .sign-def{display:block;font-size:10px;color:var(--muted);margin-top:2px}
+  .sign-copy .sign-def{display:block;flex:1 1 auto;min-width:0;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sign-copy .sign-def::before{content:"·";color:#4f6376;margin-right:6px}
+  .tri-legend{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 2px;font-size:10px;color:#6f8294}
+  .tri-legend b{font-family:var(--mono);color:#9fb6cf;font-weight:600}
+  .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+  .tri button{width:auto;height:25px;border:1px solid var(--line);border-radius:3px;background:#101821;color:#73879a;cursor:pointer;font:12px/1 var(--mono);padding:0}
+  .tri button:hover{color:var(--ink);border-color:#3a5067}
+  .tri button[aria-pressed=true].pos{background:#13291c;border-color:#2f6a45;color:#8fe0a3}
+  .tri button[aria-pressed=true].neg{background:#2d1919;border-color:#76403d;color:#ffa39c}
+  .tri button[aria-pressed=true].unk{background:#27220f;border-color:#6a5524;color:#e3c36a}
+  .alpha-val{font:10px/1 var(--mono);color:var(--muted);text-align:right}
+  .result{background:#0e141b;border:1px solid var(--line-soft);border-radius:4px;padding:10px 12px;margin-bottom:7px}
+  .result.residual{border-color:#4a3b64;border-left:3px solid var(--res);padding-left:10px}
+  .result-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center}
+  .result-title{min-width:0}
+  .rank{font:11px/1 var(--mono);color:#6f8294;display:inline-block;min-width:24px}
+  .result strong{font-size:13px;font-weight:600;color:var(--ink-strong)}
+  .sid{font:10px/1 var(--mono);color:#6f8294;margin-left:6px}
+  .metrics{display:flex;gap:10px;align-items:baseline}
+  .pct{font:600 14px/1 var(--mono);color:var(--ink-strong);min-width:48px;text-align:right}
+  .E{font:11px/1 var(--mono);color:var(--muted);min-width:48px;text-align:right}
+  .bar{height:3px;background:#1b2530;margin:8px 0 6px;overflow:hidden}
+  .fill{height:100%;background:#4d8fe0;transition:width .15s linear}
+  .residual .fill{background:var(--res)}
+  details{margin-top:3px}
+  summary{cursor:pointer;color:#7d90a2;font-size:11px}
+  summary:hover{color:var(--ink)}
+  table{width:100%;border-collapse:collapse;margin-top:8px;font-size:11px}
+  th,td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  th{color:#7d90a2;font-weight:500;font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+  td.num{text-align:right;font-family:var(--mono)}
+  .d-pos{color:#8fe0a3}.d-neg{color:#ffa39c}
+  .badge{display:inline-block;font:10px/1.2 var(--mono);padding:2px 5px;border:1px solid #5b4a76;background:#211b2b;color:#c8b3ef;margin-left:6px;border-radius:3px}
+  .plotbar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .plotbar-label{font:10px/1 var(--mono);color:#6f8294;letter-spacing:.08em;text-transform:uppercase}
+  .plot-toolbar{display:flex;flex-wrap:wrap;gap:3px;background:#0d1319;border:1px solid var(--line);padding:3px;border-radius:4px}
+  .plot-toolbar .btn{border:0;background:transparent;padding:6px 10px;border-radius:3px;color:var(--muted)}
+  .plot-toolbar .btn:hover{background:#172330;color:var(--ink)}
+  .plot-toolbar .btn.active{background:#20364f;color:#dfeeff}
+  #plot svg{width:100%;height:auto;display:block;background:#0d141b;border:1px solid var(--line);border-radius:4px}
+  #plot .grid{stroke:#26313c;stroke-width:1;stroke-dasharray:3 3}
+  #plot .axis{stroke:var(--line);stroke-width:1}
+  #plot .tick{font-size:10px;fill:var(--muted)}
+  #plot .caption{font-size:10px;fill:var(--muted)}
+  #plot .node-label{font-size:11px;fill:var(--ink);paint-order:stroke;stroke:#0b0f14;stroke-width:3px;stroke-linejoin:round}
+  #plot .branch{fill:none;opacity:.42}
+  .v3-toolbar{display:flex;gap:6px;margin-bottom:6px}
+  #plot canvas{width:100%;height:auto;display:block;background:#0d141b;border:1px solid var(--line);border-radius:4px;touch-action:none;cursor:grab}
+  #plot canvas:active{cursor:grabbing}
+  #plot .v3-readout{white-space:pre-line;min-height:46px;margin-top:6px;font-family:var(--mono)}
+  .heat{overflow:auto}
+  .heat table{border-collapse:separate;border-spacing:2px}
+  .heat th,.heat td{border:0;text-align:center;padding:4px 5px;font-size:11px}
+  .heat td.sign{text-align:left;color:var(--muted);white-space:nowrap}
+  .heat th{color:var(--muted);font-size:10px;max-width:92px;white-space:normal}
+  #print-sheet{display:none}
+  @media(max-width:1180px){#app{grid-template-columns:minmax(300px,330px) minmax(0,1fr);padding:14px;gap:14px}}
+  @media(max-width:900px){#app{grid-template-columns:1fr;padding:12px}header{padding:12px;gap:12px}.header-meta{align-items:flex-start}}
+  @media print{
+    body{background:#fff;color:#000;font:11px/1.35 Consolas,monospace}
+    header,.notice,#app{display:none !important}
+    #print-sheet{display:block !important;white-space:pre-wrap;word-break:break-word}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="brand-name">Evidens <span class="brand-tag">(prototype)</span></span>
+    <span class="brand-sub">Differential Evidence Engine</span>
+  </div>
+  <div class="header-meta">
+    <span id="bundle">Bundle: none loaded</span>
+    <span class="mode-chip">Local-only · deterministic</span>
+  </div>
+</header>
+<div class="notice"><strong>Prototype notice.</strong> Priors and likelihood ratios are user-supplied and unvalidated. Conditional independence between signs is assumed. Outputs are relative support, not clinical probabilities.</div>
+
+<div id="app">
+  <div>
+    <section class="panel">
+      <h2><span class="step">01</span>Load bundle</h2>
+      <div id="drop" role="button" tabindex="0"><strong>Choose a bundle ZIP</strong><span>or drop it here · requires <code>_manifest.json</code> + one profile per diagnosis</span></div>
+      <input id="file" type="file" accept=".zip,application/zip">
+    </section>
+
+    <section class="panel">
+      <h2><span class="step">02</span>Validation</h2>
+      <div id="validation-summary" class="validation-summary">No bundle loaded</div>
+      <div id="report" class="report"><div class="inf">No bundle loaded.</div></div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="step">03</span>Parameters</h2>
+      <div class="controls">
+        <div class="control">
+          <label for="gamma">Residual gain γ <output id="gammaOut">0.50</output></label>
+          <input id="gamma" type="range" min="0" max="2" step="0.05" value="0.5">
+          <small>How strongly contradictions increase misfit support.</small>
+        </div>
+        <div class="control">
+          <label for="prior0">Residual prior₀ <output id="prior0Out">0.050</output></label>
+          <input id="prior0" type="range" min="-3" max="3" step="0.1" value="-1.3">
+          <small>Log₁₀ baseline for “none of the above”.</small>
+        </div>
+        <div class="control-actions">
+          <button class="btn" id="reset">Reset signs</button>
+          <button class="btn" id="print">Print audit</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="step">04</span>Observations</h2>
+      <label class="field-label" for="filter">Find a sign</label>
+      <input id="filter" type="text" placeholder="Filter by label or sign ID…">
+      <div class="tri-legend"><span><b>+</b> present</span><span><b>?</b> unknown</span><span><b>−</b> absent</span><span><b>α</b> weight</span></div>
+      <div id="matrix"><p class="inf">Load a ZIP to build the sign matrix.</p></div>
+    </section>
+  </div>
+
+  <div>
+    <section class="panel">
+      <h2>Evidence map</h2>
+      <div class="plotbar-row">
+        <span class="plotbar-label">View</span>
+        <div id="plotbar" class="plot-toolbar">
+          <button class="btn active" data-plot-mode="tree" aria-pressed="true">Evidence tree</button>
+          <button class="btn" data-plot-mode="tree3d" aria-pressed="false">3D tree</button>
+          <button class="btn" data-plot-mode="embed" aria-pressed="false">3D embedding</button>
+          <button class="btn" data-plot-mode="heat" aria-pressed="false">Δ contribution map</button>
+        </div>
+      </div>
+      <div id="plot"><p class="inf">Load a ZIP to build the evidence map.</p></div>
+    </section>
+
+    <section class="panel">
+      <h2>Ranked differential</h2>
+      <div id="results"><p class="inf">No results yet.</p></div>
+    </section>
+  </div>
+</div>
+
+<div id="print-sheet"></div>
+
+<script>
+"use strict";
+/* ---------------- constants & state ---------------- */
+const SCHEMA_VERSION = 1;
+const EPS = 1e-4, MAX_LR = 1e4, TOP_N = 3;
+const ID_RE = /^[a-z0-9][a-z0-9_]*$/;
+
+const S = {
+  manifest: null, manifestText: "", manifestHash: "",
+  profiles: [], signIndex: new Map(), referenced: new Set(),
+  errors: [], warnings: [], infos: [],
+  obs: new Map(), gamma: 0.5, prior0: Math.pow(10,-1.3), filter: "", last: null,
+  plotMode: "tree"
+};
+
+/* ---------------- utilities ---------------- */
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function pct(x){return (100*x).toFixed(1)+"%";}
+function signed(x){return (x>=0?"+":"") + x.toFixed(2);}
+function logsumexp(a){
+  if(!a.length) return -Infinity;
+  const m = Math.max(...a);
+  if(m === -Infinity) return -Infinity;
+  return m + Math.log(a.reduce((s,v)=>s+Math.exp(v-m),0));
+}
+function fnv1a(str){
+  let h = 0x811c9dc5;
+  for(let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h,0x01000193)>>>0; }
+  return h.toString(16).padStart(8,"0");
+}
+// JSONC support: citations may be written as // and /* */ comments in profile files.
+// Strings are preserved verbatim, including escaped quotes and comment-like text.
+function stripJsonComments(txt){
+  let out="", i=0, inStr=false, esc=false, inLine=false, inBlock=false;
+  while(i<txt.length){
+    const c=txt[i], n=txt[i+1];
+    if(inLine){ if(c==="\n"||c==="\r"){inLine=false;out+=c;} i++; continue; }
+    if(inBlock){ if(c==="*"&&n==="/"){inBlock=false;i+=2;continue;} if(c==="\n") out+=c; i++; continue; }
+    if(inStr){ out+=c; if(esc) esc=false; else if(c==="\\") esc=true; else if(c==='"') inStr=false; i++; continue; }
+    if(c==='"'){ inStr=true; out+=c; i++; continue; }
+    if(c==="/"&&n==="/"){ inLine=true; i+=2; continue; }
+    if(c==="/"&&n==="*"){ inBlock=true; i+=2; continue; }
+    out+=c; i++;
+  }
+  return out;
+}
+function clampLR(v,ctx){
+  if(typeof v!=="number"||!isFinite(v)||v<=0){ S.errors.push(`${ctx}: lr must be a positive finite number (got ${esc(v)}).`); return null; }
+  if(v<EPS){ S.warnings.push(`${ctx}: lr ${v} clamped to ${EPS}.`); return EPS; }
+  if(v>MAX_LR){ S.warnings.push(`${ctx}: lr ${v} clamped to ${MAX_LR}.`); return MAX_LR; }
+  return v;
+}
+function clampPrior(v,ctx){
+  if(typeof v!=="number"||!isFinite(v)||v<0||v>1){ S.errors.push(`${ctx}: prior_prob must be in [0,1] (got ${esc(v)}).`); return null; }
+  if(v===0){ S.warnings.push(`${ctx}: prior_prob 0 clamped to ${EPS}.`); return EPS; }
+  if(v===1){ S.warnings.push(`${ctx}: prior_prob 1 clamped to ${1-EPS}.`); return 1-EPS; }
+  return v;
+}
+function obs(id){
+  return S.obs.get(id) || {state:0, alpha:1};
+}
+
+/* ---------------- validation ---------------- */
+function validateManifest(raw,path){
+  if(!raw || typeof raw!=="object" || Array.isArray(raw)){ S.errors.push(`${path}: manifest must be a JSON object.`); return false; }
+  if(raw.schema_version!==SCHEMA_VERSION){ S.errors.push(`${path}: schema_version must be ${SCHEMA_VERSION} (got ${esc(raw.schema_version)}).`); return false; }
+  if(!Array.isArray(raw.signs)||!raw.signs.length){ S.errors.push(`${path}: "signs" must be a non-empty array.`); return false; }
+  const seen = new Set();
+  raw.signs.forEach((sg,i)=>{
+    const ctx = `${path} signs[${i}]`;
+    if(!sg||typeof sg!=="object"||Array.isArray(sg)){ S.errors.push(`${ctx}: must be an object.`); return; }
+    if(typeof sg.id!=="string"||!ID_RE.test(sg.id)){ S.errors.push(`${ctx}: invalid id (use lowercase letters, digits, underscore).`); return; }
+    if(seen.has(sg.id)){ S.errors.push(`${ctx}: duplicate sign id "${sg.id}".`); return; }
+    seen.add(sg.id);
+    if(typeof sg.label!=="string"||!sg.label.trim()) S.errors.push(`${ctx}: missing label.`);
+    if(sg.category!==undefined && typeof sg.category!=="string") S.errors.push(`${ctx}: category must be a string.`);
+    if(sg.definition!==undefined && typeof sg.definition!=="string") S.errors.push(`${ctx}: definition must be a string.`);
+    if(sg.order!==undefined && (typeof sg.order!=="number"||!isFinite(sg.order))) S.errors.push(`${ctx}: order must be a number.`);
+    S.signIndex.set(sg.id,sg);
+  });
+  S.manifest = {title: typeof raw.title==="string"?raw.title:"Untitled sign registry", signs: raw.signs};
+  return true;
+}
+
+function validateProfile(raw,path){
+  const ctx = path;
+  if(!raw||typeof raw!=="object"||Array.isArray(raw)){ S.errors.push(`${ctx}: profile must be a JSON object.`); return null; }
+  if(raw.schema_version!==SCHEMA_VERSION){ S.errors.push(`${ctx}: schema_version must be ${SCHEMA_VERSION}.`); return null; }
+  if(typeof raw.id!=="string"||!ID_RE.test(raw.id)){ S.errors.push(`${ctx}: invalid diagnosis id.`); return null; }
+  if(S.profiles.some(p=>p.id===raw.id)){ S.errors.push(`${ctx}: duplicate diagnosis id "${raw.id}".`); return null; }
+  if(typeof raw.name!=="string"||!raw.name.trim()){ S.errors.push(`${ctx}: missing name.`); return null; }
+  const prior = clampPrior(raw.prior_prob, `${ctx} prior_prob`);
+  if(prior===null) return null;
+  if(!raw.signs||typeof raw.signs!=="object"||Array.isArray(raw.signs)){ S.errors.push(`${ctx}: "signs" must be an object.`); return null; }
+  const signs = new Map();
+  for(const [sid,val] of Object.entries(raw.signs)){
+    const c = `${ctx} sign "${sid}"`;
+    if(!S.signIndex.has(sid)){ S.errors.push(`${c}: sign id not declared in manifest.`); continue; }
+    if(!val||typeof val!=="object"||Array.isArray(val)){ S.errors.push(`${c}: must be an object.`); continue; }
+    const lp = clampLR(val.lr_pos, `${c} lr_pos`);
+    const ln = clampLR(val.lr_neg, `${c} lr_neg`);
+    if(typeof val.source!=="string"||!val.source.trim()){ S.errors.push(`${c}: missing source string.`); continue; }
+    if(typeof val.definition!=="string"||!val.definition.trim()){ S.errors.push(`${c}: missing definition string.`); continue; }
+    if(lp===null||ln===null) continue;
+    signs.set(sid,{lrPos:lp, lrNeg:ln, source:val.source, definition:val.definition});
+    S.referenced.add(sid);
+  }
+  if(typeof raw.lr_reference==="string"&&raw.lr_reference.trim()) S.infos.push(`${raw.id}: lr_reference — ${raw.lr_reference}`);
+  else S.warnings.push(`${raw.id}: no lr_reference note; cross-profile comparability unverified.`);
+  return {id:raw.id, name:raw.name, prior, signs,
+    lr_reference: typeof raw.lr_reference==="string"&&raw.lr_reference.trim()?raw.lr_reference:"not provided"};
+}
+
+/* ---------------- ZIP ingestion ---------------- */
+async function loadZip(file){
+  S.manifest=null; S.manifestText=""; S.manifestHash="";
+  S.profiles=[]; S.signIndex=new Map(); S.referenced=new Set();
+  S.errors=[]; S.warnings=[]; S.infos=[]; S.obs=new Map(); S.last=null;
+  document.getElementById("bundle").textContent = "Bundle: none loaded";
+  renderReport(); renderMatrix(); renderResults(); renderPlot(); renderPrint();
+  if(!window.JSZip){
+    S.errors.push("JSZip failed to load (CDN unavailable). Check network access or vendor jszip.min.js locally.");
+    renderReport(); return;
+  }
+  let zip;
+  try{
+    zip = await JSZip.loadAsync(await file.arrayBuffer());
+  }catch(e){ S.errors.push(`Cannot read ZIP: ${e.message}`); renderReport(); return; }
+
+  const entries=[];
+  zip.forEach((path,entry)=>{
+    if(entry.dir) return;
+    if(path.startsWith("/")||path.split("/").includes("..")){ S.warnings.push(`Skipped unsafe path "${path}".`); return; }
+    const base = path.split("/").pop();
+    if(base.toLowerCase().endsWith(".json")) entries.push({path,base,entry});
+  });
+  const mEntry = entries.find(e=>e.base==="_manifest.json");
+  if(!mEntry){ S.errors.push("ZIP must contain _manifest.json."); renderReport(); return; }
+  let rawMan;
+  S.manifestText = await mEntry.entry.async("string");
+  S.manifestHash = fnv1a(S.manifestText);
+  try{ rawMan = JSON.parse(stripJsonComments(S.manifestText)); }
+  catch(e){ S.errors.push(`_manifest.json: invalid JSON (${e.message}).`); renderReport(); return; }
+  if(!validateManifest(rawMan,mEntry.path)){ renderReport(); return; }
+
+  for(const e of entries){
+    if(e.base==="_manifest.json") continue;
+    let raw;
+    const eText = await e.entry.async("string");
+    try{ raw = JSON.parse(stripJsonComments(eText)); }
+    catch(err){ S.errors.push(`${e.path}: invalid JSON (${err.message}).`); continue; }
+    const p = validateProfile(raw,e.path);
+    if(p) S.profiles.push(p);
+  }
+  for(const id of S.referenced) S.obs.set(id,{state:0,alpha:1});
+  S.infos.push(`Loaded ${S.profiles.length} profile(s), ${S.referenced.size} referenced sign(s). Manifest FNV-1a: ${S.manifestHash}.`);
+  document.getElementById("bundle").textContent = `Bundle: ${S.manifest.title}`;
+  renderReport(); renderMatrix(); recompute();
+}
+
+/* ---------------- math core ---------------- */
+function compute(){
+  if(!S.profiles.length) return {rows:[],residual:null,active:[],topN:[],U:0,S0:0};
+  const active = [...S.referenced].filter(id=>{const o=obs(id); return o.state!==0 && o.alpha>0;});
+  const scores = S.profiles.map(p=>{
+    // Unnormalized log prior weight: log P(Dk). LRs are ratios to a common
+    // reference, so P(Dk) * prod(LR) is proportional to the posterior weight.
+    let logWeight = Math.log(p.prior), dm = new Map();
+    for(const id of active){
+      const e = p.signs.get(id); if(!e) continue;
+      const o = obs(id);
+      const d = o.alpha * Math.log(o.state===1 ? e.lrPos : e.lrNeg);
+      dm.set(id,d); logWeight += d;
+    }
+    return {profile:p, S:logWeight, deltas:dm};
+  });
+  const topN = [...scores].sort((a,b)=> b.S-a.S || a.profile.id.localeCompare(b.profile.id)).slice(0,Math.min(TOP_N,scores.length));
+  let U = 0; const uTerms=[];
+  for(const id of active){
+    let best = -Infinity;
+    for(const r of topN){ const d=r.deltas.get(id); if(d!==undefined&&d>best) best=d; }
+    if(best===-Infinity) best=0;
+    if(best<0){ U += -best; uTerms.push({id, value:best}); }
+  }
+  const S0 = Math.log(S.prior0) + S.gamma*U;
+  const lse = logsumexp([S0,...scores.map(r=>r.S)]);
+  const rows = scores.map(r=>{
+    let num=0,den=0;
+    for(const d of r.deltas.values()){ num+=d; den+=Math.abs(d); }
+    const contrib=[...r.deltas.entries()].filter(([,d])=>Math.abs(d)>1e-12)
+      .sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])||a[0].localeCompare(b[0]));
+    const unknown=[];
+    for(const id of S.referenced){
+      const o=obs(id); if(o.state!==0&&o.alpha>0) continue;
+      const e=r.profile.signs.get(id); if(!e) continue;
+      unknown.push({id,power:Math.max(Math.abs(Math.log(e.lrPos)),Math.abs(Math.log(e.lrNeg)))});
+    }
+    unknown.sort((a,b)=>b.power-a.power||a.id.localeCompare(b.id));
+    return {id:r.profile.id,name:r.profile.name,prior:r.profile.prior,S:r.S,
+      posterior:Math.exp(r.S-lse), E:den>0?num/den:null, contrib, unknown:unknown.slice(0,3)};
+  });
+  return {rows, residual:{S:S0,S0,U,uTerms,topN:topN.map(r=>r.profile.id),posterior:Math.exp(S0-lse)},active,topN:topN.map(r=>r.profile.id),U,S0};
+}
+
+function recompute(){ S.last=compute(); renderResults(); renderPlot(); renderPrint(); }
+
+/* ---------------- rendering ---------------- */
+function renderReport(){
+  const el=document.getElementById("report"), summary=document.getElementById("validation-summary");
+  const out=[];
+  for(const m of S.errors) out.push(`<div class="err">ERROR ${esc(m)}</div>`);
+  for(const m of S.warnings) out.push(`<div class="wrn">WARN ${esc(m)}</div>`);
+  for(const m of S.infos) out.push(`<div class="inf">${esc(m)}</div>`);
+  if(!out.length) out.push(`<div class="ok">No problems detected.</div>`);
+  el.innerHTML=out.join("");
+  if(summary){
+    if(!S.manifest) summary.textContent="No bundle loaded";
+    else summary.textContent=`${S.errors.length?"INVALID":"VALID"} · ${S.errors.length} error${S.errors.length===1?"":"s"} · ${S.warnings.length} warning${S.warnings.length===1?"":"s"}`;
+  }
+}
+
+function renderMatrix(){
+  const el=document.getElementById("matrix");
+  if(!S.manifest){ el.innerHTML='<p class="inf">Load a ZIP to build the sign matrix.</p>'; return; }
+  const list=[...S.referenced].map(id=>S.signIndex.get(id))
+    .sort((a,b)=>(a.order??1e9)-(b.order??1e9)||a.label.localeCompare(b.label));
+  const groups=new Map();
+  for(const sg of list){ const c=sg.category||"Uncategorized"; if(!groups.has(c)) groups.set(c,[]); groups.get(c).push(sg); }
+  let html="";
+  for(const [cat,sgs] of groups){
+    html+=`<div class="cat-group"><h3 class="cat">${esc(cat)}</h3>`;
+    for(const sg of sgs){
+      const o=obs(sg.id);
+      const def=esc(sg.definition||sg.id);
+      html+=`<div class="sign-row" data-sign="${esc(sg.id)}">
+        <div class="sign-copy" title="${def}"><span class="sign-label">${esc(sg.label)}</span><span class="sign-def">${def}</span></div>
+        <div class="tri">
+          <button class="pos" data-state="1" aria-pressed="${o.state===1}" aria-label="Mark ${esc(sg.label)} present" title="Present">+</button>
+          <button class="unk" data-state="0" aria-pressed="${o.state===0}" aria-label="Mark ${esc(sg.label)} unknown" title="Unknown">?</button>
+          <button class="neg" data-state="-1" aria-pressed="${o.state===-1}" aria-label="Mark ${esc(sg.label)} absent" title="Absent">−</button>
+        </div>
+        <input class="alpha" type="range" min="0" max="1" step="0.05" value="${o.alpha}" ${o.state===0?"disabled":""} title="Confidence multiplier">
+        <span class="alpha-val">${o.alpha.toFixed(2)}</span>
+      </div>`;
+    }
+    html+="</div>";
+  }
+  el.innerHTML=html;
+  applyFilter();
+}
+function applyFilter(){
+  const q=S.filter.trim().toLowerCase();
+  for(const g of document.querySelectorAll(".cat-group")){
+    let visible=0;
+    for(const r of g.querySelectorAll(".sign-row")){
+      const sg=S.signIndex.get(r.dataset.sign);
+      const hit=!q||sg.label.toLowerCase().includes(q)||sg.id.toLowerCase().includes(q);
+      r.style.display=hit?"":"none"; if(hit) visible++;
+    }
+    g.style.display=visible?"":"none";
+  }
+}
+function updateRow(row){
+  const o=obs(row.dataset.sign);
+  for(const b of row.querySelectorAll(".tri button")) b.setAttribute("aria-pressed", String(Number(b.dataset.state)===o.state));
+  const a=row.querySelector(".alpha"); a.disabled=o.state===0; a.value=o.alpha;
+  row.querySelector(".alpha-val").textContent=o.alpha.toFixed(2);
+}
+
+function renderResults(){
+  const el=document.getElementById("results");
+  if(!S.manifest||!S.profiles.length){ el.innerHTML='<p class="inf">No results yet.</p>'; return; }
+  const r=S.last;
+  const items = r.rows.map(x=>({...x,kind:"dx",sortKey:x.id}));
+  if(r.residual) items.push({...r.residual,kind:"res",id:"zzz_none",name:"None of the above (misfit)",sortKey:"zzz_none"});
+  items.sort((a,b)=>b.posterior-a.posterior||a.sortKey.localeCompare(b.sortKey));
+  let html="";
+  items.forEach((it,i)=>{
+    const isRes=it.kind==="res";
+    html+=`<article class="result ${isRes?"residual":""}">
+      <div class="result-head">
+        <div class="result-title"><span class="rank">${String(i+1).padStart(2,"0")}</span><strong>${esc(it.name)}</strong>${isRes?"":`<span class="sid">${esc(it.id)}</span>`}
+        ${isRes&&it.U>0?`<span class="badge">misfit U = ${it.U.toFixed(2)}</span>`:""}</div>
+        <div class="metrics"><span class="pct" title="Relative support">${pct(it.posterior)}</span>
+          ${isRes?"":`<span class="E" title="Evidence balance">E ${it.E===null?"n/a":signed(it.E)}</span>`}</div>
+      </div>
+      <div class="bar"><div class="fill" style="width:${Math.min(100,it.posterior*100).toFixed(2)}%"></div></div>
+      <details><summary>Evidence breakdown</summary>${isRes?residualDetail(it):dxDetail(it)}</details>
+    </article>`;
+  });
+  el.innerHTML=html;
+}
+function dxDetail(it){
+  const sg=id=>S.signIndex.get(id);
+  let h=`<table><tr><th>Observation</th><th>State / α</th><th class="num">Δ log-odds</th><th>Source</th></tr>`;
+  if(!it.contrib.length) h+=`<tr><td colspan="4" class="inf">No observed signs with evidence for this profile.</td></tr>`;
+  for(const [id,d] of it.contrib){
+    const o=obs(id); const e=S.profiles.find(p=>p.id===it.id).signs.get(id);
+    h+=`<tr><td>${esc(sg(id).label)}<br><span class="sign-def">${esc(e.definition)}</span></td>
+      <td>${o.state===1?"Present":o.state===-1?"Absent":"?"} / ${o.alpha.toFixed(2)}</td>
+      <td class="num ${d>=0?"d-pos":"d-neg"}">${signed(d)}</td>
+      <td class="sign-def">${esc(e.source)}</td></tr>`;
+  }
+  h+=`</table><p class="sign-def">S = ${it.S.toFixed(3)} · prior = ${it.prior.toFixed(3)} · E = ${it.E===null?"n/a":signed(it.E)}</p>`;
+  if(it.unknown.length){
+    h+=`<p class="sign-def">High-yield untested: ${it.unknown.map(u=>esc(sg(u.id).label)).join(" · ")}</p>`;
+  }
+  return h;
+}
+function residualDetail(it){
+  let h=`<p class="sign-def">S₀ = log(prior₀) + γ·U = ${it.S0.toFixed(3)} · U = ${it.U.toFixed(3)} · γ = ${S.gamma.toFixed(2)}</p>`;
+  h+=`<p class="sign-def">Top-N (pre-residual): ${it.topN.map(esc).join(" · ")}</p>`;
+  if(it.uTerms.length){
+    h+=`<table><tr><th>Contradicted finding</th><th class="num">Best Δ among top-N</th></tr>`;
+    for(const t of it.uTerms) h+=`<tr><td>${esc(S.signIndex.get(t.id).label)}</td><td class="num d-neg">${signed(t.value)}</td></tr>`;
+    h+=`</table>`;
+  } else h+=`<p class="sign-def">No observed sign is contradicted by all top-N profiles.</p>`;
+  return h;
+}
+
+/* ---------------- evidence visualization ---------------- */
+// Stable per-diagnosis colors, independent of ranking. The residual has its own shape/color.
+const PLOT_COLORS = ["#4fa3ff","#3fb950","#f0883e","#d2a8ff","#39c5cf","#e3b341","#ff7b72","#7ee2b8"];
+function colorForId(id){ return PLOT_COLORS[parseInt(fnv1a(id).slice(-2),16) % PLOT_COLORS.length]; }
+function signed1(x){ return (x>=0?"+":"") + x.toFixed(1); }
+
+// Optional third view. Camera state lives outside renderPlot so live recomputes
+// do not reset the user's rotation/zoom.
+const V3 = {yaw:0.62, pitch:0.30, dist:6.4, auto:false, raf:null, drag:null, hits:[], embedBasis:null};
+
+// Two-dimensional projection of the full evidence vector:
+//   x = E (balance/coherence), y = ΔS = S - log(prior) = Σ α·log LR
+// Node area encodes normalized posterior support. This is a projection, not a
+// high-dimensional embedding: correlated signs are still assumed independent.
+function projectPoints(r){
+  const pts = r.rows.map(row=>({
+    kind:"dx", id:row.id, name:row.name, E:row.E,
+    x: row.E===null ? 0 : row.E,
+    y: row.S - Math.log(row.prior),
+    posterior: row.posterior, row
+  }));
+  if(r.residual){
+    pts.push({
+      kind:"res", id:"none", name:"None of the above (misfit)", E:null,
+      x: r.residual.U > 0 ? -1 : 0,
+      y: r.residual.S0 - Math.log(S.prior0),
+      posterior: r.residual.posterior, row:r.residual
+    });
+  }
+  return pts;
+}
+function plotTip(p){
+  if(p.kind==="root"){
+    return `${p.name}\nZero evidence vector — branch origin.\nDistance from a diagnosis ≈ √(Σ Δ′²), its total evidence magnitude.`;
+  }
+  if(p.kind==="res"){
+    return `${p.name}\nsupport ${pct(p.posterior)}\nU ${p.row.U.toFixed(3)} · γ ${S.gamma.toFixed(2)}\nS₀ ${p.row.S0.toFixed(3)}\nMisfit axis only: E is not defined for the residual.`;
+  }
+  const top = p.row.contrib.slice(0,5).map(([id,d])=>`${S.signIndex.get(id)?.label||id}: ${signed(d)}`).join("\n");
+  return `${p.name} (${p.id})\nsupport ${pct(p.posterior)}\nE ${p.E===null?"n/a":signed(p.E)}\nΔS ${p.y.toFixed(3)} · S ${p.row.S.toFixed(3)}\nprior ${p.row.prior.toFixed(3)}${top?"\nTop drivers:\n"+top:""}`;
+}
+function renderPlot(){
+  const el = document.getElementById("plot");
+  if(!el) return;
+  if(!S.last || !S.profiles.length){ el.innerHTML='<p class="inf">Load a ZIP to build the evidence map.</p>'; return; }
+  el.innerHTML = S.plotMode==="heat" ? renderHeatmap()
+    : (S.plotMode==="tree3d" || S.plotMode==="embed") ? renderTree3D() : renderTree();
+  for(const b of document.querySelectorAll("#plotbar [data-plot-mode]")){
+    const on = b.dataset.plotMode===S.plotMode;
+    if(on) b.classList.add("active"); else b.classList.remove("active");
+    b.setAttribute("aria-pressed", String(on));
+  }
+  if(S.plotMode==="tree3d" || S.plotMode==="embed"){ wireTree3D(); drawTree3D(); }
+  else { V3.auto=false; V3.raf=null; }
+}
+function plotYTicks(min,max){
+  const span=max-min;
+  return [...new Set([min+span*0.08, 0, max-span*0.08].map(v=>Number(v.toFixed(2))))]
+    .filter(v=>v>=min&&v<=max);
+}
+function renderTree(){
+  const pts=projectPoints(S.last);
+  const W=760,H=380,m={l:58,r:26,t:26,b:54};
+  const pw=W-m.l-m.r, ph=H-m.t-m.b;
+  let yMin=0,yMax=0;
+  for(const p of pts){ yMin=Math.min(yMin,p.y); yMax=Math.max(yMax,p.y); }
+  if(yMax-yMin<1e-9){ yMin=-1; yMax=1; }
+  const pad=(yMax-yMin)*0.12; yMin-=pad; yMax+=pad;
+  const sx=x=>m.l+(x+1)/2*pw;
+  const sy=y=>m.t+(yMax-y)/(yMax-yMin)*ph;
+  const ox=sx(0), oy=sy(0);
+
+  let h=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Evidence tree: diagnosis branches in balance-strength space">`;
+  h+=`<defs><marker id="ev-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"></path></marker></defs>`;
+  h+=`<rect x="${m.l}" y="${m.t}" width="${pw}" height="${ph}" fill="#101820" stroke="#2b3743"/>`;
+  for(const x of [-1,-0.5,0,0.5,1]){
+    const px=sx(x);
+    h+=`<line class="grid" x1="${px}" y1="${m.t}" x2="${px}" y2="${m.t+ph}"/>`;
+    if(x===-1||x===0||x===1) h+=`<text class="tick" x="${px}" y="${m.t+ph+15}" text-anchor="middle">${x===0?"neutral":x<0?"against":"for"}</text>`;
+  }
+  for(const y of plotYTicks(yMin,yMax)){
+    const py=sy(y);
+    h+=`<line class="grid" x1="${m.l}" y1="${py}" x2="${m.l+pw}" y2="${py}"/>`;
+    h+=`<text class="tick" x="${m.l-8}" y="${py+3}" text-anchor="end">${y.toFixed(1)}</text>`;
+  }
+  h+=`<line class="axis" x1="${ox}" y1="${m.t}" x2="${ox}" y2="${m.t+ph}"/>`;
+  h+=`<line class="axis" x1="${m.l}" y1="${oy}" x2="${m.l+pw}" y2="${oy}"/>`;
+  h+=`<text class="caption" x="${m.l+pw/2}" y="${H-6}" text-anchor="middle">Evidence balance E — coherent contradiction ← → coherent support</text>`;
+  h+=`<text class="caption" transform="translate(14 ${m.t+ph/2}) rotate(-90)" text-anchor="middle">ΔS = Σ α·log(LR) — log-likelihood shift from prior</text>`;
+
+  for(const p of [...pts].sort((a,b)=>a.posterior-b.posterior)){
+    const x=sx(p.x), y=sy(p.y), col=p.kind==="res"?"#b083f0":colorForId(p.id);
+    const w=1+4*Math.sqrt(Math.max(p.posterior,0));
+    h+=`<line class="branch" x1="${ox}" y1="${oy}" x2="${x}" y2="${y}" stroke="${col}" stroke-width="${w.toFixed(2)}" marker-end="url(#ev-arrow)"><title>${esc(plotTip(p))}</title></line>`;
+  }
+  h+=`<circle cx="${ox}" cy="${oy}" r="4" fill="#e6edf3"/>`;
+  h+=`<text class="caption" x="${ox+8}" y="${oy+14}">prior / no evidence</text>`;
+
+  const placed=[];
+  for(const p of [...pts].sort((a,b)=>b.posterior-a.posterior)){
+    const x=sx(p.x), y=sy(p.y), col=p.kind==="res"?"#b083f0":colorForId(p.id);
+    const r=5+16*Math.sqrt(Math.max(p.posterior,0));
+    if(p.kind==="res"){
+      h+=`<rect x="${(x-r*0.78).toFixed(2)}" y="${(y-r*0.78).toFixed(2)}" width="${(r*1.56).toFixed(2)}" height="${(r*1.56).toFixed(2)}" transform="rotate(45 ${x.toFixed(2)} ${y.toFixed(2)})" fill="${col}" fill-opacity="0.82" stroke="#e6edf3" stroke-width="1"><title>${esc(plotTip(p))}</title></rect>`;
+    }else{
+      h+=`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${r.toFixed(2)}" fill="${col}" fill-opacity="0.82" stroke="#e6edf3" stroke-width="1"><title>${esc(plotTip(p))}</title></circle>`;
+    }
+    const side=p.x>=0?1:-1;
+    let ly=y, n=0;
+    while(placed.some(q=>q.side===side&&Math.abs(ly-q.y)<24)&&n<5){ n++; ly += n%2 ? n*13 : -n*13; }
+    placed.push({side,y:ly});
+    const lx=side>0?x+r+7:x-r-7, anchor=side>0?"start":"end";
+    const metric=p.kind==="res"?`misfit U ${p.row.U.toFixed(2)}`:`E ${p.E===null?"n/a":signed(p.E)}`;
+    h+=`<text class="node-label" x="${lx.toFixed(2)}" y="${ly.toFixed(2)}" text-anchor="${anchor}"><tspan>${esc(p.name)}</tspan><tspan class="caption" x="${lx.toFixed(2)}" dy="13">${pct(p.posterior)} · ${metric}</tspan></text>`;
+  }
+  h+=`</svg>`;
+  h+=`<p class="sign-def">Branches start at the no-evidence state. Vertical position = net log-likelihood shift; horizontal position = balance of evidence; node area = relative support. Purple diamond is the misfit residual (misfit axis, not E).</p>`;
+  return h;
+}
+
+/* ---------------- optional 3D evidence tree ---------------- */
+// Third axis = log(prior): the part of S not already shown by ΔS. Branches
+// start on the z-axis at each diagnosis's own prior plane, then run in that
+// plane to (E, ΔS). Everything is deterministic; no WebGL/CDN dependency.
+function projectPoints3D(r){
+  const pts = projectPoints(r).map(p=>({
+    ...p, lp: Math.log(p.kind==="res" ? S.prior0 : p.row.prior)
+  }));
+  let yAbs=0, zMin=Infinity, zMax=-Infinity;
+  for(const p of pts){
+    yAbs=Math.max(yAbs,Math.abs(p.y));
+    zMin=Math.min(zMin,p.lp); zMax=Math.max(zMax,p.lp);
+  }
+  const yScale=Math.max(1e-9,yAbs/1.35);
+  const zMid=(zMin+zMax)/2, zScale=Math.max(1e-9,(zMax-zMin)/2);
+  for(const p of pts){ p.X=p.x; p.Y=p.y/yScale; p.Z=(p.lp-zMid)/zScale; }
+  return {pts,yScale,zMid,zScale,zMin,zMax};
+}
+
+/* Evidence embedding: deterministic classical MDS of the diagnosis × sign Δ
+   matrix. Rows are the no-evidence root, all diagnoses, and the residual
+   misfit vector. Axes are arbitrary; distances and neighbours are meaningful.
+   Power iteration + deflation keeps it dependency-free and reproducible. */
+function matVec(A,v){ return A.map(row=>row.reduce((s,x,j)=>s+x*v[j],0)); }
+function vecNorm(v){ return Math.sqrt(v.reduce((s,x)=>s+x*x,0)); }
+function v3TopEigen(A,count){
+  const work=A.map(row=>row.slice()), out=[];
+  for(let c=0;c<count;c++){
+    const n=work.length;
+    let v=Array.from({length:n},(_,i)=>Math.sin((i+1)*1.7+c*0.37));
+    for(const prev of out){
+      const dot=v.reduce((s,x,i)=>s+x*prev.vector[i],0);
+      v=v.map((x,i)=>x-dot*prev.vector[i]);
+    }
+    let nv=vecNorm(v);
+    if(nv<1e-12){ v=Array.from({length:n},(_,i)=>i===c?1:0); nv=vecNorm(v); }
+    v=v.map(x=>x/nv);
+    for(let it=0;it<240;it++){
+      let w=matVec(work,v);
+      for(const prev of out){
+        const dot=w.reduce((s,x,i)=>s+x*prev.vector[i],0);
+        w=w.map((x,i)=>x-dot*prev.vector[i]);
+      }
+      const wn=vecNorm(w);
+      if(wn<1e-12) break;
+      w=w.map(x=>x/wn);
+      const align=w.reduce((s,x,i)=>s+x*v[i],0);
+      v=w;
+      if(Math.abs(align)>1-1e-12) break;
+    }
+    let lambda=v.reduce((s,x,i)=>s+x*matVec(work,v)[i],0);
+    if(!Number.isFinite(lambda) || lambda<1e-10) lambda=0;
+    let mi=0;
+    for(let i=1;i<n;i++) if(Math.abs(v[i])>Math.abs(v[mi])) mi=i;
+    const sg=v[mi]<0?-1:1;
+    v=v.map(x=>sg*x);
+    out.push({lambda,vector:v});
+    for(let i=0;i<n;i++) for(let j=0;j<n;j++) work[i][j]-=lambda*v[i]*v[j];
+  }
+  return out;
+}
+function embeddingData(r, align=true){
+  if(!r || !r.residual) return null;
+  const active=[...r.active].sort((a,b)=>{
+    const oa=S.signIndex.get(a)?.order??1e9, ob=S.signIndex.get(b)?.order??1e9;
+    return oa-ob || a.localeCompare(b);
+  });
+  if(!active.length) return null;
+  const byId=new Map(r.rows.map(row=>[row.id,new Map(row.contrib)]));
+  const uTerms=new Map(r.residual.uTerms.map(t=>[t.id,t.value]));
+  const meta=[{key:"@root",kind:"root",name:"No evidence (root)",posterior:null,row:null}];
+  for(const row of r.rows.slice().sort((a,b)=>a.id.localeCompare(b.id))){
+    meta.push({key:row.id,kind:"dx",name:row.name,posterior:row.posterior,row});
+  }
+  meta.push({key:"@res",kind:"res",name:"None of the above (misfit)",posterior:r.residual.posterior,row:r.residual});
+
+  const vecs=meta.map(m=>{
+    if(m.kind==="root") return active.map(()=>0);
+    if(m.kind==="res") return active.map(id=>Math.max(0,-(uTerms.get(id)||0)));
+    const cm=byId.get(m.key);
+    return active.map(id=>cm.get(id)||0);
+  });
+  const n=vecs.length, D=Array.from({length:n},()=>new Array(n).fill(0));
+  for(let i=0;i<n;i++) for(let j=i+1;j<n;j++){
+    let s2=0;
+    for(let k=0;k<active.length;k++){ const d=vecs[i][k]-vecs[j][k]; s2+=d*d; }
+    D[i][j]=D[j][i]=Math.sqrt(s2);
+  }
+  const d2=D.map(row=>row.map(v=>v*v));
+  const rowMean=d2.map(row=>row.reduce((a,b)=>a+b,0)/n);
+  const grand=rowMean.reduce((a,b)=>a+b,0)/n;
+  const B=d2.map((row,i)=>row.map((v,j)=>-0.5*(v-rowMean[i]-rowMean[j]+grand)));
+
+  let eig=v3TopEigen(B,3);
+  // Keep component orientation/order stable across live recomputes.
+  // The audit calls with align=false so printed coordinates are history-independent.
+  if(align && V3.embedBasis && V3.embedBasis.length===3 && V3.embedBasis[0]?.length===n){
+    const perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+    let best=perms[0], bestScore=-Infinity;
+    for(const p of perms){
+      let score=0;
+      for(let c=0;c<3;c++) score+=Math.abs(eig[c].vector.reduce((s,x,i)=>s+x*V3.embedBasis[p[c]][i],0));
+      if(score>bestScore){ bestScore=score; best=p; }
+    }
+    const reordered=best.map(c=>eig[c]);
+    for(let c=0;c<3;c++){
+      const dot=reordered[c].vector.reduce((s,x,i)=>s+x*V3.embedBasis[c][i],0);
+      if(dot<0) reordered[c]={lambda:reordered[c].lambda,vector:reordered[c].vector.map(x=>-x)};
+    }
+    eig=reordered;
+  }
+  if(align) V3.embedBasis=eig.map(e=>e.vector.slice());
+
+  const raw=meta.map((m,i)=>[0,1,2].map(c=>{
+    const e=eig[c];
+    return e && e.lambda>0 ? Math.sqrt(e.lambda)*e.vector[i] : 0;
+  }));
+  const mean=[0,1,2].map(c=>raw.reduce((s,v)=>s+v[c],0)/n);
+  const centred=raw.map(v=>v.map((x,c)=>x-mean[c]));
+  let maxAbs=1e-9;
+  for(const v of centred) for(const x of v) maxAbs=Math.max(maxAbs,Math.abs(x));
+  const k=1.35/maxAbs;
+  const pts=meta.map((m,i)=>({
+    kind:m.kind, id:m.key, name:m.name, posterior:m.posterior, row:m.row,
+    E:m.kind==="dx" ? m.row.E : null,
+    c1:centred[i][0], c2:centred[i][1], c3:centred[i][2],
+    X:centred[i][0]*k, Y:centred[i][1]*k, Z:centred[i][2]*k,
+    rootDist:D[0][i]
+  }));
+  return {pts,active,eigvals:eig.map(e=>e.lambda),scale:k};
+}
+function projectPointsEmbedding(r){
+  const e=embeddingData(r);
+  if(!e) return null;
+  return {pts:e.pts,embed:e};
+}
+function renderTree3D(){
+  const embed=S.plotMode==="embed";
+  if(embed && !S.last.active.length){
+    return `<p class="inf">No observations yet — mark signs above to build the embedding.</p>`;
+  }
+  const label=embed
+    ? "3D evidence embedding: components of the diagnosis-by-sign Δ matrix"
+    : "3D evidence tree: x = evidence balance, y = log-likelihood shift, z = log prior";
+  const note=embed
+    ? `Components 1–3 are the leading eigenvectors of the double-centred matrix of Euclidean distances between evidence vectors (root = zero vector, residual = misfit vector). <b>Axes are an arbitrary rotation: distances and neighbours are meaningful, individual coordinates are not.</b> Sphere area = relative support; purple diamond = residual. Deterministic and refreshes with every observation.`
+    : `Axes: x = evidence balance E, y = ΔS (log-likelihood shift), z = log(prior). Each branch starts at its own prior plane on the z-axis; sphere area = relative support. Purple diamond = residual on the misfit axis. A deterministic projection, not a learned embedding or calibrated probability surface.`;
+  return `<div class="v3-toolbar">
+    <button class="btn" id="v3-reset" type="button">Reset view</button>
+    <button class="btn" id="v3-spin" type="button">Auto-rotate: ${V3.auto?"on":"off"}</button>
+  </div>
+  <canvas id="v3canvas" width="760" height="420" role="img" aria-label="${esc(label)}"></canvas>
+  <p class="v3-readout sign-def" id="v3-readout">Drag to rotate · wheel to zoom · hover a node for its evidence.</p>
+  <p class="sign-def">${note}</p>`;
+}
+function wireTree3D(){
+  const c=document.getElementById("v3canvas");
+  if(!c || typeof c.getContext!=="function") return;
+  const reset=document.getElementById("v3-reset");
+  if(reset) reset.addEventListener("click",()=>{
+    V3.yaw=0.62; V3.pitch=0.30; V3.dist=6.4; drawTree3D();
+  });
+  const spin=document.getElementById("v3-spin");
+  if(spin) spin.addEventListener("click",()=>{
+    V3.auto=!V3.auto;
+    spin.textContent="Auto-rotate: "+(V3.auto?"on":"off");
+    if(V3.auto && !V3.raf) V3.raf=requestAnimationFrame(v3tick);
+    if(!V3.auto && V3.raf){ cancelAnimationFrame(V3.raf); V3.raf=null; }
+  });
+  c.addEventListener("pointerdown",e=>{
+    V3.drag={x:e.clientX,y:e.clientY};
+    try{ if(c.setPointerCapture) c.setPointerCapture(e.pointerId); }catch(_){}
+  });
+  for(const ev of ["pointerup","pointercancel"]) c.addEventListener(ev,()=>{V3.drag=null;});
+  c.addEventListener("pointermove",e=>{
+    if(V3.drag){
+      V3.yaw -= (e.clientX-V3.drag.x)*0.008;
+      V3.pitch = Math.max(-1.35,Math.min(1.35,V3.pitch+(e.clientY-V3.drag.y)*0.008));
+      V3.drag={x:e.clientX,y:e.clientY}; drawTree3D(); return;
+    }
+    const box=c.getBoundingClientRect();
+    const mx=(e.clientX-box.left)*c.width/box.width, my=(e.clientY-box.top)*c.height/box.height;
+    let best=null, bd=Infinity;
+    for(const h of V3.hits){
+      const d=Math.hypot(h.x-mx,h.y-my);
+      if(d<h.r+5 && d<bd){ bd=d; best=h; }
+    }
+    const out=document.getElementById("v3-readout");
+    if(out) out.textContent = best ? plotTip(best.p)
+      : "Drag to rotate · wheel to zoom · hover a node for its evidence.";
+  });
+  c.addEventListener("wheel",e=>{
+    e.preventDefault();
+    V3.dist=Math.max(3.2,Math.min(16,V3.dist*Math.exp(e.deltaY*0.0012)));
+    drawTree3D();
+  },{passive:false});
+}
+function v3tick(){
+  V3.raf=null;
+  if(!V3.auto || (S.plotMode!=="tree3d" && S.plotMode!=="embed")) return;
+  V3.yaw+=0.003; drawTree3D(); V3.raf=requestAnimationFrame(v3tick);
+}
+function v3project(p,cam,F,W,H){
+  const fx=-cam.x, fy=-cam.y, fz=-cam.z, fl=Math.hypot(fx,fy,fz)||1;
+  const f=[fx/fl,fy/fl,fz/fl];
+  let rx=-f[2], rz=f[0]; const rl=Math.hypot(rx,rz)||1; rx/=rl; rz/=rl;
+  const u=[-rz*f[1], rz*f[0]-rx*f[2], rx*f[1]];
+  const vx=p[0]-cam.x, vy=p[1]-cam.y, vz=p[2]-cam.z;
+  const depth=vx*f[0]+vy*f[1]+vz*f[2];
+  if(depth<=0.2) return null;
+  return {
+    x: W/2 + F*(vx*rx+vz*rz)/depth,
+    y: H/2 - F*(vx*u[0]+vy*u[1]+vz*u[2])/depth,
+    depth
+  };
+}
+function drawTree3D(){
+  const c=document.getElementById("v3canvas");
+  if(!c || typeof c.getContext!=="function") return;
+  const ctx=c.getContext("2d"); if(!ctx) return;
+  const W=c.width, H=c.height, F=W*1.95;
+  const cam={
+    x: V3.dist*Math.cos(V3.pitch)*Math.sin(V3.yaw),
+    y: V3.dist*Math.sin(V3.pitch),
+    z: V3.dist*Math.cos(V3.pitch)*Math.cos(V3.yaw)
+  };
+  const isEmbed=S.plotMode==="embed";
+  const proj=isEmbed ? projectPointsEmbedding(S.last) : projectPoints3D(S.last);
+  if(!proj) return;
+  const pts=proj.pts;
+  const screen=new Map();
+  for(const p of pts){
+    const q=v3project([p.X,p.Y,p.Z],cam,F,W,H);
+    if(q) screen.set(p,q);
+  }
+  V3.hits=[];
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle="#101820"; ctx.fillRect(0,0,W,H);
+  const seg=(a,b,color,width)=>{
+    const pa=v3project(a,cam,F,W,H), pb=v3project(b,cam,F,W,H);
+    if(!pa||!pb) return;
+    ctx.beginPath(); ctx.moveTo(pa.x,pa.y); ctx.lineTo(pb.x,pb.y);
+    ctx.strokeStyle=color; ctx.lineWidth=width; ctx.stroke();
+  };
+  const label=(text,pos)=>{
+    const q=v3project(pos,cam,F,W,H); if(!q) return;
+    ctx.font="10px system-ui,sans-serif"; ctx.textAlign="center";
+    ctx.strokeStyle="#0f1419"; ctx.lineWidth=3;
+    ctx.strokeText(text,q.x,q.y); ctx.fillStyle="#9aa9b8"; ctx.fillText(text,q.x,q.y);
+  };
+
+  // Ground grid and axes.
+  ctx.setLineDash([3,3]); ctx.strokeStyle="#26313c"; ctx.lineWidth=1;
+  for(let t=-1.2;t<=1.201;t+=0.4){
+    seg([t,-1.2,0],[t,1.2,0],"#26313c",1);
+    seg([-1.2,t,0],[1.2,t,0],"#26313c",1);
+  }
+  ctx.setLineDash([]);
+  seg([0,0,-1.3],[0,0,1.3],"#46545f",1.5);
+  if(isEmbed){
+    label("component 1",[1.35,0,0]); label("component 2",[0,1.35,0]);
+    label("component 3",[0,0,1.45]);
+    for(const t of [-1,0,1]){
+      seg([t,-0.04,0],[t,0.04,0],"#6b7a88",1);
+      label(t.toFixed(0),[t,-0.16,0]);
+    }
+  } else {
+    const spine=pts.filter(p=>p.kind==="dx").sort((a,b)=>a.Z-b.Z);
+    for(let i=1;i<spine.length;i++) seg([0,0,spine[i-1].Z],[0,0,spine[i].Z],"#3d4a58",2);
+    for(const p of spine){
+      const q=v3project([0,0,p.Z],cam,F,W,H); if(!q) continue;
+      ctx.beginPath(); ctx.arc(q.x,q.y,2,0,Math.PI*2);
+      ctx.fillStyle=colorForId(p.id); ctx.fill();
+    }
+    for(const t of [-1,0,1]){
+      seg([t,-0.04,0],[t,0.04,0],"#6b7a88",1);
+      label(signed1(t*proj.yScale),[t,-0.16,0]);
+      seg([0,0,t-0.03],[0,0,t+0.03],"#6b7a88",1);
+      label(Math.exp(proj.zMid+t*proj.zScale).toFixed(3),[0,-0.14,t]);
+    }
+    label("against (−1) E",[-1.3,0,0]); label("for (+1) E",[1.3,0,0]);
+    label("ΔS ↑",[0,1.32,0]); label("log(prior) ↑",[0,0,1.45]);
+  }
+
+  // Branches, far to near.
+  const root=isEmbed ? pts.find(p=>p.kind==="root") : null;
+  const start=root?[root.X,root.Y,root.Z]:[0,0,0];
+  for(const p of [...pts].filter(p=>p.kind!=="root").sort((a,b)=>a.posterior-b.posterior)){
+    const col=p.kind==="res"?"#b083f0":colorForId(p.id);
+    seg(isEmbed?start:[0,0,p.Z],[p.X,p.Y,p.Z],col+"99",1+3*Math.sqrt(Math.max(p.posterior,0)));
+  }
+  const origin=isEmbed ? (root?screen.get(root):null) : v3project([0,0,0],cam,F,W,H);
+  if(origin){
+    ctx.beginPath(); ctx.arc(origin.x,origin.y,isEmbed?4:3,0,Math.PI*2);
+    ctx.fillStyle="#e6edf3"; ctx.fill();
+    if(isEmbed){
+      ctx.font="10px system-ui,sans-serif"; ctx.textAlign="left";
+      ctx.fillStyle="#9aa9b8"; ctx.fillText("no evidence",origin.x+7,origin.y+4);
+      V3.hits.push({x:origin.x,y:origin.y,r:8,p:root});
+    }
+  }
+
+  // Nodes, far to near; hit boxes power the hover readout.
+  const placed=[];
+  for(const p of [...pts].filter(p=>p.kind!=="root").sort((a,b)=>(screen.get(b)?.depth||0)-(screen.get(a)?.depth||0))){
+    const q=screen.get(p); if(!q) continue;
+    const col=p.kind==="res"?"#b083f0":colorForId(p.id);
+    const r=(5+15*Math.sqrt(Math.max(p.posterior,0)))*(V3.dist/q.depth);
+    if(p.kind==="res"){
+      ctx.beginPath();
+      ctx.moveTo(q.x,q.y-r); ctx.lineTo(q.x+r,q.y);
+      ctx.lineTo(q.x,q.y+r); ctx.lineTo(q.x-r,q.y); ctx.closePath();
+      ctx.fillStyle=col+"dd"; ctx.fill();
+      ctx.strokeStyle="#e6edf3"; ctx.lineWidth=1; ctx.stroke();
+    } else {
+      const g=ctx.createRadialGradient(q.x-r*0.35,q.y-r*0.35,r*0.08,q.x,q.y,r);
+      g.addColorStop(0,"#ffffff"); g.addColorStop(0.22,col); g.addColorStop(1,col+"aa");
+      ctx.beginPath(); ctx.arc(q.x,q.y,r,0,Math.PI*2);
+      ctx.fillStyle=g; ctx.fill();
+      ctx.strokeStyle="#e6edf3"; ctx.lineWidth=1; ctx.stroke();
+    }
+    V3.hits.push({x:q.x,y:q.y,r,p});
+  }
+  for(const p of [...pts].filter(p=>p.kind!=="root").sort((a,b)=>b.posterior-a.posterior)){
+    const q=screen.get(p); if(!q) continue;
+    const r=(5+15*Math.sqrt(Math.max(p.posterior,0)))*(V3.dist/q.depth);
+    const side=q.x>=W/2?1:-1;
+    let ly=q.y, n=0;
+    while(placed.some(o=>o.side===side&&Math.abs(ly-o.y)<20)&&n<6){ n++; ly += n%2 ? n*13 : -n*13; }
+    placed.push({side,y:ly});
+    const lx=q.x+side*(r+6);
+    const metric=p.kind==="res" ? `misfit U ${p.row.U.toFixed(2)}`
+      : `E ${p.E===null?"n/a":signed(p.E)}`;
+    ctx.textAlign=side>0?"left":"right";
+    ctx.strokeStyle="#0f1419"; ctx.lineWidth=3;
+    ctx.font="11px system-ui,sans-serif";
+    ctx.strokeText(p.name,lx,ly); ctx.fillStyle="#e6edf3"; ctx.fillText(p.name,lx,ly);
+    ctx.font="10px system-ui,sans-serif";
+    const sub=`${pct(p.posterior)} · ${metric}`;
+    ctx.strokeText(sub,lx,ly+12); ctx.fillStyle="#9aa9b8"; ctx.fillText(sub,lx,ly+12);
+  }
+}
+function heatCell(d,maxAbs,tip){
+  const a=Math.min(0.85,Math.abs(d)/maxAbs*0.85);
+  const bg=d>=0?`rgba(63,185,80,${a.toFixed(3)})`:`rgba(248,81,73,${a.toFixed(3)})`;
+  const txt=Math.abs(d)<1e-9?"·":signed1(d);
+  return `<td style="background:${bg}" title="${esc(tip)}">${txt}</td>`;
+}
+function renderHeatmap(){
+  const active=[...S.last.active].sort((a,b)=>{
+    const oa=S.signIndex.get(a)?.order??1e9, ob=S.signIndex.get(b)?.order??1e9;
+    return oa-ob || a.localeCompare(b);
+  });
+  if(!active.length) return `<p class="inf">No observations yet — mark signs above to populate the map.</p>`;
+  const rows=S.last.rows.slice().sort((a,b)=>b.posterior-a.posterior);
+  const byId=new Map(rows.map(r=>[r.id,new Map(r.contrib)]));
+  const res=S.last.residual, uTerms=new Map((res?.uTerms||[]).map(t=>[t.id,t.value]));
+  let maxAbs=1e-9;
+  for(const id of active){
+    for(const r of rows) maxAbs=Math.max(maxAbs,Math.abs(byId.get(r.id).get(id)||0));
+    if(res) maxAbs=Math.max(maxAbs,Math.abs(uTerms.get(id)||0));
+  }
+  let h=`<div class="heat"><table><thead><tr><th>Observed sign</th>`;
+  for(const r of rows) h+=`<th title="${esc(r.name)}">${esc(r.name)}</th>`;
+  if(res) h+=`<th title="Evidence-driven misfit residual">None</th>`;
+  h+=`</tr></thead><tbody>`;
+  for(const id of active){
+    const sg=S.signIndex.get(id);
+    h+=`<tr><td class="sign" title="${esc(sg?.definition||id)}">${esc(sg?.label||id)}</td>`;
+    for(const r of rows){
+      const d=byId.get(r.id).get(id)||0;
+      const e=S.profiles.find(p=>p.id===r.id).signs.get(id);
+      h+=heatCell(d,maxAbs,`${sg?.label||id} × ${r.name}\nΔ' = ${d.toFixed(3)}\nsource: ${esc(e?.source||"not provided")}`);
+    }
+    if(res){
+      const d=uTerms.get(id)||0;
+      h+=heatCell(d,maxAbs,`${sg?.label||id} × None of the above\nBest Δ among top-N = ${d.toFixed(3)}\nThis sign is contradicted by all top-N profiles.`);
+    }
+    h+=`</tr>`;
+  }
+  h+=`</tbody></table></div>`;
+  h+=`<p class="sign-def">Δ' = α·log(LR). Green supports a column, red contradicts it, · is neutral. The residual column shows the best contradicted Δ among the pre-residual top-${TOP_N}.</p>`;
+  return h;
+}
+
+function renderPrint(){
+  if(!S.manifest||!S.last){ document.getElementById("print-sheet").textContent=""; return; }
+  const r=S.last, L=[];
+  const line=s=>L.push(s);
+  line("DIFFERENTIAL EVIDENCE — AUDIT RECORD");
+  line("Generated: "+new Date().toISOString());
+  line("Research prototype. Unvalidated user-supplied profiles. Naive Bayes (conditional independence assumed).");
+  line("");
+  line(`Manifest: ${S.manifest.title} | schema_version=${SCHEMA_VERSION} | FNV-1a=${S.manifestHash}`);
+  line("");
+  line("PROFILES");
+  for(const p of S.profiles) line(`  ${p.id} | ${p.name} | prior_prob=${p.prior.toFixed(4)} | lr_reference=${p.lr_reference}`);
+  line("");
+  line(`PARAMETERS gamma=${S.gamma.toFixed(2)} prior0=${S.prior0.toFixed(3)} topN=${TOP_N}`);
+  line("");
+  line("CASE OBSERVATIONS");
+  for(const id of S.referenced){
+    const o=obs(id);
+    line(`  ${id} | ${o.state===1?"present":o.state===-1?"absent":"unknown"} | alpha=${o.alpha.toFixed(2)}`);
+  }
+  line("");
+  line("RESULTS (sorted by normalized relative support)");
+  const items=r.rows.map(x=>({...x,kind:"dx",k:x.id}));
+  if(r.residual) items.push({...r.residual,kind:"res",name:"None of the above (misfit)",k:"zzz_none"});
+  items.sort((a,b)=>b.posterior-a.posterior||a.k.localeCompare(b.k));
+  let rank=0;
+  for(const it of items){
+    rank++;
+    if(it.kind==="res"){ line(`${rank}. ${it.name} | support=${pct(it.posterior)} | S0=${it.S0.toFixed(3)} | U=${it.U.toFixed(3)} | topN=${it.topN.join(",")}`); continue; }
+    line(`${rank}. ${it.name} (${it.id}) | support=${pct(it.posterior)} | E=${it.E===null?"n/a":signed(it.E)} | S=${it.S.toFixed(3)} | prior=${it.prior.toFixed(4)}`);
+    for(const [sid,d] of it.contrib){
+      const e=S.profiles.find(p=>p.id===it.id).signs.get(sid); const o=obs(sid);
+      line(`     ${sid} | ${o.state===1?"+":o.state===-1?"-":"?"} alpha=${o.alpha.toFixed(2)} | lr+=${e.lrPos} lr-=${e.lrNeg} | delta=${signed(d)}`);
+      line(`       source: ${e.source}`);
+    }
+  }
+  line("");
+  line("EVIDENCE MAP PROJECTION (x=balance E, y=ΔS from prior, z=log(prior) in 3D; support encoded by node area)");
+  for(const p of projectPoints3D(r).pts){
+    line(`  ${p.name} | x=${p.x.toFixed(3)} | y=${p.y.toFixed(3)} | log(prior)=${p.lp.toFixed(3)} | scene z=${p.Z.toFixed(3)} | support=${pct(p.posterior)} | kind=${p.kind}`);
+  }
+  line("");
+  const emb=embeddingData(r,false);
+  if(emb){
+    line("EVIDENCE EMBEDDING (components 1-3 = leading eigenvectors of the double-centred Δ-distance matrix; axes are an arbitrary rotation)");
+    line(`  observed signs: ${emb.active.join(", ")}`);
+    line(`  eigenvalues: ${emb.eigvals.map(v=>v.toFixed(4)).join(" , ")}`);
+    for(const p of emb.pts){
+      line(`  ${p.name} | c1=${p.c1.toFixed(4)} | c2=${p.c2.toFixed(4)} | c3=${p.c3.toFixed(4)} | dist_from_root=${p.rootDist.toFixed(4)} | kind=${p.kind}`);
+    }
+  } else line("EVIDENCE EMBEDDING: unavailable (no observed signs)");
+  line("");
+  line("VALIDATION");
+  for(const e of S.errors) line("  ERROR "+e);
+  for(const w of S.warnings) line("  WARN "+w);
+  for(const i of S.infos) line("  INFO "+i);
+  if(!S.errors.length&&!S.warnings.length) line("  none");
+  document.getElementById("print-sheet").textContent=L.join("\n");
+}
+
+/* ---------------- wiring ---------------- */
+const drop=document.getElementById("drop"), file=document.getElementById("file");
+drop.addEventListener("click",()=>file.click());
+drop.addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){ e.preventDefault(); file.click(); }
+});
+file.addEventListener("change",()=>{ if(file.files[0]) loadZip(file.files[0]); });
+for(const ev of ["dragenter","dragover"]) drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over");});
+for(const ev of ["dragleave","drop"]) drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over");});
+drop.addEventListener("drop",e=>{const f=e.dataTransfer.files[0]; if(f) loadZip(f);});
+
+document.getElementById("gamma").addEventListener("input",e=>{
+  S.gamma=parseFloat(e.target.value);
+  document.getElementById("gammaOut").textContent=S.gamma.toFixed(2);
+  recompute();
+});
+document.getElementById("prior0").addEventListener("input",e=>{
+  S.prior0=Math.pow(10,parseFloat(e.target.value));
+  document.getElementById("prior0Out").textContent=S.prior0.toFixed(3);
+  recompute();
+});
+document.getElementById("filter").addEventListener("input",e=>{S.filter=e.target.value;applyFilter();});
+document.getElementById("plotbar").addEventListener("click",e=>{
+  const b=e.target.closest("[data-plot-mode]"); if(!b) return;
+  S.plotMode=b.dataset.plotMode; renderPlot();
+});
+document.getElementById("reset").addEventListener("click",()=>{
+  for(const id of S.obs.keys()) S.obs.set(id,{state:0,alpha:1});
+  renderMatrix(); recompute();
+});
+document.getElementById("print").addEventListener("click",()=>{renderPrint();window.print();});
+
+document.getElementById("matrix").addEventListener("click",e=>{
+  const b=e.target.closest(".tri button"); if(!b) return;
+  const row=b.closest(".sign-row"), id=row.dataset.sign, st=Number(b.dataset.state);
+  const o=obs(id); S.obs.set(id,{state:o.state===st?0:st,alpha:o.alpha});
+  updateRow(row); recompute();
+});
+document.getElementById("matrix").addEventListener("input",e=>{
+  if(!e.target.classList.contains("alpha")) return;
+  const row=e.target.closest(".sign-row"), id=row.dataset.sign, o=obs(id);
+  S.obs.set(id,{state:o.state,alpha:parseFloat(e.target.value)});
+  row.querySelector(".alpha-val").textContent=o.alpha.toFixed(2);
+  recompute();
+});
+</script>
+</body>
+</html>

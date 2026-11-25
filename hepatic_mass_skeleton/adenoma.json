@@ -1,0 +1,128 @@
+/**
+ * Hepatic adenoma (adenoma) — SKELETON profile.
+ * All LRs are neutral 1/1 placeholders. Replace before clinical or research use.
+ * NOT FOR CLINICAL USE.
+ */
+{
+  "schema_version": 1,
+  "id": "adenoma",
+  "name": "Hepatic adenoma",
+  "prior_prob": 0.04,
+  "lr_reference": "SKELETON — replace with comparator description.",
+  "signs": {
+    // morph_cystic_fluid — Lesion is a simple fluid collection without a solid component.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "morph_cystic_fluid": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "Lesion is a simple fluid collection without a solid component."},
+    // morph_septations — Internal septations are present within the lesion.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "morph_septations": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "Internal septations are present within the lesion."},
+    // morph_daughter_cysts — Daughter cysts, hydatid sand, or a detached germinal membrane are present.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "morph_daughter_cysts": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "Daughter cysts, hydatid sand, or a detached germinal membrane are present."},
+    // morph_calcification — Calcification is present in the lesion wall or matrix.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "morph_calcification": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "Calcification is present in the lesion wall or matrix."},
+    // morph_macroscopic_fat — Gross fat is present within the lesion, not merely intracellular lipid.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "morph_macroscopic_fat": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "Gross fat is present within the lesion, not merely intracellular lipid."},
+    // morph_hemorrhage — Blood products are present within the lesion.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "morph_hemorrhage": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "Blood products are present within the lesion."},
+    // morph_necrosis — Central necrosis, liquefaction, or debris is present.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "morph_necrosis": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "Central necrosis, liquefaction, or debris is present."},
+    // morph_intralesional_gas — Gas is present within the lesion.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "morph_intralesional_gas": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "Gas is present within the lesion."},
+    // morph_central_scar — A central scar is present.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "morph_central_scar": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "A central scar is present."},
+    // morph_capsule — An enhancing rim or pseudocapsule surrounds the lesion.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "morph_capsule": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "An enhancing rim or pseudocapsule surrounds the lesion."},
+    // morph_mural_nodule — A mural nodule or soft-tissue component projects into a cystic lesion.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "morph_mural_nodule": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "A mural nodule or soft-tissue component projects into a cystic lesion."},
+    // morph_wall_thickening — The wall of a cystic or necrotic lesion is thick and irregular.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "morph_wall_thickening": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "The wall of a cystic or necrotic lesion is thick and irregular."},
+    // morph_biliary_dilatation — Intrahepatic bile ducts proximal to the lesion are dilated.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "morph_biliary_dilatation": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "Intrahepatic bile ducts proximal to the lesion are dilated."},
+    // morph_capsular_retraction — The liver capsule is retracted adjacent to the lesion.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "morph_capsular_retraction": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "The liver capsule is retracted adjacent to the lesion."},
+    // morph_no_mass_effect — Lesion is geographic and does not displace vessels or distort architecture.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "morph_no_mass_effect": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "Lesion is geographic and does not displace vessels or distort architecture."},
+    // us_hyperechoic — Lesion is hyperechoic relative to liver on B-mode US.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "us_hyperechoic": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "Lesion is hyperechoic relative to liver on B-mode US."},
+    // us_hypoechoic — Lesion is hypoechoic relative to liver on B-mode US.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "us_hypoechoic": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "Lesion is hypoechoic relative to liver on B-mode US."},
+    // us_posterior_acoustic_enhancement — Increased through-transmission behind the lesion on B-mode US.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "us_posterior_acoustic_enhancement": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "Increased through-transmission behind the lesion on B-mode US."},
+    // us_doppler_flow — Internal flow is detected on color or power Doppler US.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "us_doppler_flow": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "Internal flow is detected on color or power Doppler US."},
+    // us_ceus_centripetal_fill_in — CEUS shows peripheral nodular enhancement with centripetal fill-in.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "us_ceus_centripetal_fill_in": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "CEUS shows peripheral nodular enhancement with centripetal fill-in."},
+    // us_ceus_washout — CEUS shows late-phase washout relative to surrounding liver.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "us_ceus_washout": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "CEUS shows late-phase washout relative to surrounding liver."},
+    // us_ceus_spokewheel — CEUS shows a spoke-wheel arterial vascular pattern.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "us_ceus_spokewheel": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "CEUS shows a spoke-wheel arterial vascular pattern."},
+    // ct_fluid_attenuation — Non-contrast CT attenuation is in the fluid range (0-20 HU).
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "ct_fluid_attenuation": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "Non-contrast CT attenuation is in the fluid range (0-20 HU)."},
+    // ct_fat_attenuation — Non-contrast CT attenuation is negative (fat density).
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "ct_fat_attenuation": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "Non-contrast CT attenuation is negative (fat density)."},
+    // ct_hyperdense_hemorrhage — Non-contrast CT shows hyperdense acute hemorrhage.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "ct_hyperdense_hemorrhage": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "Non-contrast CT shows hyperdense acute hemorrhage."},
+    // ct_arterial_hyperenhancement — Arterial-phase CT shows enhancement greater than liver.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "ct_arterial_hyperenhancement": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "Arterial-phase CT shows enhancement greater than liver."},
+    // ct_portal_washout — Portal venous or delayed CT shows washout relative to liver.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "ct_portal_washout": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "Portal venous or delayed CT shows washout relative to liver."},
+    // ct_delayed_enhancement — Enhancement persists or increases on delayed CT phases.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "ct_delayed_enhancement": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "Enhancement persists or increases on delayed CT phases."},
+    // ct_target_sign — CT shows a peripheral enhancing rim with central low attenuation.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "ct_target_sign": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "CT shows a peripheral enhancing rim with central low attenuation."},
+    // mr_t2_marked_hyperintense — Lesion is markedly hyperintense on T2-weighted MRI (lightbulb sign).
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "mr_t2_marked_hyperintense": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "Lesion is markedly hyperintense on T2-weighted MRI (lightbulb sign)."},
+    // mr_t1_hyperintense — Lesion is hyperintense on T1-weighted MRI relative to liver.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "mr_t1_hyperintense": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "Lesion is hyperintense on T1-weighted MRI relative to liver."},
+    // mr_diffusion_restriction — High b-value DWI hyperintensity with corresponding low ADC.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "mr_diffusion_restriction": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "High b-value DWI hyperintensity with corresponding low ADC."},
+    // mr_arterial_hyperenhancement — Arterial-phase MRI shows enhancement greater than liver.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "mr_arterial_hyperenhancement": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "Arterial-phase MRI shows enhancement greater than liver."},
+    // mr_washout — Portal venous or delayed MRI shows washout relative to liver.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "mr_washout": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "Portal venous or delayed MRI shows washout relative to liver."},
+    // mr_hbp_hypointense — Lesion is hypointense relative to liver on hepatobiliary-phase MRI.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "mr_hbp_hypointense": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "Lesion is hypointense relative to liver on hepatobiliary-phase MRI."},
+    // mr_hbp_isohyperintense — Lesion is iso- or hyperintense relative to liver on hepatobiliary-phase MRI.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "mr_hbp_isohyperintense": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "Lesion is iso- or hyperintense relative to liver on hepatobiliary-phase MRI."},
+    // mr_opposed_phase_drop — Signal drops on opposed-phase compared with in-phase GRE MRI.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "mr_opposed_phase_drop": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "Signal drops on opposed-phase compared with in-phase GRE MRI."},
+    // mr_progressive_fill_in — MRI shows peripheral nodular enhancement with progressive centripetal fill-in.
+    // SKELETON: replace with literature-derived LR and PMID/DOI citation.
+    "mr_progressive_fill_in": {"lr_pos": 1, "lr_neg": 1, "source": "SKELETON — replace with literature value", "definition": "MRI shows peripheral nodular enhancement with progressive centripetal fill-in."}
+  }
+}

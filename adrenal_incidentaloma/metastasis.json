@@ -1,0 +1,53 @@
+/**
+ * Adrenal metastasis (metastasis) — imaging sign likelihood ratios.
+ * Citations are // comments beside the values they justify.
+ * Prior: adrenal metastasis accounts for a minority of incidentalomas in unselected
+ * adults but is more common in patients with a known primary malignancy
+ * (working weight; no single prevalence source located).
+ * NOT FOR CLINICAL USE.
+ */
+{
+  "schema_version": 1,
+  "id": "metastasis",
+  "name": "Adrenal metastasis",
+  "prior_prob": 0.15,
+  "lr_reference": "Comparator cohorts of the cited studies; not a single common reference.",
+  "signs": {
+    // nc_ct_lt_10hu — Unenhanced CT attenuation below 10 HU.
+    // Derived: metastases are usually >10 HU, though some lipid-rich metastases exist.
+    "nc_ct_lt_10hu": {"lr_pos": 0.30, "lr_neg": 1.3, "source": "general radiology review (derived)", "definition": "Unenhanced CT attenuation of the adrenal lesion is below 10 Hounsfield units (lipid-rich attenuation)."},
+    // ct_rapid_washout — Absolute washout >50% on delayed CT.
+    // Derived: metastases show slow washout; rapid washout argues against metastasis.
+    "ct_rapid_washout": {"lr_pos": 0.20, "lr_neg": 2.0, "source": "general radiology review (derived)", "definition": "Absolute washout >50% (or relative washout >40%) on delayed contrast-enhanced CT, typical of adenoma."},
+    // nc_ct_hyperdense_hemorrhage — Markedly high attenuation (>60 HU) on non-contrast CT.
+    // Derived: metastases are not typically acutely hyperdense unless hemorrhagic.
+    "nc_ct_hyperdense_hemorrhage": {"lr_pos": 0.10, "lr_neg": 1.1, "source": "general radiology review (derived)", "definition": "Unenhanced CT attenuation is markedly high (about >60 HU), consistent with acute blood."},
+    // cystic_fluid_attenuation — Water-density attenuation with no solid component.
+    // Derived: metastases are solid soft-tissue attenuations, not simple water-density cysts.
+    "cystic_fluid_attenuation": {"lr_pos": 0.10, "lr_neg": 1.3, "source": "general radiology review (derived)", "definition": "Lesion attenuation is at water density (about 0-20 HU) with no enhancing solid component."},
+    // size_gt_4cm — Largest diameter exceeds 4 cm.
+    // Derived: metastases are often larger; size supports but does not prove metastasis.
+    "size_gt_4cm": {"lr_pos": 2.5, "lr_neg": 0.6, "source": "general radiology review (derived)", "definition": "Largest adrenal lesion diameter exceeds 4 cm."},
+    // morph_heterogeneous — Heterogeneous attenuation / necrosis.
+    // Derived: metastases are often heterogeneous or necrotic.
+    "morph_heterogeneous": {"lr_pos": 3.0, "lr_neg": 0.5, "source": "general radiology review (derived)", "definition": "Lesion shows heterogeneous attenuation, necrosis, or cystic/necrotic areas."},
+    // morph_calcification — Calcification within the lesion.
+    // Derived: calcification can occur in metastases (especially after treatment).
+    "morph_calcification": {"lr_pos": 1.5, "lr_neg": 0.8, "source": "general radiology review (derived)", "definition": "Calcification is present within the adrenal lesion."},
+    // bilateral — Adrenal lesions on both sides.
+    // Derived: metastases are frequently bilateral.
+    "bilateral": {"lr_pos": 3.5, "lr_neg": 0.5, "source": "general radiology review (derived)", "definition": "Adrenal lesions are present on both sides."},
+    // bilateral_multiple_nodules — Bilateral multiple small nodules.
+    // Derived: metastases are usually one or a few dominant masses, not a hyperplasia nodule pattern.
+    "bilateral_multiple_nodules": {"lr_pos": 0.40, "lr_neg": 1.0, "source": "general radiology review (derived)", "definition": "Both adrenals are enlarged with multiple small nodules (hyperplasia pattern), rather than a single dominant mass."},
+    // local_invasion — Infiltration of adjacent organs or vessels.
+    // Derived: metastases can be locally invasive.
+    "local_invasion": {"lr_pos": 2.0, "lr_neg": 0.7, "source": "general radiology review (derived)", "definition": "Lesion infiltrates adjacent organs or vessels (locally invasive)."},
+    // morph_smooth_well_circumscribed — Smooth, well-defined borders.
+    // Derived: metastases are often ill-defined; smooth margins argue against metastasis.
+    "morph_smooth_well_circumscribed": {"lr_pos": 0.30, "lr_neg": 1.4, "source": "general radiology review (derived)", "definition": "Lesion has smooth, well-defined borders."},
+    // fat_within_lesion — Gross fat within the lesion.
+    // Derived: macroscopic fat is rare in metastasis.
+    "fat_within_lesion": {"lr_pos": 0.10, "lr_neg": 1.1, "source": "general radiology review (derived)", "definition": "Gross fat (negative HU) is present within the adrenal lesion (adrenal myelolipoma pattern)."}
+  }
+}

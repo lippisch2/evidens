@@ -1,0 +1,137 @@
+/**
+ * Hepatocellular carcinoma (hcc) — imaging sign likelihood ratios.
+ * Citations are // comments beside the values they justify.
+ * Prior: One of the most frequent primary malignant liver lesions (PMID 31752038). Assumption: mixed adult referral population, not a cirrhosis-only cohort.
+ * NOT FOR CLINICAL USE.
+ */
+{
+  "schema_version": 1,
+  "id": "hcc",
+  "name": "Hepatocellular carcinoma",
+  "prior_prob": 0.16,
+  "lr_reference": "At-risk / chronic-liver-disease LI-RADS cohorts (PMID 33638582; PMID 35579711).",
+  "signs": {
+    // morph_cystic_fluid — Lesion is a simple fluid collection without a solid component.
+    // Derived: HCC is a solid lesion; cystic change is secondary.
+    "morph_cystic_fluid": {"lr_pos": 0.05, "lr_neg": 2.0, "source": "PMID 33638582", "definition": "Lesion is a simple fluid collection without a solid component."},
+    // morph_septations — Internal septations are present within the lesion.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "morph_septations": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Internal septations are present within the lesion."},
+    // morph_daughter_cysts — Daughter cysts, hydatid sand, or a detached germinal membrane are present.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "morph_daughter_cysts": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Daughter cysts, hydatid sand, or a detached germinal membrane are present."},
+    // morph_calcification — Calcification is present in the lesion wall or matrix.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "morph_calcification": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Calcification is present in the lesion wall or matrix."},
+    // morph_macroscopic_fat — Gross fat is present within the lesion, not merely intracellular lipid.
+    // Derived: HCC may contain fat but less than adenoma in the cited cohort.
+    "morph_macroscopic_fat": {"lr_pos": 0.5, "lr_neg": 1.2, "source": "PMID 32318848", "definition": "Gross fat is present within the lesion, not merely intracellular lipid."},
+    // morph_hemorrhage — Blood products are present within the lesion.
+    // Derived: HCC can contain hemorrhage/necrosis, especially when large.
+    "morph_hemorrhage": {"lr_pos": 2.0, "lr_neg": 0.6, "source": "PMID 33638582", "definition": "Blood products are present within the lesion."},
+    // morph_necrosis — Central necrosis, liquefaction, or debris is present.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "morph_necrosis": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Central necrosis, liquefaction, or debris is present."},
+    // morph_intralesional_gas — Gas is present within the lesion.
+    // Derived: gas suggests infection or intervention, not uncomplicated HCC.
+    "morph_intralesional_gas": {"lr_pos": 0.02, "lr_neg": 1.1, "source": "general imaging review (derived)", "definition": "Gas is present within the lesion."},
+    // morph_central_scar — A central scar is present.
+    // Derived: central scar is not a typical HCC major feature.
+    "morph_central_scar": {"lr_pos": 0.2, "lr_neg": 1.3, "source": "PMID 33638582", "definition": "A central scar is present."},
+    // morph_capsule — An enhancing rim or pseudocapsule surrounds the lesion.
+    // Enhancing capsule for HCC: pooled sens 52%, spec 90%.
+    // LR+ 0.52/0.10 = 5.20; LR- 0.48/0.90 = 0.53.
+    "morph_capsule": {"lr_pos": 5.2, "lr_neg": 0.53, "source": "PMID 33638582", "definition": "An enhancing rim or pseudocapsule surrounds the lesion."},
+    // morph_mural_nodule — A mural nodule or soft-tissue component projects into a cystic lesion.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "morph_mural_nodule": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "A mural nodule or soft-tissue component projects into a cystic lesion."},
+    // morph_wall_thickening — The wall of a cystic or necrotic lesion is thick and irregular.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "morph_wall_thickening": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "The wall of a cystic or necrotic lesion is thick and irregular."},
+    // morph_biliary_dilatation — Intrahepatic bile ducts proximal to the lesion are dilated.
+    // Derived: HCC can invade bile ducts but dilatation is less defining than for ICC.
+    "morph_biliary_dilatation": {"lr_pos": 0.5, "lr_neg": 1.2, "source": "PMID 36428949", "definition": "Intrahepatic bile ducts proximal to the lesion are dilated."},
+    // morph_capsular_retraction — The liver capsule is retracted adjacent to the lesion.
+    // Derived: capsular retraction is not a typical HCC major feature.
+    "morph_capsular_retraction": {"lr_pos": 0.3, "lr_neg": 1.3, "source": "PMID 33638582", "definition": "The liver capsule is retracted adjacent to the lesion."},
+    // morph_no_mass_effect — Lesion is geographic and does not displace vessels or distort architecture.
+    // Derived: HCC is a mass lesion with architectural distortion.
+    "morph_no_mass_effect": {"lr_pos": 0.05, "lr_neg": 2.0, "source": "PMID 33638582", "definition": "Lesion is geographic and does not displace vessels or distort architecture."},
+    // us_hyperechoic — Lesion is hyperechoic relative to liver on B-mode US.
+    // Derived: small HCC is often hypoechoic; large HCC can be heterogeneous/hyperechoic.
+    "us_hyperechoic": {"lr_pos": 1.5, "lr_neg": 0.8, "source": "PMID 15602218", "definition": "Lesion is hyperechoic relative to liver on B-mode US."},
+    // us_hypoechoic — Lesion is hypoechoic relative to liver on B-mode US.
+    // Derived: small HCC is commonly hypoechoic.
+    "us_hypoechoic": {"lr_pos": 2.0, "lr_neg": 0.6, "source": "PMID 15602218", "definition": "Lesion is hypoechoic relative to liver on B-mode US."},
+    // us_posterior_acoustic_enhancement — Increased through-transmission behind the lesion on B-mode US.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "us_posterior_acoustic_enhancement": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Increased through-transmission behind the lesion on B-mode US."},
+    // us_doppler_flow — Internal flow is detected on color or power Doppler US.
+    // Derived: increased Doppler flow should suggest HCC or FNH; Doppler alone is not highly specific.
+    "us_doppler_flow": {"lr_pos": 2.0, "lr_neg": 0.6, "source": "PMID 15602218; PMID 35552066", "definition": "Internal flow is detected on color or power Doppler US."},
+    // us_ceus_centripetal_fill_in — CEUS shows peripheral nodular enhancement with centripetal fill-in.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "us_ceus_centripetal_fill_in": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "CEUS shows peripheral nodular enhancement with centripetal fill-in."},
+    // us_ceus_washout — CEUS shows late-phase washout relative to surrounding liver.
+    // CEUS LI-RADS late mild washout OR 4.1; in a small series 5/6 HCC showed late reduced uptake.
+    // Derived LR magnitude from association and frequency.
+    "us_ceus_washout": {"lr_pos": 4.0, "lr_neg": 0.4, "source": "PMID 34783596; PMID 12811698", "definition": "CEUS shows late-phase washout relative to surrounding liver."},
+    // us_ceus_spokewheel — CEUS shows a spoke-wheel arterial vascular pattern.
+    // Derived: nonrim arterial hyperenhancement, not spoke-wheel, favors HCC.
+    "us_ceus_spokewheel": {"lr_pos": 0.3, "lr_neg": 1.4, "source": "PMID 34783596", "definition": "CEUS shows a spoke-wheel arterial vascular pattern."},
+    // ct_fluid_attenuation — Non-contrast CT attenuation is in the fluid range (0-20 HU).
+    // Derived: HCC is soft-tissue attenuation.
+    "ct_fluid_attenuation": {"lr_pos": 0.05, "lr_neg": 2.0, "source": "PMID 33638582", "definition": "Non-contrast CT attenuation is in the fluid range (0-20 HU)."},
+    // ct_fat_attenuation — Non-contrast CT attenuation is negative (fat density).
+    // Derived: HCC mean fat fraction 5.7%, lower discriminative value than adenoma.
+    "ct_fat_attenuation": {"lr_pos": 0.5, "lr_neg": 1.2, "source": "PMID 32318848", "definition": "Non-contrast CT attenuation is negative (fat density)."},
+    // ct_hyperdense_hemorrhage — Non-contrast CT shows hyperdense acute hemorrhage.
+    // Derived: HCC may hemorrhage spontaneously.
+    "ct_hyperdense_hemorrhage": {"lr_pos": 2.0, "lr_neg": 0.6, "source": "PMID 33638582", "definition": "Non-contrast CT shows hyperdense acute hemorrhage."},
+    // ct_arterial_hyperenhancement — Arterial-phase CT shows enhancement greater than liver.
+    // MRI APHE meta-analysis sens 85%, spec 57%; used as magnitude anchor for CT.
+    // LR+ 0.85/0.43 = 1.98; LR- 0.15/0.57 = 0.26.
+    "ct_arterial_hyperenhancement": {"lr_pos": 1.98, "lr_neg": 0.26, "source": "PMID 33638582", "definition": "Arterial-phase CT shows enhancement greater than liver."},
+    // ct_portal_washout — Portal venous or delayed CT shows washout relative to liver.
+    // MRI washout meta-analysis sens 77%, spec 74%; used as magnitude anchor for CT.
+    // LR+ 0.77/0.26 = 2.96; LR- 0.23/0.74 = 0.31.
+    "ct_portal_washout": {"lr_pos": 2.96, "lr_neg": 0.31, "source": "PMID 33638582", "definition": "Portal venous or delayed CT shows washout relative to liver."},
+    // ct_delayed_enhancement — Enhancement persists or increases on delayed CT phases.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "ct_delayed_enhancement": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Enhancement persists or increases on delayed CT phases."},
+    // ct_target_sign — CT shows a peripheral enhancing rim with central low attenuation.
+    // Derived: target sign is not an HCC major feature.
+    "ct_target_sign": {"lr_pos": 0.3, "lr_neg": 1.3, "source": "PMID 33638582", "definition": "CT shows a peripheral enhancing rim with central low attenuation."},
+    // mr_t2_marked_hyperintense — Lesion is markedly hyperintense on T2-weighted MRI (lightbulb sign).
+    // Derived: HCC is usually mild-to-moderately T2 hyperintense.
+    "mr_t2_marked_hyperintense": {"lr_pos": 0.4, "lr_neg": 1.3, "source": "PMID 33638582", "definition": "Lesion is markedly hyperintense on T2-weighted MRI (lightbulb sign)."},
+    // mr_t1_hyperintense — Lesion is hyperintense on T1-weighted MRI relative to liver.
+    // Derived: HCC is usually iso/hypointense on T1; focal hyperintensity may reflect fat or hemorrhage.
+    "mr_t1_hyperintense": {"lr_pos": 0.5, "lr_neg": 1.3, "source": "PMID 33638582", "definition": "Lesion is hyperintense on T1-weighted MRI relative to liver."},
+    // mr_diffusion_restriction — High b-value DWI hyperintensity with corresponding low ADC.
+    // Non-contrast MRI with T2+DWI+dual-GRE: sens 88.2%, spec 90.4% for HCC; DWI contribution not isolated.
+    "mr_diffusion_restriction": {"lr_pos": 3.0, "lr_neg": 0.4, "source": "PMID 32090520", "definition": "High b-value DWI hyperintensity with corresponding low ADC."},
+    // mr_arterial_hyperenhancement — Arterial-phase MRI shows enhancement greater than liver.
+    // Pooled MRI APHE sens 85%, spec 57% for HCC.
+    // LR+ 0.85/0.43 = 1.98; LR- 0.15/0.57 = 0.26.
+    "mr_arterial_hyperenhancement": {"lr_pos": 1.98, "lr_neg": 0.26, "source": "PMID 33638582", "definition": "Arterial-phase MRI shows enhancement greater than liver."},
+    // mr_washout — Portal venous or delayed MRI shows washout relative to liver.
+    // Pooled MRI washout sens 77%, spec 74% for HCC.
+    // LR+ 0.77/0.26 = 2.96; LR- 0.23/0.74 = 0.31.
+    "mr_washout": {"lr_pos": 2.96, "lr_neg": 0.31, "source": "PMID 33638582", "definition": "Portal venous or delayed MRI shows washout relative to liver."},
+    // mr_hbp_hypointense — Lesion is hypointense relative to liver on hepatobiliary-phase MRI.
+    // Gd-EOB-DTPA MRI with hepatobiliary phase algorithm: sens 87%, spec 92% for HCC ≤3 cm.
+    // Algorithm-level LR used as a magnitude anchor, not an isolated-feature LR.
+    // LR+ 0.87/0.08 = 10.88; LR- 0.13/0.92 = 0.14.
+    "mr_hbp_hypointense": {"lr_pos": 10.88, "lr_neg": 0.14, "source": "PMID 35579711", "definition": "Lesion is hypointense relative to liver on hepatobiliary-phase MRI."},
+    // mr_hbp_isohyperintense — Lesion is iso- or hyperintense relative to liver on hepatobiliary-phase MRI.
+    // Derived: most HCC are HBP hypointense; a well-differentiated subset can be iso/hyperintense.
+    "mr_hbp_isohyperintense": {"lr_pos": 0.2, "lr_neg": 2.5, "source": "PMID 39134943", "definition": "Lesion is iso- or hyperintense relative to liver on hepatobiliary-phase MRI."},
+    // mr_opposed_phase_drop — Signal drops on opposed-phase compared with in-phase GRE MRI.
+    // Derived: HCC mean fat fraction 5.7%, less discriminative than adenoma.
+    "mr_opposed_phase_drop": {"lr_pos": 0.5, "lr_neg": 1.2, "source": "PMID 32318848", "definition": "Signal drops on opposed-phase compared with in-phase GRE MRI."},
+    // mr_progressive_fill_in — MRI shows peripheral nodular enhancement with progressive centripetal fill-in.
+    // No discriminative literature located; neutral LR 1/1 assumption.
+    "mr_progressive_fill_in": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "MRI shows peripheral nodular enhancement with progressive centripetal fill-in."}
+  }
+}
