@@ -4,30 +4,29 @@ A zero-backend, single-file HTML/JS tool that scores **any user-supplied differe
 diagnosis bundle** against a case observation vector. Scoring is deterministic: no AI,
 no free-text sign matching, no server, no hidden model weights.
 
-The shipped bundles are a solid-renal-mass example (`demo_profiles.zip`), a hepatic-mass
-example (`hepatic_mass.zip` / `hepatic_mass_skeleton.zip`), an adrenal-incidentaloma
-example (`adrenal_incidentaloma.zip`), and a diffuse-parenchymal-lung-disease example
-(`pid_interstitial.zip`). The engine and schema are domain-agnostic — to author a bundle
-for another topic, follow [`Dk_guide.md`](Dk_guide.md).
-
-> **Research / decision-support prototype only.** Conditional independence between signs
-> is assumed. Outputs are normalized *relative support*, not clinical probabilities.
-> The demo bundles are not validated models and must not be used for patient care.
-
 ## Principle
 
-Evidens treats every candidate diagnosis as a separate Bayesian hypothesis. For each
-observed sign `i` it looks up the sign's positive/negative likelihood ratio for that
-diagnosis (`lr_pos` / `lr_neg`), converts them to log-space, applies the user-set
-confidence weight `αᵢ`, and accumulates the evidence shift:
+Most clinical practice runs on diagnostic scores and decision rules — Wells, LI-RADS,
+Fleischner, ACR appropriateness criteria, and the like. Each one is a useful, bounded
+instrument for a specific question, but they are usually hand-tuned, opaque in their
+weighting, and tied to a narrow clinical context. Evidens is a generalization of that
+idea: a single, transparent scoring engine for **any** differential diagnosis set,
+where every weight is an explicit likelihood ratio sourced from the literature, every
+sign is toggled by the clinician, and the arithmetic is visible at every step.
+
+Instead of a black-box algorithm, Evidens treats each candidate diagnosis as a separate
+Bayesian hypothesis. For each observed sign it applies the sign's positive/negative
+likelihood ratio (`lr_pos` / `lr_neg`), weights it by a user-set confidence `αᵢ`,
+and accumulates the log-evidence shift:
 
 ```
 Δ'ₖᵢ = αᵢ · log(LRₖᵢ)      # LR+ if sign present, LR− if absent
 Sₖ   = log(prior_probₖ) + Σ Δ'ₖᵢ
 ```
 
-Relative support is then the softmax over all diagnosis scores plus a residual
-hypothesis ("None of the above") that captures findings no top-3 diagnosis can explain:
+A residual hypothesis ("None of the above") captures findings no top-3 diagnosis can
+explain, so contradictory or unexpected evidence raises the misfit index rather than
+silently forcing a wrong choice:
 
 ```
 S₀ = log(prior₀) + γ · U        # U = misfit, γ = residual gain
@@ -35,9 +34,20 @@ S₀ = log(prior₀) + γ · U        # U = misfit, γ = residual gain
 
 The result is fully auditable: every `Δ'` contribution carries its source citation,
 the print sheet records all coordinates and validation messages, and nothing is
-learned or fit — the math is the same on every run.
+learned or fit — the math is the same on every run. It is a general-purpose shell for
+evidence-based differential scoring, not a replacement for clinical judgment.
 
-### What you see
+> **Research / decision-support prototype only.** Conditional independence between signs
+> is assumed. Outputs are normalized *relative support*, not clinical probabilities.
+> The demo bundles are not validated models and must not be used for patient care.
+
+The shipped bundles are a solid-renal-mass example (`demo_profiles.zip`), a hepatic-mass
+example (`hepatic_mass.zip` / `hepatic_mass_skeleton.zip`), an adrenal-incidentaloma
+example (`adrenal_incidentaloma.zip`), and a diffuse-parenchymal-lung-disease example
+(`pid_interstitial.zip`). The engine and schema are domain-agnostic — to author a bundle
+for another topic, follow [`Dk_guide.md`](Dk_guide.md).
+
+## What you see
 
 - **Observations matrix** — collapsible sign categories (morphology first, then
   modality-specific `us` / `ct` / `mri` signs for radiologic bundles), tri-state
