@@ -4,6 +4,18 @@
  * IDs are stable ASCII; labels are display-only English.
  * Likelihood ratios are derived from published radiology principles where counts are
  * available, otherwise from general radiology review (clearly labelled "derived").
+ * SCOPE: adults with an adrenal mass found incidentally on CT/MRI.
+ * EXCLUDED: primary adrenal lymphoma, adrenal sarcoma, neuroblastoma /
+ * ganglioneuroma (pediatric), granulomatous adrenalitis, hydatid cyst of the
+ * adrenal gland, and malignant pheochromocytoma as a separate entity.
+ * Hormonal workup signs (cortisol, metanephrines, DHEA-S) are out of scope:
+ * this bundle is imaging-based by design.
+ * DESIGN NOTES:
+ *   - morph_heterogeneous is an acknowledged compound sign (heterogeneity OR
+ *     necrosis) kept as one because the underlying evidence is qualitative;
+ *     splitting it would fabricate precision the sources do not provide.
+ *   - Priors are working weights and do NOT sum to 1 (sum 1.11); the engine
+ *     renormalizes them together with prior0, so posteriors are unaffected.
  * NOT FOR CLINICAL USE.
  */
 {
@@ -17,6 +29,20 @@
       "category": "Imaging (CT)",
       "definition": "Unenhanced CT attenuation of the adrenal lesion is below 10 Hounsfield units (lipid-rich attenuation).",
       "order": 10
+    },
+    {
+      "id": "mr_opposed_phase_signal_drop",
+      "label": "Opposed-phase signal drop (chemical shift MRI)",
+      "category": "Imaging (MRI)",
+      "definition": "Signal loss greater than 20% on opposed-phase compared with in-phase imaging (intracellular lipid).",
+      "order": 15
+    },
+    {
+      "id": "mr_t2_very_hyperintense",
+      "label": "Marked T2 hyperintensity",
+      "category": "Imaging (MRI)",
+      "definition": "Lesion is markedly hyperintense on T2-weighted MRI relative to liver and spleen.",
+      "order": 25
     },
     {
       "id": "ct_rapid_washout",

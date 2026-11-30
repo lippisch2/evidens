@@ -1,0 +1,92 @@
+/*
+ * Parenchymal interstitial lung disease (PID) — differential sign registry for Evidens.
+ * Signs are observable from HRCT imaging, pulmonary function testing, serology,
+ * demographics and exposure history in an adult with suspected diffuse parenchymal lung disease.
+ * IDs are stable ASCII; labels are display-only English.
+ * Likelihood ratios are derived from published radiology/ILDs literature where counts are
+ * available, otherwise from general ILD review (clearly labelled "derived").
+ * Signs are kept non-compound and non-redundant (e.g. lower-lobe predominance and
+ * basal predominance are not both encoded; reticulation and honeycombing are kept separate
+ * because they discriminate differently across the differential).
+ * SCOPE: adults referred for evaluation of diffuse parenchymal lung disease.
+ * EXCLUDED from this differential (handled by the residual or out of scope):
+ *   acute (non-fibrotic) hypersensitivity pneumonitis, pulmonary oedema, infection
+ *   (incl. miliary TB / viral pneumonia), lymphangitic carcinomatosis, PPFE,
+ *   drug-induced ILD as a standalone category (captured via drug_ild_exposure),
+ *   and unclassifiable IIP (residual "None of the above").
+ * DESIGN NOTES:
+ *   - Composite HRCT "pattern" signs (UIP/NSIP/OP pattern) were REMOVED: they double
+ *     count their own component findings under the conditional-independence assumption.
+ *   - Symptoms present in nearly every ILD (dyspnea, cough, fatigue) are held near LR 1.
+ *   - CRP and ESR are one biologically coupled signal and are kept as a single sign.
+ *   - Priors are working weights and do NOT sum to 1; the engine renormalizes with prior0.
+ * NOT FOR CLINICAL USE.
+ * Clinical signs (symptoms) and biology signs (laboratory/serum markers) are added
+ * alongside HRCT/PFT signs. They are kept non-compound (e.g. dyspnea and cough are
+ * separate) and are declared to be non-specific where they overlap across diagnoses.
+ */
+{
+  "schema_version": 1,
+  "title": "Parenchymal interstitial lung disease — literature-anchored sign registry",
+  "notes": "Adults with suspected diffuse parenchymal lung disease. Derived values are labelled in profile comments.",
+  "signs": [
+    {"id": "hrct_honeycombing", "label": "Honeycombing", "category": "HRCT finding", "definition": "Clustered cystic airspaces (typically 3-10 mm) with well-defined walls, usually subpleural and basal, representing end-stage fibrosis.", "order": 40},
+    {"id": "hrct_reticulation", "label": "Reticular opacities", "category": "HRCT finding", "definition": "Linear or reticular opacities (interlobular septal thickening) on HRCT.", "order": 50},
+    {"id": "hrct_ground_glass", "label": "Ground-glass opacities", "category": "HRCT finding", "definition": "Hazy increased lung attenuation with preservation of bronchial and vascular margins.", "order": 60},
+    {"id": "hrct_consolidation", "label": "Consolidation", "category": "HRCT finding", "definition": "Homogeneous increase in lung parenchymal attenuation that obscures the margins of vessels and airway walls (air bronchograms may be present).", "order": 70},
+    {"id": "hrct_traction_bronchiectasis", "label": "Traction bronchiectasis / bronchiolectasis", "category": "HRCT finding", "definition": "Bronchial or bronchiolar dilatation and distortion adjacent to areas of fibrosis.", "order": 80},
+    {"id": "hrct_mosaic_perfusion", "label": "Mosaic attenuation / perfusion", "category": "HRCT finding", "definition": "Patchy regions of differing attenuation secondary to small-airway disease or vascular heterogeneity.", "order": 90},
+    {"id": "hrct_air_trapping", "label": "Air trapping on expiratory HRCT", "category": "HRCT finding", "definition": "Persistent low-attenuation areas on expiratory HRCT that do not increase on inspiration, indicating small-airway obstruction.", "order": 100},
+    {"id": "hrct_centrilobular_nodules", "label": "Centrilobular nodules", "category": "HRCT finding", "definition": "Nodules located in the center of secondary lobules, sparing the pleura and fissures.", "order": 110},
+    {"id": "hrct_upper_lobe_predom", "label": "Upper lobe predominance", "category": "HRCT distribution", "definition": "Abnormalities are predominantly in the upper lobes (apical/upper zone).", "order": 120},
+    {"id": "hrct_lower_lobe_predom", "label": "Lower lobe predominance", "category": "HRCT distribution", "definition": "Abnormalities are predominantly in the lower lobes (bases).", "order": 130},
+    {"id": "hrct_subpleural", "label": "Subpleural distribution", "category": "HRCT distribution", "definition": "Abnormalities predominantly abut the pleura.", "order": 140},
+    {"id": "hrct_peribronchovascular", "label": "Peribronchovascular distribution", "category": "HRCT distribution", "definition": "Abnormalities predominantly around bronchi and vessels.", "order": 150},
+    {"id": "hrct_hilar_lymphadenopathy", "label": "Hilar / mediastinal lymphadenopathy", "category": "HRCT finding", "definition": "Enlarged hilar or mediastinal lymph nodes (short axis generally >10 mm).", "order": 160},
+    {"id": "hrct_eggshell_nodes", "label": "Eggshell / calcified hilar nodes", "category": "HRCT finding", "definition": "Peripheral calcification of hilar lymph nodes (eggshell pattern).", "order": 170},
+    {"id": "hrct_pleural_thickening", "label": "Pleural thickening / plaques", "category": "HRCT finding", "definition": "Focal or diffuse pleural thickening, or pleural plaques.", "order": 180},
+    {"id": "lung_volume_loss", "label": "Volume loss", "category": "Physiology / morphology", "definition": "Loss of lung volume (e.g. reduced lung size, elevated hemidiaphragm, crowding of vessels) consistent with fibrosis.", "order": 190},
+    {"id": "cyst_formation", "label": "Thin-walled cysts", "category": "HRCT finding", "definition": "Multiple thin-walled cysts (airspaces <2 mm to several cm) within the lung parenchyma.", "order": 200},
+    {"id": "pneumothorax_history", "label": "Recurrent spontaneous pneumothorax", "category": "History", "definition": "One or more episodes of spontaneous pneumothorax.", "order": 210},
+    {"id": "pft_restrictive", "label": "Restrictive physiology", "category": "Pulmonary function", "definition": "Reduced total lung capacity and/or forced vital capacity with normal or increased FEV1/FVC ratio.", "order": 220},
+    {"id": "pft_reduced_dlco", "label": "Reduced DLCO", "category": "Pulmonary function", "definition": "Reduced diffusing capacity for carbon monoxide (DLCO).", "order": 230},
+    {"id": "pft_obstructive", "label": "Obstructive physiology", "category": "Pulmonary function", "definition": "Reduced FEV1/FVC ratio (<0.70 post-bronchodilator).", "order": 240},
+    {"id": "age_over_60", "label": "Age over 60 years", "category": "Demographics", "definition": "Patient age greater than 60 years.", "order": 250},
+    {"id": "male_sex", "label": "Male sex", "category": "Demographics", "definition": "Male sex.", "order": 260},
+    {"id": "current_or_former_smoker", "label": "Current or former smoker", "category": "Exposure", "definition": "History of cigarette smoking (current or former).", "order": 270},
+    {"id": "occupational_dust_exposure", "label": "Occupational dust exposure", "category": "Exposure", "definition": "Occupational exposure to inorganic dusts (e.g. silica, asbestos, beryllium) or organic dusts.", "order": 280},
+    {"id": "avian_exposure", "label": "Avian / bird exposure", "category": "Exposure", "definition": "Exposure to birds or bird droppings (feather duvets, pigeons, parakeets, etc.).", "order": 290},
+    {"id": "moldy_home_exposure", "label": "Home mold / water-damage exposure", "category": "Exposure", "definition": "Exposure to damp or moldy home environment, humidifiers, or water-damaged buildings.", "order": 300},
+    {"id": "connective_tissue_disease", "label": "Known connective tissue disease", "category": "Comorbidity", "definition": "Previously diagnosed connective tissue disease (e.g. rheumatoid arthritis, systemic sclerosis, Sjögren syndrome, polymyositis).", "order": 310},
+    {"id": "ana_positive", "label": "ANA positive", "category": "Serology", "definition": "Antinuclear antibody positive.", "order": 320},
+    {"id": "rf_positive", "label": "Rheumatoid factor positive", "category": "Serology", "definition": "Rheumatoid factor positive.", "order": 330},
+    {"id": "acpa_positive", "label": "Anti-CCP positive", "category": "Serology", "definition": "Anti-cyclic citrullinated peptide antibody positive.", "order": 340},
+    {"id": "anca_positive", "label": "ANCA positive", "category": "Serology", "definition": "Anti-neutrophil cytoplasmic antibody positive.", "order": 350},
+    /* --- Clinical signs --- */
+    {"id": "exertional_dyspnea", "label": "Progressive exertional dyspnea", "category": "Clinical", "definition": "Progressive shortness of breath on exertion.", "order": 360},
+    {"id": "dry_cough", "label": "Chronic dry cough", "category": "Clinical", "definition": "Persistent non-productive cough.", "order": 370},
+    {"id": "fever", "label": "Fever", "category": "Clinical", "definition": "Documented or subjective fever.", "order": 380},
+    {"id": "weight_loss", "label": "Unintentional weight loss", "category": "Clinical", "definition": "Unintentional loss of body weight.", "order": 390},
+    {"id": "fatigue", "label": "Fatigue / malaise", "category": "Clinical", "definition": "Persistent fatigue or malaise.", "order": 400},
+    {"id": "arthralgia_myalgia", "label": "Arthralgia / myalgia", "category": "Clinical", "definition": "Joint and/or muscle pain.", "order": 410},
+    {"id": "raynaud_phenomenon", "label": "Raynaud phenomenon", "category": "Clinical", "definition": "Color changes of fingers/toes with cold or stress (Raynaud phenomenon).", "order": 420},
+    {"id": "mechanic_hands", "label": "Mechanic's hands", "category": "Clinical", "definition": "Hyperkeratotic, fissured skin of the lateral fingers (mechanic's hands).", "order": 430},
+    {"id": "malar_rash", "label": "Malar rash", "category": "Clinical", "definition": "Butterfly-shaped rash over the cheeks and nasal bridge.", "order": 440},
+    {"id": "sicca_symptoms", "label": "Sicca symptoms", "category": "Clinical", "definition": "Dry eyes and/or dry mouth (sicca symptoms).", "order": 450},
+    /* --- Biology signs --- */
+    {"id": "crp_esr_elevated", "label": "Elevated acute-phase reactants (CRP/ESR)", "category": "Biology", "definition": "Elevated C-reactive protein or erythrocyte sedimentation rate.", "order": 460},
+    {"id": "kl6_elevated", "label": "Elevated KL-6", "category": "Biology", "definition": "Elevated serum Krebs von den Lungen-6 (KL-6).", "order": 470},
+    {"id": "spd_elevated", "label": "Elevated SP-D", "category": "Biology", "definition": "Elevated serum surfactant protein D (SP-D).", "order": 480},
+    {"id": "ace_elevated", "label": "Elevated ACE", "category": "Biology", "definition": "Elevated serum angiotensin-converting enzyme (ACE).", "order": 490},
+    {"id": "immunoglobulins_elevated", "label": "Polyclonal hypergammaglobulinemia", "category": "Biology", "definition": "Polyclonal elevation of immunoglobulins (hypergammaglobulinemia).", "order": 500},
+    {"id": "hrct_reverse_halo", "label": "Reverse halo (atoll) sign", "category": "HRCT finding", "definition": "Central ground-glass surrounded by a denser ring of consolidation (atoll sign).", "order": 510},
+    {"id": "hrct_perilymphatic_nodules", "label": "Perilymphatic nodules", "category": "HRCT distribution", "definition": "Nodules along the pleura/fissures, interlobular septa and peribronchovascular interstitium.", "order": 520},
+    {"id": "hrct_bizarre_cysts", "label": "Bizarre-shaped cysts", "category": "HRCT finding", "definition": "Cysts with irregular, branching or bizarre outlines (as opposed to round, uniform thin-walled cysts).", "order": 530},
+    {"id": "fine_crackles", "label": "Fine (velcro) crackles", "category": "Clinical", "definition": "Fine end-inspiratory crackles on auscultation.", "order": 540},
+    {"id": "digital_clubbing", "label": "Digital clubbing", "category": "Clinical", "definition": "Loss of the nail-bed angle with drumstick fingers.", "order": 550},
+    {"id": "drug_ild_exposure", "label": "ILD-causing medication exposure", "category": "Exposure", "definition": "Current or past exposure to a medication associated with ILD (e.g. amiodarone, nitrofurantoin, methotrexate, bleomycin, immune checkpoint inhibitors).", "order": 560},
+    {"id": "bal_lymphocytosis", "label": "BAL lymphocytosis", "category": "Biology", "definition": "Bronchoalveolar lavage lymphocyte count elevated (typically >15%, often >30%).", "order": 570},
+    {"id": "bal_cd4_cd8_high", "label": "BAL CD4/CD8 ratio high", "category": "Biology", "definition": "Bronchoalveolar lavage CD4/CD8 ratio elevated (typically >=3.5).", "order": 580},
+    {"id": "sjogren_ab_positive", "label": "Anti-Ro / anti-La positive", "category": "Serology", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.", "order": 590}
+  ]
+}

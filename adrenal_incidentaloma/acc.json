@@ -47,6 +47,13 @@
     "morph_smooth_well_circumscribed": {"lr_pos": 0.20, "lr_neg": 1.6, "source": "general radiology review (derived)", "definition": "Lesion has smooth, well-defined borders."},
     // fat_within_lesion — Gross fat within the lesion.
     // Derived: ACC does not contain macroscopic fat.
-    "fat_within_lesion": {"lr_pos": 0.05, "lr_neg": 1.1, "source": "general radiology review (derived)", "definition": "Gross fat (negative HU) is present within the adrenal lesion (adrenal myelolipoma pattern)."}
+    "fat_within_lesion": {"lr_pos": 0.05, "lr_neg": 1.1, "source": "general radiology review (derived)", "definition": "Gross fat (negative HU) is present within the adrenal lesion (adrenal myelolipoma pattern)."},
+    // mr_opposed_phase_signal_drop — Signal loss greater than 20% on opposed-phase compared with in-phase imaging (intracellular lipid).
+    // Derived: chemical-shift signal loss is the hallmark MRI feature of lipid-rich adenoma; macroscopic fat (myelolipoma) causes interface artefact rather than uniform drop; lipid-rich hyperplasia partially overlaps.
+    "mr_opposed_phase_signal_drop": {"lr_pos": 0.1, "lr_neg": 1.5, "source": "general radiology review (derived)", "definition": "Signal loss greater than 20% on opposed-phase compared with in-phase imaging (intracellular lipid)."},
+    // mr_t2_very_hyperintense — Lesion is markedly hyperintense on T2-weighted MRI relative to liver and spleen.
+    // Derived: pheochromocytoma is the classic lightbulb lesion and simple cyst is bright fluid; hematoma brightness is stage-dependent (subacute); adenoma and myelolipoma are not T2 bright.
+    "mr_t2_very_hyperintense": {"lr_pos": 1.0, "lr_neg": 1.1, "source": "general radiology review (derived)", "definition": "Lesion is markedly hyperintense on T2-weighted MRI relative to liver and spleen."}
+
   }
 }

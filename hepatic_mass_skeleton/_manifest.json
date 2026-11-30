@@ -2,6 +2,21 @@
  * Hepatic mass — differential sign registry for Evidens.
  * Morphology signs are independent of imaging modality; US/CT/MRI signs are
  * technique-dependent. IDs are stable ASCII; labels are display-only English.
+ * SCOPE: adults (and hepatoblastoma for children) with a focal liver lesion.
+ * EXCLUDED: diffuse infiltrative disease, biliary hamartomas / von Meyenburg
+ * complexes and polycystic liver disease (multiple-lesion syndromes),
+ * hepatic pseudolesions (focal fat, perfusion anomalies), solitary necrotic
+ * nodule, fibrolamellar HCC, epithelioid hemangioendothelioma, angiosarcoma,
+ * undifferentiated embryonal sarcoma. Unclassifiable lesions fall to the
+ * misfit residual ("None of the above"), not a profile.
+ * DESIGN NOTES:
+ *   - Enter technique signs from ONE modality's workup: the ct_, mr_ and us_
+ *     signs are counterparts of the same observation; marking both modalities
+ *     present double counts it under the conditional-independence assumption.
+ *   - ct_target_sign and morph_daughter_cysts are named composite patterns kept
+ *     as single signs because the cited literature reports them as units.
+ *   - Priors are working weights for a mixed adult referral cohort
+ *     (PMID 31752038) and sum to 1.
  * NOT FOR CLINICAL USE.
  */
 {

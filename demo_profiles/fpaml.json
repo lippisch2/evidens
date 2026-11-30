@@ -1,99 +1,58 @@
+/**
+ * Fat-poor AML (fpaml) — imaging sign likelihood ratios.
+ * lr_reference: comparator population of each cited study (see per-sign comments).
+ * Prior: Remainder after the three RCC subtype priors; AML share approximated from PMID 39881216.
+ * NOT FOR CLINICAL USE.
+ */
 {
   "schema_version": 1,
   "id": "fpaml",
   "name": "Fat-poor AML",
-  "prior_prob": 0.12,
-  "lr_reference": "SYNTHETIC — no clinical reference population; values invented for demonstration",
+  "prior_prob": 0.187,
+  "lr_reference": "Comparator cohorts of the cited studies; not a single common reference.",
   "signs": {
-    "avid_corticomedullary_enhancement": {
-      "lr_pos": 2.5,
-      "lr_neg": 0.65,
-      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
-      "definition": "Marked enhancement during the corticomedullary phase relative to renal cortex."
-    },
-    "washout_on_equilibrium_phase": {
-      "lr_pos": 2.0,
-      "lr_neg": 0.75,
-      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
-      "definition": "Decrease in attenuation from corticomedullary to equilibrium phase."
-    },
-    "segmental_enhancement_inversion": {
-      "lr_pos": 0.5,
-      "lr_neg": 1.02,
-      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
-      "definition": "Reciprocal enhancement pattern between two segments of the mass."
-    },
-    "spoke_wheel_enhancement": {
-      "lr_pos": 0.4,
-      "lr_neg": 1.08,
-      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
-      "definition": "Central radiating enhancing strands with peripheral distribution."
-    },
-    "macroscopic_fat": {
-      "lr_pos": 0.3,
-      "lr_neg": 1.25,
-      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
-      "definition": "Fat density/intensity within the mass visible on CT or MRI."
-    },
-    "central_necrosis": {
-      "lr_pos": 0.5,
-      "lr_neg": 1.1,
-      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
-      "definition": "Central non-enhancing area of liquefactive debris."
-    },
-    "calcification": {
-      "lr_pos": 0.5,
-      "lr_neg": 1.08,
-      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
-      "definition": "Calcific foci within the mass on unenhanced CT."
-    },
-    "capsule": {
-      "lr_pos": 0.9,
-      "lr_neg": 1.02,
-      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
-      "definition": "Well-defined low-signal rim surrounding the lesion."
-    },
-    "intratumoral_gas": {
-      "lr_pos": 0.02,
-      "lr_neg": 1.0,
-      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
-      "definition": "Gas density within the mass; unexpected for a solid renal neoplasm."
-    },
-    "hemorrhage_on_mri": {
-      "lr_pos": 2.4,
-      "lr_neg": 0.65,
-      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
-      "definition": "Intracellular methemoglobin / susceptibility effect within the mass."
-    },
-    "loss_of_signal_opposed_phase": {
-      "lr_pos": 5.0,
-      "lr_neg": 0.35,
-      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
-      "definition": "Drop of signal on opposed-phase compared with in-phase GRE imaging."
-    },
-    "high_t2_signal": {
-      "lr_pos": 0.7,
-      "lr_neg": 1.08,
-      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
-      "definition": "Markedly hyperintense mass on heavily T2-weighted sequences."
-    },
-    "anemia": {
-      "lr_pos": 0.8,
-      "lr_neg": 1.05,
-      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
-      "definition": "Low hemoglobin attributed to erythropoietin dysregulation or chronic disease."
-    },
-    "erythrocytosis": {
-      "lr_pos": 0.9,
-      "lr_neg": 1.02,
-      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
-      "definition": "Elevated hemoglobin/hematocrit with suspected erythropoietin production."
-    },
-    "hypertension": {
-      "lr_pos": 1.0,
-      "lr_neg": 1.0,
-      "source": "SYNTHETIC — not literature; placeholder value for interface testing",
-      "definition": "Elevated blood pressure, potentially renin-mediated."
-    }
+    // avid_corticomedullary_enhancement — Marked enhancement during the corticomedullary phase (high enhancement index or iodine concentration).
+    // derived: minimal-fat AML showed higher attenuation in all imaging phases (PMID 26663389).
+    "avid_corticomedullary_enhancement": {"lr_pos": 1.2, "lr_neg": 0.9, "source": "PMID 26663389", "definition": "Marked enhancement during the corticomedullary phase (high enhancement index or iodine concentration)."},
+    // washout_on_equilibrium_phase — Decrease in attenuation from corticomedullary to equilibrium phase (absence of prolonged enhancement).
+    // Inverse of prolonged enhancement, which was present in 69% of minimal-fat AML (PMID 26663389).
+    "washout_on_equilibrium_phase": {"lr_pos": 0.4, "lr_neg": 6.54, "source": "PMID 26663389", "definition": "Decrease in attenuation from corticomedullary to equilibrium phase (absence of prolonged enhancement)."},
+    // prolonged_enhancement — Persistent or progressive enhancement on delayed phases rather than washout.
+    // PMID 26663389: prolonged enhancement PPV 62.5%, NPV 90.8% at prevalence 29/143.
+    // Derived sens 64.1%, spec 90.2% -> LR+ 0.641/0.098 = 6.54; LR- 0.359/0.902 = 0.40.
+    "prolonged_enhancement": {"lr_pos": 6.54, "lr_neg": 0.4, "source": "PMID 26663389", "definition": "Persistent or progressive enhancement on delayed phases rather than washout."},
+    // segmental_enhancement_inversion — Reciprocal enhancement between two segments of the mass on biphasic CT.
+    // derived: SEI differed between chRCC and AML without visible fat (P=0.006).
+    "segmental_enhancement_inversion": {"lr_pos": 0.3, "lr_neg": 1.1, "source": "PMID 35371954", "definition": "Reciprocal enhancement between two segments of the mass on biphasic CT."},
+    // intratumoral_necrosis — Non-enhancing necrotic/cystic degeneration within a solid mass (distinct from a central scar).
+    // derived: necrosis is not a reported feature of minimal-fat AML.
+    "intratumoral_necrosis": {"lr_pos": 0.3, "lr_neg": 1.4, "source": "general radiology review (derived)", "definition": "Non-enhancing necrotic/cystic degeneration within a solid mass (distinct from a central scar)."},
+    // central_scar — Centrally located stellate low-attenuation or low-signal scar.
+    // derived: central scar differed between chRCC and AML without visible fat (P<0.001).
+    "central_scar": {"lr_pos": 0.4, "lr_neg": 1.1, "source": "PMID 35371954", "definition": "Centrally located stellate low-attenuation or low-signal scar."},
+    // capsule — Well-defined low-signal rim surrounding the lesion.
+    // derived from non-round appearance without capsule in 83% of minimal-fat AML (PMID 26663389).
+    "capsule": {"lr_pos": 0.18, "lr_neg": 5.5, "source": "PMID 26663389", "definition": "Well-defined low-signal rim surrounding the lesion."},
+    // non_round_shape_without_capsule — Irregular, non-round mass lacking a capsule on contrast-enhanced CT.
+    // PMID 26663389: non-round shape without capsule, PPV 82.8%, NPV 95.6% at prevalence 29/143.
+    // Derived sens 82.7%, spec 95.6% -> LR+ 0.827/0.044 = 18.80; LR- 0.173/0.956 = 0.18.
+    "non_round_shape_without_capsule": {"lr_pos": 18.8, "lr_neg": 0.18, "source": "PMID 26663389", "definition": "Irregular, non-round mass lacking a capsule on contrast-enhanced CT."},
+    // macroscopic_fat — Visible macroscopic fat (negative HU on CT / chemical-shift artefact); classic AML excluded here.
+    // Fat-poor AML lacks visible macroscopic fat by definition; see classic AML literature in PMID 15908544.
+    "macroscopic_fat": {"lr_pos": 0.02, "lr_neg": 1.1, "source": "PMID 15908544", "definition": "Visible macroscopic fat (negative HU on CT / chemical-shift artefact); classic AML excluded here."},
+    // calcification — Calcific foci within the mass on unenhanced CT.
+    // derived: calcification not a reported feature of AML without visible fat.
+    "calcification": {"lr_pos": 0.5, "lr_neg": 1.1, "source": "PMID 35371954", "definition": "Calcific foci within the mass on unenhanced CT."},
+    // opposed_phase_signal_drop — Signal loss greater than 20% on opposed-phase compared with in-phase GRE (intracytoplasmic lipid).
+    // PMID 16507752: chemical-shift signal index for minimal-fat AML vs non-AML, sens 96%, spec 93%.
+    // LR+ 0.96/0.07 = 13.71; LR- 0.04/0.93 = 0.04.
+    "opposed_phase_signal_drop": {"lr_pos": 13.71, "lr_neg": 0.04, "source": "PMID 16507752", "definition": "Signal loss greater than 20% on opposed-phase compared with in-phase GRE (intracytoplasmic lipid)."},
+    // low_t2_signal — Mass predominantly hypointense relative to renal cortex on T2-weighted MRI.
+    // derived from PMID 26102422: low T2 signal in 46.2% minimal-fat AML vs 29% of non-clear-cell RCC.
+    "low_t2_signal": {"lr_pos": 1.59, "lr_neg": 0.75, "source": "PMID 26102422", "definition": "Mass predominantly hypointense relative to renal cortex on T2-weighted MRI."},
+    // intratumoral_hemorrhage — Blood products or susceptibility effect within the mass on MRI.
+    // Derived from PMID 29069911: hemorrhage in 21.4% fat-poor AML vs 75% papillary RCC.
+    // LR+ 0.214/0.750 = 0.29; LR- 0.786/0.250 = 3.14.
+    "intratumoral_hemorrhage": {"lr_pos": 0.29, "lr_neg": 3.14, "source": "PMID 29069911", "definition": "Blood products or susceptibility effect within the mass on MRI."}
   }
 }

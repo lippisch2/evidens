@@ -1,0 +1,183 @@
+/**
+ * Lymphocytic interstitial pneumonia (lip) — sign likelihood ratios.
+ * Citations are // comments beside the values they justify.
+ * Prior: rare IIP, strongly associated with Sjögren syndrome and HIV (working weight)
+ * NOT FOR CLINICAL USE.
+ */
+{
+  "schema_version": 1,
+  "id": "lip",
+  "name": "Lymphocytic interstitial pneumonia",
+  "prior_prob": 0.02,
+  "lr_reference": "Comparator cohorts of the cited studies; not a single common reference.",
+  "signs": {
+    // hrct_honeycombing — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "hrct_honeycombing": {"lr_pos": 0.1, "lr_neg": 2.5, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // hrct_reticulation — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "hrct_reticulation": {"lr_pos": 1.5, "lr_neg": 0.8, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // hrct_ground_glass — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "hrct_ground_glass": {"lr_pos": 2.5, "lr_neg": 0.6, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // hrct_consolidation — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "hrct_consolidation": {"lr_pos": 0.2, "lr_neg": 2, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // hrct_traction_bronchiectasis — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "hrct_traction_bronchiectasis": {"lr_pos": 0.7, "lr_neg": 1.1, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // hrct_mosaic_perfusion — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "hrct_mosaic_perfusion": {"lr_pos": 0.7, "lr_neg": 1.1, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // hrct_air_trapping — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "hrct_air_trapping": {"lr_pos": 0.7, "lr_neg": 1.1, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // hrct_centrilobular_nodules — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "hrct_centrilobular_nodules": {"lr_pos": 2, "lr_neg": 0.7, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // hrct_upper_lobe_predom — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "hrct_upper_lobe_predom": {"lr_pos": 0.7, "lr_neg": 1.1, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // hrct_lower_lobe_predom — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "hrct_lower_lobe_predom": {"lr_pos": 1.5, "lr_neg": 0.8, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // hrct_subpleural — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "hrct_subpleural": {"lr_pos": 0.7, "lr_neg": 1.1, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // hrct_peribronchovascular — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "hrct_peribronchovascular": {"lr_pos": 1.5, "lr_neg": 0.9, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // hrct_hilar_lymphadenopathy — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "hrct_hilar_lymphadenopathy": {"lr_pos": 1.5, "lr_neg": 0.9, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // hrct_eggshell_nodes — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "hrct_eggshell_nodes": {"lr_pos": 0.02, "lr_neg": 3, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // hrct_pleural_thickening — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "hrct_pleural_thickening": {"lr_pos": 0.3, "lr_neg": 1.5, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // lung_volume_loss — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "lung_volume_loss": {"lr_pos": 0.5, "lr_neg": 1.5, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // cyst_formation — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "cyst_formation": {"lr_pos": 6, "lr_neg": 0.3, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // pneumothorax_history — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "pneumothorax_history": {"lr_pos": 0.3, "lr_neg": 1.5, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // pft_restrictive — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "pft_restrictive": {"lr_pos": 2, "lr_neg": 0.7, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // pft_reduced_dlco — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "pft_reduced_dlco": {"lr_pos": 1.5, "lr_neg": 0.8, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // pft_obstructive — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "pft_obstructive": {"lr_pos": 0.7, "lr_neg": 1.2, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // age_over_60 — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "age_over_60": {"lr_pos": 1.2, "lr_neg": 0.9, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // male_sex — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "male_sex": {"lr_pos": 0.2, "lr_neg": 2, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // current_or_former_smoker — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "current_or_former_smoker": {"lr_pos": 0.5, "lr_neg": 1.2, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // occupational_dust_exposure — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "occupational_dust_exposure": {"lr_pos": 0.3, "lr_neg": 1.5, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // avian_exposure — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "avian_exposure": {"lr_pos": 0.2, "lr_neg": 2, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // moldy_home_exposure — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "moldy_home_exposure": {"lr_pos": 0.2, "lr_neg": 2, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // connective_tissue_disease — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "connective_tissue_disease": {"lr_pos": 3, "lr_neg": 0.6, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // ana_positive — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "ana_positive": {"lr_pos": 2, "lr_neg": 0.7, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // rf_positive — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "rf_positive": {"lr_pos": 1.5, "lr_neg": 0.9, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // acpa_positive — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "acpa_positive": {"lr_pos": 1, "lr_neg": 1, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // anca_positive — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "anca_positive": {"lr_pos": 0.1, "lr_neg": 2, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // exertional_dyspnea — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Near-universal across ILD; LR held near 1 to avoid ranking inflation (derived).
+    "exertional_dyspnea": {"lr_pos": 1.2, "lr_neg": 0.9, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // dry_cough — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Near-universal across ILD; LR held near 1 to avoid ranking inflation (derived).
+    "dry_cough": {"lr_pos": 1.2, "lr_neg": 0.9, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // fever — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "fever": {"lr_pos": 0.5, "lr_neg": 1.2, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // weight_loss — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "weight_loss": {"lr_pos": 1, "lr_neg": 1, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // fatigue — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Near-universal across ILD; LR held near 1 to avoid ranking inflation (derived).
+    "fatigue": {"lr_pos": 1, "lr_neg": 1, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // arthralgia_myalgia — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "arthralgia_myalgia": {"lr_pos": 1.5, "lr_neg": 0.9, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // raynaud_phenomenon — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "raynaud_phenomenon": {"lr_pos": 0.5, "lr_neg": 1.2, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // mechanic_hands — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "mechanic_hands": {"lr_pos": 0.05, "lr_neg": 3, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // malar_rash — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "malar_rash": {"lr_pos": 0.3, "lr_neg": 1.5, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // sicca_symptoms — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "sicca_symptoms": {"lr_pos": 5, "lr_neg": 0.3, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // crp_esr_elevated — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "crp_esr_elevated": {"lr_pos": 1, "lr_neg": 1, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // kl6_elevated — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "kl6_elevated": {"lr_pos": 1, "lr_neg": 1, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // spd_elevated — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "spd_elevated": {"lr_pos": 1, "lr_neg": 1, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // ace_elevated — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "ace_elevated": {"lr_pos": 0.5, "lr_neg": 1.2, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // immunoglobulins_elevated — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived from qualitative ILD literature; magnitude approximated.
+    "immunoglobulins_elevated": {"lr_pos": 2, "lr_neg": 0.7, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // hrct_reverse_halo — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived: atoll sign is characteristic of OP; rarely seen in fibrotic IIP.
+    "hrct_reverse_halo": {"lr_pos": 0.1, "lr_neg": 2, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // hrct_perilymphatic_nodules — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived: perilymphatic distribution is classic for sarcoidosis and silicosis.
+    "hrct_perilymphatic_nodules": {"lr_pos": 0.5, "lr_neg": 1.3, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // hrct_bizarre_cysts — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived: bizarre-shaped cysts favor PLCH over round uniform LAM cysts.
+    "hrct_bizarre_cysts": {"lr_pos": 1.5, "lr_neg": 0.9, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // fine_crackles — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived: velcro crackles reflect fibrotic ILD; absent in cystic/emphysematous patterns.
+    "fine_crackles": {"lr_pos": 1.5, "lr_neg": 0.9, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // digital_clubbing — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived: clubbing is common in IPF; rare in sarcoidosis/LAM.
+    "digital_clubbing": {"lr_pos": 0.5, "lr_neg": 1.3, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // drug_ild_exposure — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived: drug-induced ILD commonly mimics NSIP/OP/DIP patterns.
+    "drug_ild_exposure": {"lr_pos": 1, "lr_neg": 1, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // bal_lymphocytosis — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived: lymphocytic alveolitis is classic for HP; low in IPF.
+    "bal_lymphocytosis": {"lr_pos": 2, "lr_neg": 0.7, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // bal_cd4_cd8_high — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived: CD4/CD8 >=3.5 is classic for sarcoidosis (also chronic beryllium disease).
+    "bal_cd4_cd8_high": {"lr_pos": 0.7, "lr_neg": 1.1, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."},
+    // sjogren_ab_positive — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived: anti-Ro/La supports Sjögren-associated LIP/NSIP.
+    "sjogren_ab_positive": {"lr_pos": 6, "lr_neg": 0.3, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."}
+  }
+}

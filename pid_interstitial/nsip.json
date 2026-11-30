@@ -1,0 +1,185 @@
+/**
+ * Nonspecific interstitial pneumonia (nsip) — sign likelihood ratios.
+ * Citations are // comments beside the values they justify.
+ * Prior: idiopathic NSIP is less common than UIP/IPF among idiopathic interstitial pneumonias
+ * (working weight; no single prevalence source located).
+ * NOT FOR CLINICAL USE.
+ */
+{
+  "schema_version": 1,
+  "id": "nsip",
+  "name": "Idiopathic nonspecific interstitial pneumonia",
+  "prior_prob": 0.15,
+  "lr_reference": "Comparator cohorts of the cited studies; not a single common reference.",
+  "signs": {
+    // hrct_honeycombing — Clustered cystic airspaces, subpleural basal.
+    // Derived: NSIP has minimal or no honeycombing; honeycombing argues against NSIP.
+    "hrct_honeycombing": {"lr_pos": 0.1, "lr_neg": 3, "source": "general ILD review (derived)", "definition": "Clustered cystic airspaces (typically 3-10 mm) with well-defined walls, usually subpleural and basal, representing end-stage fibrosis."},
+    // hrct_reticulation — Linear or reticular opacities.
+    // Derived: reticulation supports fibrotic NSIP but is non-specific.
+    "hrct_reticulation": {"lr_pos": 2, "lr_neg": 0.6, "source": "general ILD review (derived)", "definition": "Linear or reticular opacities (interlobular septal thickening) on HRCT."},
+    // hrct_ground_glass — Hazy increased attenuation.
+    // Derived: ground-glass is prominent in NSIP.
+    "hrct_ground_glass": {"lr_pos": 3, "lr_neg": 0.6, "source": "general ILD review (derived)", "definition": "Hazy increased lung attenuation with preservation of bronchial and vascular margins."},
+    // hrct_consolidation — Homogeneous increase obscuring margins.
+    // Derived: consolidation argues against NSIP.
+    "hrct_consolidation": {"lr_pos": 0.1, "lr_neg": 2.5, "source": "general ILD review (derived)", "definition": "Homogeneous increase in lung parenchymal attenuation that obscures the margins of vessels and airway walls (air bronchograms may be present)."},
+    // hrct_traction_bronchiectasis — Bronchial dilatation adjacent to fibrosis.
+    // Derived: traction bronchiectasis supports fibrotic NSIP.
+    "hrct_traction_bronchiectasis": {"lr_pos": 1.5, "lr_neg": 0.8, "source": "general ILD review (derived)", "definition": "Bronchial or bronchiolar dilatation and distortion adjacent to areas of fibrosis."},
+    // hrct_mosaic_perfusion — Patchy regions of differing attenuation.
+    // Derived: mosaic perfusion is non-specific but more typical of HP.
+    "hrct_mosaic_perfusion": {"lr_pos": 0.5, "lr_neg": 1.2, "source": "general ILD review (derived)", "definition": "Patchy regions of differing attenuation secondary to small-airway disease or vascular heterogeneity."},
+    // hrct_air_trapping — Air trapping on expiratory HRCT.
+    // Derived: air trapping argues against NSIP.
+    "hrct_air_trapping": {"lr_pos": 0.2, "lr_neg": 2, "source": "general ILD review (derived)", "definition": "Persistent low-attenuation areas on expiratory HRCT that do not increase on inspiration, indicating small-airway obstruction."},
+    // hrct_centrilobular_nodules — Centrilobular nodules.
+    // Derived: centrilobular nodules argue against NSIP.
+    "hrct_centrilobular_nodules": {"lr_pos": 0.2, "lr_neg": 2, "source": "general ILD review (derived)", "definition": "Nodules located in the center of secondary lobules, sparing the pleura and fissures."},
+    // hrct_upper_lobe_predom — Upper lobe predominance.
+    // Derived: NSIP is basal-predominant; upper lobe predominance argues against NSIP.
+    "hrct_upper_lobe_predom": {"lr_pos": 0.4, "lr_neg": 1.5, "source": "general ILD review (derived)", "definition": "Abnormalities are predominantly in the upper lobes (apical/upper zone)."},
+    // hrct_lower_lobe_predom — Lower lobe predominance.
+    // Derived: NSIP is basal/lower-lobe predominant.
+    "hrct_lower_lobe_predom": {"lr_pos": 3, "lr_neg": 0.5, "source": "general ILD review (derived)", "definition": "Abnormalities are predominantly in the lower lobes (bases)."},
+    // hrct_subpleural — Subpleural distribution.
+    // Derived: subpleural distribution supports NSIP but less specifically than UIP.
+    "hrct_subpleural": {"lr_pos": 1.5, "lr_neg": 0.8, "source": "general ILD review (derived)", "definition": "Abnormalities predominantly abut the pleura."},
+    // hrct_peribronchovascular — Around bronchi and vessels.
+    // Derived: peribronchovascular distribution is non-specific.
+    "hrct_peribronchovascular": {"lr_pos": 0.6, "lr_neg": 1.2, "source": "general ILD review (derived)", "definition": "Abnormalities predominantly around bronchi and vessels."},
+    // hrct_hilar_lymphadenopathy — Enlarged hilar/mediastinal nodes.
+    // Derived: lymphadenopathy is non-specific.
+    "hrct_hilar_lymphadenopathy": {"lr_pos": 0.5, "lr_neg": 1.2, "source": "general ILD review (derived)", "definition": "Enlarged hilar or mediastinal lymph nodes (short axis generally >10 mm)."},
+    // hrct_eggshell_nodes — Eggshell/calcified hilar nodes.
+    // Derived: eggshell nodes are not seen in NSIP.
+    "hrct_eggshell_nodes": {"lr_pos": 0.02, "lr_neg": 3, "source": "general ILD review (derived)", "definition": "Peripheral calcification of hilar lymph nodes (eggshell pattern)."},
+    // hrct_pleural_thickening — Pleural thickening/plaques.
+    // Derived: pleural thickening is non-specific.
+    "hrct_pleural_thickening": {"lr_pos": 0.4, "lr_neg": 1.2, "source": "general ILD review (derived)", "definition": "Focal or diffuse pleural thickening, or pleural plaques."},
+    // lung_volume_loss — Loss of lung volume.
+    // Derived: less volume loss in NSIP than UIP.
+    "lung_volume_loss": {"lr_pos": 0.8, "lr_neg": 1.1, "source": "general ILD review (derived)", "definition": "Loss of lung volume (e.g. reduced lung size, elevated hemidiaphragm, crowding of vessels) consistent with fibrosis."},
+    // cyst_formation — Multiple thin-walled cysts.
+    // Derived: thin-walled cysts are not characteristic of NSIP.
+    "cyst_formation": {"lr_pos": 0.05, "lr_neg": 3, "source": "general ILD review (derived)", "definition": "Multiple thin-walled cysts (airspaces <2 mm to several cm) within the lung parenchyma."},
+    // pneumothorax_history — Recurrent spontaneous pneumothorax.
+    // Derived: pneumothorax argues against NSIP.
+    "pneumothorax_history": {"lr_pos": 0.1, "lr_neg": 2, "source": "general ILD review (derived)", "definition": "One or more episodes of spontaneous pneumothorax."},
+    // pft_restrictive — Reduced TLC and/or FVC.
+    // Derived: restrictive physiology is typical of NSIP.
+    "pft_restrictive": {"lr_pos": 3, "lr_neg": 0.5, "source": "general ILD review (derived)", "definition": "Reduced total lung capacity and/or forced vital capacity with normal or increased FEV1/FVC ratio."},
+    // pft_reduced_dlco — Reduced DLCO.
+    // Derived: reduced DLCO is typical of NSIP.
+    "pft_reduced_dlco": {"lr_pos": 3, "lr_neg": 0.5, "source": "general ILD review (derived)", "definition": "Reduced diffusing capacity for carbon monoxide (DLCO)."},
+    // pft_obstructive — Reduced FEV1/FVC.
+    // Derived: obstructive physiology argues against pure NSIP.
+    "pft_obstructive": {"lr_pos": 0.3, "lr_neg": 1.5, "source": "general ILD review (derived)", "definition": "Reduced FEV1/FVC ratio (<0.70 post-bronchodilator)."},
+    // age_over_60 — Age greater than 60 years.
+    // Derived: NSIP can occur in older adults but is not as age-restricted as IPF.
+    "age_over_60": {"lr_pos": 1.5, "lr_neg": 0.8, "source": "general ILD review (derived)", "definition": "Patient age greater than 60 years."},
+    // male_sex — Male sex.
+    // Derived: idiopathic NSIP is more common in women.
+    "male_sex": {"lr_pos": 0.7, "lr_neg": 1.2, "source": "general ILD review (derived)", "definition": "Male sex."},
+    // current_or_former_smoker — Cigarette smoking history.
+    // Derived: smoking is a weak risk factor for NSIP.
+    "current_or_former_smoker": {"lr_pos": 0.8, "lr_neg": 1.1, "source": "general ILD review (derived)", "definition": "History of cigarette smoking (current or former)."},
+    // occupational_dust_exposure — Occupational dust exposure.
+    // Derived: dust exposure argues against idiopathic NSIP.
+    "occupational_dust_exposure": {"lr_pos": 0.3, "lr_neg": 1.5, "source": "general ILD review (derived)", "definition": "Occupational exposure to inorganic dusts (e.g. silica, asbestos, beryllium) or organic dusts."},
+    // avian_exposure — Bird exposure.
+    // Derived: avian exposure suggests hypersensitivity pneumonitis.
+    "avian_exposure": {"lr_pos": 0.1, "lr_neg": 2, "source": "general ILD review (derived)", "definition": "Exposure to birds or bird droppings (feather duvets, pigeons, parakeets, etc.)."},
+    // moldy_home_exposure — Damp/moldy home exposure.
+    // Derived: mold exposure suggests hypersensitivity pneumonitis.
+    "moldy_home_exposure": {"lr_pos": 0.1, "lr_neg": 2, "source": "general ILD review (derived)", "definition": "Exposure to damp or moldy home environment, humidifiers, or water-damaged buildings."},
+    // connective_tissue_disease — Known CTD.
+    // Derived: CTD suggests CTD-associated NSIP rather than idiopathic NSIP.
+    "connective_tissue_disease": {"lr_pos": 0.3, "lr_neg": 1.4, "source": "general ILD review (derived)", "definition": "Previously diagnosed connective tissue disease (e.g. rheumatoid arthritis, systemic sclerosis, Sjögren syndrome, polymyositis)."},
+    // ana_positive — ANA positive.
+    // Derived: ANA is common in idiopathic NSIP.
+    "ana_positive": {"lr_pos": 2, "lr_neg": 0.7, "source": "general ILD review (derived)", "definition": "Antinuclear antibody positive."},
+    // rf_positive — Rheumatoid factor positive.
+    // Derived: RF is non-specific but supportive.
+    "rf_positive": {"lr_pos": 1.5, "lr_neg": 0.9, "source": "general ILD review (derived)", "definition": "Rheumatoid factor positive."},
+    // acpa_positive — Anti-CCP positive.
+    // Derived: anti-CCP suggests RA-associated ILD.
+    "acpa_positive": {"lr_pos": 1.5, "lr_neg": 0.9, "source": "general ILD review (derived)", "definition": "Anti-cyclic citrullinated peptide antibody positive."},
+    // anca_positive — ANCA positive.
+    // Derived: ANCA suggests vasculitis.
+    "anca_positive": {"lr_pos": 0.1, "lr_neg": 2, "source": "general ILD review (derived)", "definition": "Anti-neutrophil cytoplasmic antibody positive."},
+    // exertional_dyspnea — Progressive shortness of breath on exertion.
+    // Near-universal across ILD; LR held near 1 to avoid ranking inflation (derived).
+    "exertional_dyspnea": {"lr_pos": 1.2, "lr_neg": 0.9, "source": "general ILD review (derived)", "definition": "Progressive shortness of breath on exertion."},
+    // dry_cough — Persistent non-productive cough.
+    // Near-universal across ILD; LR held near 1 to avoid ranking inflation (derived).
+    "dry_cough": {"lr_pos": 1.2, "lr_neg": 0.9, "source": "general ILD review (derived)", "definition": "Persistent non-productive cough."},
+    // fever — Documented or subjective fever.
+    // Derived: non-specific clinical/biology sign; magnitude approximated.
+    "fever": {"lr_pos": 0.5, "lr_neg": 1.5, "source": "general ILD review (derived)", "definition": "Documented or subjective fever."},
+    // weight_loss — Unintentional loss of body weight.
+    // Derived: non-specific clinical/biology sign; magnitude approximated.
+    "weight_loss": {"lr_pos": 1.0, "lr_neg": 1.1, "source": "general ILD review (derived)", "definition": "Unintentional loss of body weight."},
+    // fatigue — Persistent fatigue or malaise.
+    // Near-universal across ILD; LR held near 1 to avoid ranking inflation (derived).
+    "fatigue": {"lr_pos": 1.0, "lr_neg": 1.0, "source": "general ILD review (derived)", "definition": "Persistent fatigue or malaise."},
+    // arthralgia_myalgia — Joint and/or muscle pain.
+    // Derived: non-specific clinical/biology sign; magnitude approximated.
+    "arthralgia_myalgia": {"lr_pos": 0.5, "lr_neg": 1.2, "source": "general ILD review (derived)", "definition": "Joint and/or muscle pain."},
+    // raynaud_phenomenon — Color changes of fingers/toes with cold or stress (Raynaud phenomenon).
+    // Derived: non-specific clinical/biology sign; magnitude approximated.
+    "raynaud_phenomenon": {"lr_pos": 0.5, "lr_neg": 1.2, "source": "general ILD review (derived)", "definition": "Color changes of fingers/toes with cold or stress (Raynaud phenomenon)."},
+    // mechanic_hands — Hyperkeratotic, fissured skin of the lateral fingers (mechanic's hands).
+    // Derived: non-specific clinical/biology sign; magnitude approximated.
+    "mechanic_hands": {"lr_pos": 0.2, "lr_neg": 2.0, "source": "general ILD review (derived)", "definition": "Hyperkeratotic, fissured skin of the lateral fingers (mechanic's hands)."},
+    // malar_rash — Butterfly-shaped rash over the cheeks and nasal bridge.
+    // Derived: non-specific clinical/biology sign; magnitude approximated.
+    "malar_rash": {"lr_pos": 0.2, "lr_neg": 2.0, "source": "general ILD review (derived)", "definition": "Butterfly-shaped rash over the cheeks and nasal bridge."},
+    // sicca_symptoms — Dry eyes and/or dry mouth (sicca symptoms).
+    // Derived: non-specific clinical/biology sign; magnitude approximated.
+    "sicca_symptoms": {"lr_pos": 0.5, "lr_neg": 1.2, "source": "general ILD review (derived)", "definition": "Dry eyes and/or dry mouth (sicca symptoms)."},
+    // crp_esr_elevated — Elevated C-reactive protein or erythrocyte sedimentation rate.
+    // Derived: non-specific clinical/biology sign; magnitude approximated.
+    "crp_esr_elevated": {"lr_pos": 1.0, "lr_neg": 1.0, "source": "general ILD review (derived)", "definition": "Elevated C-reactive protein or erythrocyte sedimentation rate."},
+    // kl6_elevated — Elevated serum Krebs von den Lungen-6 (KL-6).
+    // Derived: non-specific clinical/biology sign; magnitude approximated.
+    "kl6_elevated": {"lr_pos": 2.0, "lr_neg": 0.7, "source": "general ILD review (derived)", "definition": "Elevated serum Krebs von den Lungen-6 (KL-6)."},
+    // spd_elevated — Elevated serum surfactant protein D (SP-D).
+    // Derived: non-specific clinical/biology sign; magnitude approximated.
+    "spd_elevated": {"lr_pos": 1.0, "lr_neg": 1.1, "source": "general ILD review (derived)", "definition": "Elevated serum surfactant protein D (SP-D)."},
+    // ace_elevated — Elevated serum angiotensin-converting enzyme (ACE).
+    // Derived: non-specific clinical/biology sign; magnitude approximated.
+    "ace_elevated": {"lr_pos": 0.5, "lr_neg": 1.2, "source": "general ILD review (derived)", "definition": "Elevated serum angiotensin-converting enzyme (ACE)."},
+    // immunoglobulins_elevated — Polyclonal elevation of immunoglobulins (hypergammaglobulinemia).
+    // Derived: non-specific clinical/biology sign; magnitude approximated.
+    "immunoglobulins_elevated": {"lr_pos": 0.5, "lr_neg": 1.2, "source": "general ILD review (derived)", "definition": "Polyclonal elevation of immunoglobulins (hypergammaglobulinemia)."},
+    // hrct_reverse_halo — Central ground-glass surrounded by a denser ring of consolidation (atoll sign).
+    // Derived: atoll sign is characteristic of OP; rarely seen in fibrotic IIP.
+    "hrct_reverse_halo": {"lr_pos": 0.1, "lr_neg": 2, "source": "general ILD review (derived)", "definition": "Central ground-glass surrounded by a denser ring of consolidation (atoll sign)."},
+    // hrct_perilymphatic_nodules — Nodules along the pleura/fissures, interlobular septa and peribronchovascular interstitium.
+    // Derived: perilymphatic distribution is classic for sarcoidosis and silicosis.
+    "hrct_perilymphatic_nodules": {"lr_pos": 0.2, "lr_neg": 2, "source": "general ILD review (derived)", "definition": "Nodules along the pleura/fissures, interlobular septa and peribronchovascular interstitium."},
+    // hrct_bizarre_cysts — Cysts with irregular, branching or bizarre outlines (as opposed to round, uniform thin-walled cysts).
+    // Derived: bizarre-shaped cysts favor PLCH over round uniform LAM cysts.
+    "hrct_bizarre_cysts": {"lr_pos": 0.1, "lr_neg": 2, "source": "general ILD review (derived)", "definition": "Cysts with irregular, branching or bizarre outlines (as opposed to round, uniform thin-walled cysts)."},
+    // fine_crackles — Fine end-inspiratory crackles on auscultation.
+    // Derived: velcro crackles reflect fibrotic ILD; absent in cystic/emphysematous patterns.
+    "fine_crackles": {"lr_pos": 2, "lr_neg": 0.7, "source": "general ILD review (derived)", "definition": "Fine end-inspiratory crackles on auscultation."},
+    // digital_clubbing — Loss of the nail-bed angle with drumstick fingers.
+    // Derived: clubbing is common in IPF; rare in sarcoidosis/LAM.
+    "digital_clubbing": {"lr_pos": 1, "lr_neg": 1, "source": "general ILD review (derived)", "definition": "Loss of the nail-bed angle with drumstick fingers."},
+    // drug_ild_exposure — Current or past exposure to a medication associated with ILD (e.g. amiodarone, nitrofurantoin, methotrexate, bleomycin, immune checkpoint inhibitors).
+    // Derived: drug-induced ILD commonly mimics NSIP/OP/DIP patterns.
+    "drug_ild_exposure": {"lr_pos": 2, "lr_neg": 0.7, "source": "general ILD review (derived)", "definition": "Current or past exposure to a medication associated with ILD (e.g. amiodarone, nitrofurantoin, methotrexate, bleomycin, immune checkpoint inhibitors)."},
+    // bal_lymphocytosis — Bronchoalveolar lavage lymphocyte count elevated (typically >15%, often >30%).
+    // Derived: lymphocytic alveolitis is classic for HP; low in IPF.
+    "bal_lymphocytosis": {"lr_pos": 2, "lr_neg": 0.7, "source": "general ILD review (derived)", "definition": "Bronchoalveolar lavage lymphocyte count elevated (typically >15%, often >30%)."},
+    // bal_cd4_cd8_high — Bronchoalveolar lavage CD4/CD8 ratio elevated (typically >=3.5).
+    // Derived: CD4/CD8 >=3.5 is classic for sarcoidosis (also chronic beryllium disease).
+    "bal_cd4_cd8_high": {"lr_pos": 0.5, "lr_neg": 1.2, "source": "general ILD review (derived)", "definition": "Bronchoalveolar lavage CD4/CD8 ratio elevated (typically >=3.5)."},
+    // sjogren_ab_positive — Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive.
+    // Derived: anti-Ro/La supports Sjögren-associated LIP/NSIP.
+    "sjogren_ab_positive": {"lr_pos": 0.5, "lr_neg": 1.2, "source": "general ILD review (derived)", "definition": "Anti-Ro (SSA) and/or anti-La (SSB) antibodies positive."}
+
+  }
+}

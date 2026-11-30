@@ -24,6 +24,8 @@ SIGNS = [
      "Persistent or progressive enhancement on delayed phases rather than washout.", 30),
     ("segmental_enhancement_inversion", "Segmental enhancement inversion", "Enhancement",
      "Reciprocal enhancement between two segments of the mass on biphasic CT.", 40),
+    ("intratumoral_necrosis", "Intratumoral necrosis", "Morphology",
+     "Non-enhancing necrotic/cystic degeneration within a solid mass (distinct from a central scar).", 45),
     ("central_scar", "Central scar", "Morphology",
      "Centrally located stellate low-attenuation or low-signal scar.", 50),
     ("capsule", "Capsule / pseudocapsule", "Morphology",
@@ -73,6 +75,8 @@ PROFILES = {
             "segmental_enhancement_inversion": E(0.17, 1.60, CCLS,
                 "PMID 36517429: SEI in 7.0% ccRCC vs 41.9% oncocytoma.",
                 "LR+ 0.070/0.419 = 0.17; LR- 0.930/0.581 = 1.60."),
+            "intratumoral_necrosis": E(3.00, 0.50, "general radiology review (derived)",
+                "derived: necrosis is a common high-grade ccRCC feature and is part of the high-risk phenotype."),
             "central_scar": E(0.22, 1.90, CCLS,
                 "PMID 36517429: central scar in 11.6% ccRCC vs 53.5% oncocytoma.",
                 "LR+ 0.116/0.535 = 0.22; LR- 0.884/0.465 = 1.90."),
@@ -109,6 +113,8 @@ PROFILES = {
                 "derived: gradual/delayed enhancement pattern described for papillary tumors (PMID 16758161)."),
             "segmental_enhancement_inversion": E(0.30, 1.10, CCLS,
                 "derived: SEI strongly favors oncocytoma over RCC in PMID 36517429; papillary assigned a weak inverse value."),
+            "intratumoral_necrosis": E(1.50, 0.90, "general radiology review (derived)",
+                "derived: papillary RCC may necrose or degenerate, less frequently than clear cell."),
             "central_scar": E(0.40, 1.10, CCLS,
                 "derived: central scar favors oncocytoma over RCC in PMID 36517429."),
             "capsule": E(2.50, 0.60, "PMID 18635625",
@@ -141,6 +147,8 @@ PROFILES = {
                 "derived as the inverse of the washout estimate."),
             "segmental_enhancement_inversion": E(0.60, 1.20, "PMID 35371954",
                 "derived direction: SEI differed significantly between chRCC and AML without visible fat (P=0.006)."),
+            "intratumoral_necrosis": E(0.30, 1.40, "general radiology review (derived)",
+                "derived: necrosis is rare in chromophobe RCC."),
             "central_scar": E(2.00, 0.70, "PMID 35371954",
                 "derived direction: central scar differed between chRCC and AML without visible fat (P<0.001)."),
             "capsule": E(1.00, 1.00, "PMID 35371954",
@@ -172,6 +180,8 @@ PROFILES = {
             "segmental_enhancement_inversion": E(5.99, 0.63, CCLS,
                 "PMID 36517429: SEI in 41.9% oncocytoma vs 7.0% ccRCC.",
                 "LR+ 0.419/0.070 = 5.99; LR- 0.581/0.930 = 0.63."),
+            "intratumoral_necrosis": E(0.20, 1.60, "general radiology review (derived)",
+                "derived: oncocytoma is classically homogeneous; a central scar is not necrosis."),
             "central_scar": E(4.61, 0.53, CCLS,
                 "PMID 36517429: central scar in 53.5% oncocytoma vs 11.6% ccRCC.",
                 "LR+ 0.535/0.116 = 4.61; LR- 0.465/0.884 = 0.53."),
@@ -204,6 +214,8 @@ PROFILES = {
                 "Derived sens 64.1%, spec 90.2% -> LR+ 0.641/0.098 = 6.54; LR- 0.359/0.902 = 0.40."),
             "segmental_enhancement_inversion": E(0.30, 1.10, "PMID 35371954",
                 "derived: SEI differed between chRCC and AML without visible fat (P=0.006)."),
+            "intratumoral_necrosis": E(0.30, 1.40, "general radiology review (derived)",
+                "derived: necrosis is not a reported feature of minimal-fat AML."),
             "central_scar": E(0.40, 1.10, "PMID 35371954",
                 "derived: central scar differed between chRCC and AML without visible fat (P<0.001)."),
             "capsule": E(0.18, 5.50, AMPLL,
@@ -233,6 +245,18 @@ MANIFEST_HEADER = """/*
  * Profile likelihood ratios are derived from published sensitivity/specificity,
  * group frequencies, PPV/NPV, or mean enhancement indices. Each entry records
  * its source and derivation as JSON comments, which the loader strips.
+ * SCOPE: adults with a solid renal mass on CT/MRI; simple (Bosniak I-II) cysts are
+ * out of scope and are handled by the misfit residual, not a profile.
+ * EXCLUDED: classic angiomyolipoma with macroscopic fat (diagnostic on CT),
+ * cystic nephroma / MEST, metanephric adenoma, renal metastases,
+ * collecting-duct and medullary carcinoma, hereditary syndromic tumors.
+ * DESIGN NOTES:
+ *   - washout_on_equilibrium_phase and prolonged_enhancement are retained as
+ *     inverse counterparts so contradictory input can raise the misfit residual U.
+ *   - non_round_shape_without_capsule is an acknowledged compound sign kept as one
+ *     because PMID 26663389 reports the combined phenotype; splitting it would
+ *     fabricate precision the source does not provide.
+ *   - Priors are surgical-cohort weights and sum to 1.
  * NOT FOR CLINICAL USE.
  */
 """

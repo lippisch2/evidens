@@ -164,6 +164,49 @@ frequencies, qualitative descriptions, or algorithm-level accuracy rather than
 isolated sign-level likelihood ratios, and are intentionally conservative.
 No serum labs, fever, travel history, age, or cirrhosis status are encoded as signs.
 
+A review pass added scope/exclusion and design notes to the manifest headers
+(technique signs from `ct_`/`mr_`/`us_` must be entered from ONE modality to avoid
+double counting) and recalibrated two values: `morph_intralesional_gas` no longer
+defaults to neutral 1/1 outside the abscess profiles (gas in an untreated focal
+liver lesion is essentially abscess, so neutral entries forfeited the specificity
+of the finding), and `crc_metastasis` `mr_washout` was reduced from 14.83 to 2.5 —
+the cited per-lesion sens 89%/spec 94% describe MRI *detection* of CRLM, not the
+washout sign, and CRLM washout is typically rim-type. Detection-level anchors are
+now disclosed explicitly wherever they are used. Validate with
+`node validate_hepatic.mjs`.
+
+## Interstitial lung disease (PID) bundle
+
+`pid_interstitial.zip` covers 12 diffuse parenchymal lung disease diagnoses
+(UIP/IPF, idiopathic and CTD-associated NSIP, COP, chronic hypersensitivity
+pneumonitis, sarcoidosis, LAM, PLCH, DIP, RB-ILD, LIP, pneumoconiosis) across 56
+signs: HRCT patterns/findings/distribution, PFT physiology, demographics,
+exposures (smoking, occupational dust, avian, mold, ILD-causing drugs), clinical
+symptoms and physical signs, serology (ANA, RF, anti-CCP, ANCA, anti-Ro/La) and
+biology (CRP/ESR, KL-6, SP-D, ACE, immunoglobulins, BAL lymphocytosis and
+CD4/CD8 ratio). Scope and exclusions are stated in the manifest header;
+composite HRCT "pattern" signs were deliberately removed because they double
+count their own component findings under the conditional-independence assumption,
+and near-universal symptoms (dyspnea, cough, fatigue) are held near LR 1 so they
+cannot inflate the most common diagnosis. Priors are working weights that do not
+sum to 1; the engine renormalizes with `prior0`. Regenerate with
+`python3 make_pid_zip.py` or re-zip the `pid_interstitial/` folder directly.
+
+## Adrenal incidentaloma bundle
+
+`adrenal_incidentaloma.zip` covers 8 incidentaloma diagnoses (adenoma,
+metastasis, pheochromocytoma, ACC, myelolipoma, hematoma, simple cyst, bilateral
+nodular hyperplasia) across 14 signs: non-contrast HU (<10 / water-density /
+hyperdense hemorrhage), washout, chemical-shift opposed-phase signal drop, marked
+T2 hyperintensity, size >4 cm, heterogeneity, calcification, laterality
+(bilateral, multiple nodules), local invasion, smooth margins and macroscopic
+fat. A review pass added the two hallmark MRI discriminators (chemical-shift
+drop for lipid-rich adenoma, T2 lightbulb for pheochromocytoma), scope and
+exclusion notes (hormonal workup signs are out of scope by design), and a
+disclosure that the priors are working weights summing to 1.11 — the engine
+renormalizes them with `prior0`, so posteriors are unaffected. Validate with
+`node validate_adrenal.mjs`.
+
 ## Scoring
 
 For observed sign `i` and diagnosis `k`:

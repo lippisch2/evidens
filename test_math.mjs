@@ -55,8 +55,8 @@ run(`S.errors=[];S.warnings=[];S.infos=[];validateManifest(${JSON.stringify(mani
 const errs = run("S.errors"), warns = run("S.warnings");
 check("demo ZIP validates with no errors", errs.length === 0, errs.join(" | "));
 check("demo ZIP validates with no warnings", warns.length === 0, warns.join(" | "));
-check("loaded 5 profiles and 12 signs",
-  run("S.profiles.length") === 5 && run("S.referenced.size") === 12);
+check("loaded 5 profiles and 13 signs",
+  run("S.profiles.length") === 5 && run("S.referenced.size") === 13);
 
 // --- invariant: all unknown -> posterior proportional to prior_prob + prior0 ---
 run("S.last=compute()");

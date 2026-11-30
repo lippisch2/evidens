@@ -288,6 +288,24 @@ EVIDENCE = {
         "fnh": E(0.02, 1.1, "general imaging review (derived)", "Derived: gas is not a feature of FNH."),
         "adenoma": E(0.02, 1.1, "general imaging review (derived)", "Derived: gas is not a feature of adenoma."),
         "hcc": E(0.02, 1.1, "general imaging review (derived)", "Derived: gas suggests infection or intervention, not uncomplicated HCC."),
+        "icc": E(0.10, 1.2, "general imaging review (derived)",
+            "RECALIBRATED (review): was neutral 1/1 by default; gas in an untreated focal liver lesion "
+            "is essentially limited to abscess, so absence of a push AGAINST other diagnoses forfeited specificity."),
+        "crc_metastasis": E(0.10, 1.2, "general imaging review (derived)",
+            "RECALIBRATED (review): was neutral 1/1; gas in an UNTREATED lesion is essentially abscess. "
+            "Treated metastases may contain gas, but treatment context is not encoded as a sign."),
+        "hypervascular_metastasis": E(0.10, 1.2, "general imaging review (derived)",
+            "RECALIBRATED (review): was neutral 1/1; same rationale as crc_metastasis."),
+        "hepatic_lymphoma": E(0.10, 1.2, "general imaging review (derived)",
+            "RECALIBRATED (review): was neutral 1/1; same rationale."),
+        "hepatoblastoma": E(0.10, 1.2, "general imaging review (derived)",
+            "RECALIBRATED (review): was neutral 1/1; same rationale."),
+        "focal_fatty_infiltration": E(0.02, 1.1, "general imaging review (derived)",
+            "RECALIBRATED (review): was neutral 1/1; geographic fat contains no gas."),
+        "biliary_cystic_neoplasm": E(0.10, 1.2, "general imaging review (derived)",
+            "RECALIBRATED (review): was neutral 1/1; gas suggests infection, not an uncomplicated cystic neoplasm."),
+        "hydatid_cyst": E(0.10, 1.2, "general imaging review (derived)",
+            "RECALIBRATED (review): was neutral 1/1; gas suggests superinfection, not uncomplicated hydatid disease."),
     },
     "morph_central_scar": {
         "fnh": E(10, 0.15, "PMID 29334905; PMID 14730031",
@@ -532,9 +550,11 @@ EVIDENCE = {
         "hcc": E(2.96, 0.31, "PMID 33638582",
             "Pooled MRI washout sens 77%, spec 74% for HCC.",
             "LR+ 0.77/0.26 = 2.96; LR- 0.23/0.74 = 0.31."),
-        "crc_metastasis": E(14.83, 0.12, "PMID 32506935",
-            "MRI for colorectal liver metastasis: per-lesion sens 89%, per-patient spec 94%.",
-            "LR+ 0.89/0.06 = 14.83; LR- 0.11/0.94 = 0.12."),
+        "crc_metastasis": E(2.5, 0.70, "PMID 32506935",
+            "RECALIBRATED (review): the cited per-lesion sens 89% / per-patient spec 94% describe MRI "
+            "DETECTION of CRLM, not the washout sign; using them as a sign-level LR inflated LR+ to 14.83.",
+            "Derived conservative magnitude: CRLM washout is typically rim-type; "
+            "nonrim washout favors HCC. Approx LR+ 2.5; LR- 0.7."),
         "hypervascular_metastasis": E(8.0, 0.25, "PMID 12811698; PMID 42163168", "Derived from portal/delayed washout descriptions."),
         "icc": E(2.0, 0.60, "PMID 41899542", "Derived: fibrous ICC may show washout or progressive enhancement."),
         "hemangioma": E(0.10, 2.0, "PMID 26649337", "Derived: hemangioma fills in rather than washes out."),
@@ -547,7 +567,9 @@ EVIDENCE = {
             "LR+ 0.87/0.08 = 10.88; LR- 0.13/0.92 = 0.14."),
         "crc_metastasis": E(14.83, 0.12, "PMID 32506935; PMID 25609116",
             "MRI sens 89%, spec 94% for colorectal metastasis; small-equivocal-lesion cohort reported sens 100%, spec 95.2%.",
-            "Conservative meta-analysis LR used."),
+            "Conservative meta-analysis LR used.",
+            "DETECTION-LEVEL anchor (like the HCC entry): these are study-level detection "
+            "figures used as a magnitude anchor, not an isolated-sign LR."),
         "hypervascular_metastasis": E(8.0, 0.20, "PMID 42163168", "Derived: metastases lack hepatocytes and are hypointense on HBP."),
         "icc": E(5.0, 0.30, "PMID 41899542", "Derived: fibrous malignant tumor lacks hepatobiliary uptake."),
         "adenoma": E(2.58, 0.39, "PMID 40369264",
@@ -604,6 +626,21 @@ MANIFEST_HEADER = """/*
  * Hepatic mass — differential sign registry for Evidens.
  * Morphology signs are independent of imaging modality; US/CT/MRI signs are
  * technique-dependent. IDs are stable ASCII; labels are display-only English.
+ * SCOPE: adults (and hepatoblastoma for children) with a focal liver lesion.
+ * EXCLUDED: diffuse infiltrative disease, biliary hamartomas / von Meyenburg
+ * complexes and polycystic liver disease (multiple-lesion syndromes),
+ * hepatic pseudolesions (focal fat, perfusion anomalies), solitary necrotic
+ * nodule, fibrolamellar HCC, epithelioid hemangioendothelioma, angiosarcoma,
+ * undifferentiated embryonal sarcoma. Unclassifiable lesions fall to the
+ * misfit residual ("None of the above"), not a profile.
+ * DESIGN NOTES:
+ *   - Enter technique signs from ONE modality's workup: the ct_, mr_ and us_
+ *     signs are counterparts of the same observation; marking both modalities
+ *     present double counts it under the conditional-independence assumption.
+ *   - ct_target_sign and morph_daughter_cysts are named composite patterns kept
+ *     as single signs because the cited literature reports them as units.
+ *   - Priors are working weights for a mixed adult referral cohort
+ *     (PMID 31752038) and sum to 1.
  * NOT FOR CLINICAL USE.
  */
 """

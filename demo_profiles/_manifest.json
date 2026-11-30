@@ -1,112 +1,118 @@
+/*
+ * Solid renal mass — literature-anchored sign registry (demo).
+ * Canonical IDs are stable; English labels are display-only.
+ * Profile likelihood ratios are derived from published sensitivity/specificity,
+ * group frequencies, PPV/NPV, or mean enhancement indices. Each entry records
+ * its source and derivation as JSON comments, which the loader strips.
+ * SCOPE: adults with a solid renal mass on CT/MRI; simple (Bosniak I-II) cysts are
+ * out of scope and are handled by the misfit residual, not a profile.
+ * EXCLUDED: classic angiomyolipoma with macroscopic fat (diagnostic on CT),
+ * cystic nephroma / MEST, metanephric adenoma, renal metastases,
+ * collecting-duct and medullary carcinoma, hereditary syndromic tumors.
+ * DESIGN NOTES:
+ *   - washout_on_equilibrium_phase and prolonged_enhancement are retained as
+ *     inverse counterparts so contradictory input can raise the misfit residual U.
+ *   - non_round_shape_without_capsule is an acknowledged compound sign kept as one
+ *     because PMID 26663389 reports the combined phenotype; splitting it would
+ *     fabricate precision the source does not provide.
+ *   - Priors are surgical-cohort weights and sum to 1.
+ * NOT FOR CLINICAL USE.
+ */
 {
   "schema_version": 1,
-  "title": "Solid renal mass — synthetic sign registry",
-  "notes": "SYNTHETIC demo vocabulary. Canonical IDs are stable; English labels are display-only.",
+  "title": "Solid renal mass — literature-anchored sign registry",
+  "notes": "Synthetic packaging of published imaging performance data; not a validated model.",
   "signs": [
     {
       "id": "avid_corticomedullary_enhancement",
       "label": "Avid corticomedullary enhancement",
       "category": "Enhancement",
-      "definition": "Marked enhancement during the corticomedullary phase relative to renal cortex.",
+      "definition": "Marked enhancement during the corticomedullary phase (high enhancement index or iodine concentration).",
       "order": 10
     },
     {
       "id": "washout_on_equilibrium_phase",
       "label": "Washout on equilibrium phase",
       "category": "Enhancement",
-      "definition": "Decrease in attenuation from corticomedullary to equilibrium phase.",
+      "definition": "Decrease in attenuation from corticomedullary to equilibrium phase (absence of prolonged enhancement).",
       "order": 20
+    },
+    {
+      "id": "prolonged_enhancement",
+      "label": "Prolonged enhancement",
+      "category": "Enhancement",
+      "definition": "Persistent or progressive enhancement on delayed phases rather than washout.",
+      "order": 30
     },
     {
       "id": "segmental_enhancement_inversion",
       "label": "Segmental enhancement inversion",
       "category": "Enhancement",
-      "definition": "Reciprocal enhancement pattern between two segments of the mass.",
-      "order": 30
+      "definition": "Reciprocal enhancement between two segments of the mass on biphasic CT.",
+      "order": 40
     },
     {
-      "id": "spoke_wheel_enhancement",
-      "label": "Spoke-wheel enhancement pattern",
-      "category": "Enhancement",
-      "definition": "Central radiating enhancing strands with peripheral distribution.",
-      "order": 40
+      "id": "intratumoral_necrosis",
+      "label": "Intratumoral necrosis",
+      "category": "Morphology",
+      "definition": "Non-enhancing necrotic/cystic degeneration within a solid mass (distinct from a central scar).",
+      "order": 45
+    },
+    {
+      "id": "central_scar",
+      "label": "Central scar",
+      "category": "Morphology",
+      "definition": "Centrally located stellate low-attenuation or low-signal scar.",
+      "order": 50
+    },
+    {
+      "id": "capsule",
+      "label": "Capsule / pseudocapsule",
+      "category": "Morphology",
+      "definition": "Well-defined low-signal rim surrounding the lesion.",
+      "order": 60
+    },
+    {
+      "id": "non_round_shape_without_capsule",
+      "label": "Non-round shape without capsule",
+      "category": "Morphology",
+      "definition": "Irregular, non-round mass lacking a capsule on contrast-enhanced CT.",
+      "order": 70
     },
     {
       "id": "macroscopic_fat",
       "label": "Macroscopic fat",
       "category": "Morphology",
-      "definition": "Fat density/intensity within the mass visible on CT or MRI.",
-      "order": 50
-    },
-    {
-      "id": "central_necrosis",
-      "label": "Central necrosis",
-      "category": "Morphology",
-      "definition": "Central non-enhancing area of liquefactive debris.",
-      "order": 60
+      "definition": "Visible macroscopic fat (negative HU on CT / chemical-shift artefact); classic AML excluded here.",
+      "order": 80
     },
     {
       "id": "calcification",
       "label": "Calcification",
       "category": "Morphology",
       "definition": "Calcific foci within the mass on unenhanced CT.",
-      "order": 70
-    },
-    {
-      "id": "capsule",
-      "label": "Capsule",
-      "category": "Morphology",
-      "definition": "Well-defined low-signal rim surrounding the lesion.",
-      "order": 80
-    },
-    {
-      "id": "intratumoral_gas",
-      "label": "Intratumoral gas",
-      "category": "Morphology",
-      "definition": "Gas density within the mass; unexpected for a solid renal neoplasm.",
       "order": 90
     },
     {
-      "id": "hemorrhage_on_mri",
-      "label": "Hemorrhage on MRI",
+      "id": "opposed_phase_signal_drop",
+      "label": "Signal drop on opposed-phase MRI",
       "category": "MRI",
-      "definition": "Intracellular methemoglobin / susceptibility effect within the mass.",
+      "definition": "Signal loss greater than 20% on opposed-phase compared with in-phase GRE (intracytoplasmic lipid).",
       "order": 100
     },
     {
-      "id": "loss_of_signal_opposed_phase",
-      "label": "Signal loss on opposed-phase MRI",
+      "id": "low_t2_signal",
+      "label": "Low T2 signal",
       "category": "MRI",
-      "definition": "Drop of signal on opposed-phase compared with in-phase GRE imaging.",
+      "definition": "Mass predominantly hypointense relative to renal cortex on T2-weighted MRI.",
       "order": 110
     },
     {
-      "id": "high_t2_signal",
-      "label": "High T2 signal",
+      "id": "intratumoral_hemorrhage",
+      "label": "Intratumoral hemorrhage",
       "category": "MRI",
-      "definition": "Markedly hyperintense mass on heavily T2-weighted sequences.",
+      "definition": "Blood products or susceptibility effect within the mass on MRI.",
       "order": 120
-    },
-    {
-      "id": "anemia",
-      "label": "Anemia",
-      "category": "Clinical / laboratory",
-      "definition": "Low hemoglobin attributed to erythropoietin dysregulation or chronic disease.",
-      "order": 130
-    },
-    {
-      "id": "erythrocytosis",
-      "label": "Erythrocytosis",
-      "category": "Clinical / laboratory",
-      "definition": "Elevated hemoglobin/hematocrit with suspected erythropoietin production.",
-      "order": 140
-    },
-    {
-      "id": "hypertension",
-      "label": "Hypertension",
-      "category": "Clinical / laboratory",
-      "definition": "Elevated blood pressure, potentially renin-mediated.",
-      "order": 150
     }
   ]
 }

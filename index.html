@@ -16,8 +16,9 @@
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}
-  header{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:14px 24px;border-bottom:1px solid var(--line);background:var(--panel)}
-  .brand-name{display:block;font-size:17px;font-weight:650;letter-spacing:.2px;color:var(--ink-strong)}
+  header{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:12px 24px;border-bottom:1px solid var(--line);background:var(--panel)}
+  .brand-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .brand-name{font-size:17px;font-weight:650;letter-spacing:.2px;color:var(--ink-strong)}
   .brand-tag{font:10px/1 var(--mono);color:#d8bc74;vertical-align:2px;margin-left:4px}
   .brand-sub{display:block;font-size:11px;color:var(--muted);margin-top:2px}
   .header-meta{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
@@ -26,27 +27,36 @@
   .mode-chip{color:#9fb6cf}
   .notice{padding:9px 24px;background:#121820;color:#a9b7c5;font-size:11px;border-bottom:1px solid var(--line)}
   .notice strong{color:#d8bc74;font-weight:600}
-  #app{display:grid;grid-template-columns:minmax(320px,360px) minmax(0,1fr);gap:18px;padding:18px 24px 36px;max-width:1600px;margin:0 auto;align-items:start}
-  @media(max-width:900px){#app{grid-template-columns:1fr;padding:14px}}
-  .panel{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:14px 16px;margin-bottom:14px}
-  .panel h2{margin:0 0 12px;font-size:13px;font-weight:600;color:var(--ink-strong);display:flex;align-items:center;gap:9px;text-transform:none;letter-spacing:0}
-  .step{font:10px/1 var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:4px 5px;min-width:26px;text-align:center}
-  #drop{border:1px solid var(--line);border-radius:4px;padding:13px 14px;cursor:pointer;background:var(--panel-alt);display:flex;align-items:center;gap:12px;transition:border-color .12s,background .12s}
-  #drop::before{content:"ZIP";font:10px/1 var(--mono);letter-spacing:.08em;color:var(--accent);border:1px solid var(--accent-deep);background:#101d2b;padding:6px 6px;border-radius:3px;flex:0 0 auto}
-  #drop:hover,#drop.over{border-color:var(--accent);background:#101b26}
-  #drop strong{display:block;font-size:12px;font-weight:600;color:var(--ink-strong)}
-  #drop span{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+  #app{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:16px 24px 36px;max-width:1600px;margin:0 auto;align-items:start}
+  .split-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:14px 16px}
+  .panel h2{margin:0 0 12px;font-size:13px;font-weight:600;color:var(--ink-strong);display:flex;align-items:center;gap:9px;text-transform:none;letter-spacing:0;cursor:pointer}
+  .panel h2:hover{color:var(--accent)}
+  .panel h2 .chev{font:10px/1 var(--mono);min-width:10px;text-align:center;opacity:.55;transition:transform .15s}
+  .panel.collapsed h2 .chev{transform:rotate(-90deg)}
+  .panel.collapsed > :not(h2){display:none}
+  .panel.collapsed{border-bottom-left-radius:0;border-bottom-right-radius:0;padding-bottom:6px;margin-bottom:6px}
+  .workbench-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .workbench-head h2{margin:0}
+  #drop{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:4px;padding:7px 10px;cursor:pointer;background:#16212c;transition:border-color .12s,background .12s;font:12px/1.2 inherit}
+  #drop::before{content:"ZIP";font:9px/1 var(--mono);letter-spacing:.06em;color:var(--accent);border:1px solid var(--accent-deep);background:#101d2b;padding:4px 5px;border-radius:3px}
+  #drop:hover,#drop.over{border-color:var(--accent);background:#1b2a37}
+  #drop strong{font-size:12px;font-weight:600;color:var(--ink-strong)}
+  #drop span{display:none}
   #file{display:none}
-  .validation-summary{font:11px/1.3 var(--mono);color:var(--muted);margin-bottom:8px;padding:6px 8px;background:#0d1319;border:1px solid var(--line-soft);border-radius:3px}
+  .validation-summary{font:11px/1.3 var(--mono);color:var(--muted);padding:5px 8px;background:#0d1319;border:1px solid var(--line-soft);border-radius:3px}
+  .validation-details{grid-column:1/-1;margin-top:2px;border-top:1px solid var(--line-soft);padding-top:8px}
+  .validation-details summary{display:inline-block;margin-bottom:6px}
+  .validation-details .report{max-height:150px}
   .report{max-height:210px;overflow:auto;font:11px/1.55 var(--mono)}
   .report div{padding:3px 0;border-bottom:1px solid var(--line-soft);word-break:break-word}
   .err{color:var(--bad)} .wrn{color:var(--warn)} .inf{color:var(--muted)} .ok{color:var(--good)}
-  .controls{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;align-items:end}
+  .controls{display:grid;grid-template-columns:minmax(180px,1fr) minmax(180px,1fr) auto;gap:12px 14px;align-items:end;margin-top:12px;padding-top:12px;border-top:1px solid var(--line-soft)}
   .control{display:grid;gap:5px;min-width:0}
   .control label{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
   .control output{font:11px/1 var(--mono);color:var(--ink-strong)}
   .control small{font-size:10px;color:#6f8294;line-height:1.3}
-  .control-actions{grid-column:1/-1;display:flex;gap:8px;border-top:1px solid var(--line-soft);padding-top:12px}
+  .control-actions{display:flex;gap:8px}
   input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;background:#26333f;border-radius:2px;outline:none;margin:6px 0}
   input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:13px;height:13px;border-radius:50%;background:var(--accent);border:2px solid #0d1319;cursor:pointer}
   input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid #0d1319;cursor:pointer}
@@ -57,7 +67,10 @@
   .field-label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}
   #filter{width:100%;background:#0d1319;border:1px solid var(--line);color:var(--ink);border-radius:4px;padding:8px 10px;font-size:12px}
   #filter::placeholder{color:#657687}
-  .cat{margin:12px 0 5px;padding-bottom:4px;border-bottom:1px solid var(--line-soft);font:10px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#7790a8}
+  .cat{margin:12px 0 5px;padding-bottom:4px;border-bottom:1px solid var(--line-soft);font:10px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#7790a8;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+  .cat .chev{font:10px/1 var(--mono);min-width:10px;text-align:center;opacity:.55}
+  .cat-group.collapsed .cat .chev{transform:rotate(-90deg)}
+  .cat-group.collapsed .sign-row{display:none}
   .cat-group+.cat-group{margin-top:8px}
   .sign-row{display:grid;grid-template-columns:minmax(0,1fr) 78px 64px 28px;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line-soft)}
   .sign-copy{display:flex;align-items:baseline;gap:6px;min-width:0;overflow:hidden}
@@ -102,7 +115,9 @@
   .plot-toolbar .btn{border:0;background:transparent;padding:6px 10px;border-radius:3px;color:var(--muted)}
   .plot-toolbar .btn:hover{background:#172330;color:var(--ink)}
   .plot-toolbar .btn.active{background:#20364f;color:#dfeeff}
-  #plot svg{width:100%;height:auto;display:block;background:#0d141b;border:1px solid var(--line);border-radius:4px}
+  .plot-stage{width:100%;max-width:900px;max-height:440px;overflow:hidden;position:relative;margin:0 auto;background:#0d141b;border:1px solid var(--line);border-radius:4px;touch-action:none}
+  .plot-stage svg{width:auto;height:auto;max-width:100%;max-height:100%;display:block;background:#0d141b;border:0;border-radius:0}
+  .plot-zoom{display:flex;align-items:center;gap:6px;margin-bottom:8px}
   #plot .grid{stroke:#26313c;stroke-width:1;stroke-dasharray:3 3}
   #plot .axis{stroke:var(--line);stroke-width:1}
   #plot .tick{font-size:10px;fill:var(--muted)}
@@ -119,8 +134,9 @@
   .heat td.sign{text-align:left;color:var(--muted);white-space:nowrap}
   .heat th{color:var(--muted);font-size:10px;max-width:92px;white-space:normal}
   #print-sheet{display:none}
-  @media(max-width:1180px){#app{grid-template-columns:minmax(300px,330px) minmax(0,1fr);padding:14px;gap:14px}}
-  @media(max-width:900px){#app{grid-template-columns:1fr;padding:12px}header{padding:12px;gap:12px}.header-meta{align-items:flex-start}}
+  @media(max-width:1100px){.controls{grid-template-columns:1fr 1fr}.control-actions{grid-column:1/-1}}
+  @media(max-width:900px){#app{padding:12px}.split-grid{grid-template-columns:1fr}header{padding:12px;gap:12px;flex-wrap:wrap}.header-meta{justify-content:flex-start;align-items:flex-start}#bundle{max-width:220px}}
+  @media(max-width:620px){.controls{grid-template-columns:1fr}.control-actions{grid-column:1}}
   @media print{
     body{background:#fff;color:#000;font:11px/1.35 Consolas,monospace}
     header,.notice,#app{display:none !important}
@@ -131,7 +147,11 @@
 <body>
 <header>
   <div class="brand">
-    <span class="brand-name">Evidens <span class="brand-tag">(prototype)</span></span>
+    <div class="brand-line">
+      <span class="brand-name">Evidens <span class="brand-tag">(prototype)</span></span>
+      <div id="drop" role="button" tabindex="0" aria-label="Load bundle ZIP" title="Choose a bundle ZIP or drop one here"><strong>Load bundle</strong><span>or drop a ZIP here</span></div>
+      <input id="file" type="file" accept=".zip,application/zip">
+    </div>
     <span class="brand-sub">Differential Evidence Engine</span>
   </div>
   <div class="header-meta">
@@ -142,68 +162,57 @@
 <div class="notice"><strong>Prototype notice.</strong> Priors and likelihood ratios are user-supplied and unvalidated. Conditional independence between signs is assumed. Outputs are relative support, not clinical probabilities.</div>
 
 <div id="app">
-  <div>
-    <section class="panel">
-      <h2><span class="step">01</span>Load bundle</h2>
-      <div id="drop" role="button" tabindex="0"><strong>Choose a bundle ZIP</strong><span>or drop it here · requires <code>_manifest.json</code> + one profile per diagnosis</span></div>
-      <input id="file" type="file" accept=".zip,application/zip">
-    </section>
-
-    <section class="panel">
-      <h2><span class="step">02</span>Validation</h2>
-      <div id="validation-summary" class="validation-summary">No bundle loaded</div>
-      <div id="report" class="report"><div class="inf">No bundle loaded.</div></div>
-    </section>
-
-    <section class="panel">
-      <h2><span class="step">03</span>Parameters</h2>
-      <div class="controls">
-        <div class="control">
-          <label for="gamma">Residual gain γ <output id="gammaOut">0.50</output></label>
-          <input id="gamma" type="range" min="0" max="2" step="0.05" value="0.5">
-          <small>How strongly contradictions increase misfit support.</small>
-        </div>
-        <div class="control">
-          <label for="prior0">Residual prior₀ <output id="prior0Out">0.050</output></label>
-          <input id="prior0" type="range" min="-3" max="3" step="0.1" value="-1.3">
-          <small>Log₁₀ baseline for “none of the above”.</small>
-        </div>
-        <div class="control-actions">
-          <button class="btn" id="reset">Reset signs</button>
-          <button class="btn" id="print">Print audit</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel">
-      <h2><span class="step">04</span>Observations</h2>
+  <div class="split-grid">
+    <section class="panel observations" id="panel-observations">
+      <h2><span class="chev">▾</span>Observations</h2>
       <label class="field-label" for="filter">Find a sign</label>
       <input id="filter" type="text" placeholder="Filter by label or sign ID…">
       <div class="tri-legend"><span><b>+</b> present</span><span><b>?</b> unknown</span><span><b>−</b> absent</span><span><b>α</b> weight</span></div>
       <div id="matrix"><p class="inf">Load a ZIP to build the sign matrix.</p></div>
     </section>
-  </div>
 
-  <div>
-    <section class="panel">
-      <h2>Evidence map</h2>
-      <div class="plotbar-row">
-        <span class="plotbar-label">View</span>
-        <div id="plotbar" class="plot-toolbar">
-          <button class="btn active" data-plot-mode="tree" aria-pressed="true">Evidence tree</button>
-          <button class="btn" data-plot-mode="tree3d" aria-pressed="false">3D tree</button>
-          <button class="btn" data-plot-mode="embed" aria-pressed="false">3D embedding</button>
-          <button class="btn" data-plot-mode="heat" aria-pressed="false">Δ contribution map</button>
-        </div>
-      </div>
-      <div id="plot"><p class="inf">Load a ZIP to build the evidence map.</p></div>
-    </section>
-
-    <section class="panel">
-      <h2>Ranked differential</h2>
+    <section class="panel results-panel" id="panel-results">
+      <h2><span class="chev">▾</span>Ranked differential</h2>
       <div id="results"><p class="inf">No results yet.</p></div>
     </section>
   </div>
+
+  <section class="panel workbench">
+    <div class="workbench-head">
+      <h2>Evidence map</h2>
+      <div id="validation-summary" class="validation-summary">No bundle loaded</div>
+    </div>
+    <div class="plotbar-row">
+      <span class="plotbar-label">View</span>
+      <div id="plotbar" class="plot-toolbar">
+        <button class="btn active" data-plot-mode="tree" aria-pressed="true">Evidence tree</button>
+        <button class="btn" data-plot-mode="tree3d" aria-pressed="false">3D tree</button>
+        <button class="btn" data-plot-mode="embed" aria-pressed="false">3D embedding</button>
+        <button class="btn" data-plot-mode="heat" aria-pressed="false">Δ contribution map</button>
+      </div>
+    </div>
+    <div id="plot"><p class="inf">Load a ZIP to build the evidence map.</p></div>
+    <div class="controls">
+      <div class="control">
+        <label for="gamma">Residual gain γ <output id="gammaOut">0.50</output></label>
+        <input id="gamma" type="range" min="0" max="2" step="0.05" value="0.5">
+        <small>How strongly contradictions increase misfit support.</small>
+      </div>
+      <div class="control">
+        <label for="prior0">Residual prior₀ <output id="prior0Out">0.050</output></label>
+        <input id="prior0" type="range" min="-3" max="3" step="0.1" value="-1.3">
+        <small>Log₁₀ baseline for “none of the above”.</small>
+      </div>
+      <div class="control-actions">
+        <button class="btn" id="reset">Reset signs</button>
+        <button class="btn" id="print">Print audit</button>
+      </div>
+      <details class="validation-details">
+        <summary>Validation report</summary>
+        <div id="report" class="report"><div class="inf">No bundle loaded.</div></div>
+      </details>
+    </div>
+  </section>
 </div>
 
 <div id="print-sheet"></div>
@@ -220,7 +229,10 @@ const S = {
   profiles: [], signIndex: new Map(), referenced: new Set(),
   errors: [], warnings: [], infos: [],
   obs: new Map(), gamma: 0.5, prior0: Math.pow(10,-1.3), filter: "", last: null,
-  plotMode: "tree"
+  plotMode: "tree",
+  treeZoom: {scale:1, tx:0, ty:0, min:0.2, max:3},
+  collapsed: new Set(),
+  collapsedCats: new Set()
 };
 
 /* ---------------- utilities ---------------- */
@@ -438,7 +450,8 @@ function renderMatrix(){
   for(const sg of list){ const c=sg.category||"Uncategorized"; if(!groups.has(c)) groups.set(c,[]); groups.get(c).push(sg); }
   let html="";
   for(const [cat,sgs] of groups){
-    html+=`<div class="cat-group"><h3 class="cat">${esc(cat)}</h3>`;
+    const collapsed=S.collapsedCats.has(cat);
+    html+=`<div class="cat-group${collapsed?" collapsed":""}" data-cat="${esc(cat)}"><h3 class="cat"><span class="chev">▾</span>${esc(cat)}</h3>`;
     for(const sg of sgs){
       const o=obs(sg.id);
       const def=esc(sg.definition||sg.id);
@@ -462,12 +475,14 @@ function applyFilter(){
   const q=S.filter.trim().toLowerCase();
   for(const g of document.querySelectorAll(".cat-group")){
     let visible=0;
+    const collapsed=g.classList.contains("collapsed");
     for(const r of g.querySelectorAll(".sign-row")){
       const sg=S.signIndex.get(r.dataset.sign);
       const hit=!q||sg.label.toLowerCase().includes(q)||sg.id.toLowerCase().includes(q);
-      r.style.display=hit?"":"none"; if(hit) visible++;
+      const show=hit&&!collapsed;
+      r.style.display=show?"":"none"; if(show) visible++;
     }
-    g.style.display=visible?"":"none";
+    g.style.display=(collapsed||visible>0)?"":"none";
   }
 }
 function updateRow(row){
@@ -580,7 +595,8 @@ function renderPlot(){
     if(on) b.classList.add("active"); else b.classList.remove("active");
     b.setAttribute("aria-pressed", String(on));
   }
-  if(S.plotMode==="tree3d" || S.plotMode==="embed"){ wireTree3D(); drawTree3D(); }
+  if(S.plotMode==="tree"){ wireTree2D(); }
+  else if(S.plotMode==="tree3d" || S.plotMode==="embed"){ wireTree3D(); drawTree3D(); }
   else { V3.auto=false; V3.raf=null; }
 }
 function plotYTicks(min,max){
@@ -600,8 +616,9 @@ function renderTree(){
   const sy=y=>m.t+(yMax-y)/(yMax-yMin)*ph;
   const ox=sx(0), oy=sy(0);
 
-  let h=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Evidence tree: diagnosis branches in balance-strength space">`;
-  h+=`<defs><marker id="ev-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"></path></marker></defs>`;
+  const z=S.treeZoom;
+  let h=`<div class="plot-stage"><div class="plot-zoom"><button class="btn" id="tree-fit" type="button">Fit</button><button class="btn" id="tree-out" type="button">−</button><span id="tree-scale">${(z.scale*100).toFixed(0)}%</span><button class="btn" id="tree-in" type="button">+</button></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Evidence tree: diagnosis branches in balance-strength space">`;
+  h+=`<defs><marker id="ev-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"></path></marker></defs><g transform="translate(${z.tx},${z.ty}) scale(${z.scale})">`;
   h+=`<rect x="${m.l}" y="${m.t}" width="${pw}" height="${ph}" fill="#101820" stroke="#2b3743"/>`;
   for(const x of [-1,-0.5,0,0.5,1]){
     const px=sx(x);
@@ -643,9 +660,61 @@ function renderTree(){
     const metric=p.kind==="res"?`misfit U ${p.row.U.toFixed(2)}`:`E ${p.E===null?"n/a":signed(p.E)}`;
     h+=`<text class="node-label" x="${lx.toFixed(2)}" y="${ly.toFixed(2)}" text-anchor="${anchor}"><tspan>${esc(p.name)}</tspan><tspan class="caption" x="${lx.toFixed(2)}" dy="13">${pct(p.posterior)} · ${metric}</tspan></text>`;
   }
-  h+=`</svg>`;
-  h+=`<p class="sign-def">Branches start at the no-evidence state. Vertical position = net log-likelihood shift; horizontal position = balance of evidence; node area = relative support. Purple diamond is the misfit residual (misfit axis, not E).</p>`;
+  h+=`</g></svg>`;
+  h+=`<p class="sign-def">Branches start at the no-evidence state. Vertical position = net log-likelihood shift; horizontal position = balance of evidence; node area = relative support. Purple diamond is the misfit residual (misfit axis, not E).</p></div>`;
   return h;
+}
+
+/* ---------------- 2D evidence tree zoom/pan ---------------- */
+// Deterministic viewport transform over the fixed SVG coordinate system.
+// Scores, coordinates, and the print audit are unaffected.
+function wireTree2D(){
+  const plot=document.getElementById("plot");
+  if(!plot) return;
+  const svg=plot.querySelector("svg");
+  if(!svg) return;
+  const btnIn=plot.querySelector("#tree-in"), btnOut=plot.querySelector("#tree-out"), btnFit=plot.querySelector("#tree-fit");
+  const scaleLabel=document.getElementById("tree-scale");
+  const z=S.treeZoom;
+  const clamp=v=>Math.min(z.max,Math.max(z.min,v));
+  const apply=()=>{
+    const g=svg.querySelector("g");
+    if(g) g.setAttribute("transform",`translate(${z.tx.toFixed(2)},${z.ty.toFixed(2)}) scale(${z.scale.toFixed(4)})`);
+    if(scaleLabel) scaleLabel.textContent=(z.scale*100).toFixed(0)+"%";
+  };
+  const toSVG=(e)=>{
+    const pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY;
+    return pt.matrixTransform(svg.getScreenCTM().inverse());
+  };
+  const zoomAt=(factor,px,py)=>{
+    const before={x:z.tx,y:z.ty,s:z.scale};
+    let s=clamp(z.scale*factor);
+    // Keep the pointer point fixed in world space: new translation so that
+    // the world point under the pointer stays under the pointer after zoom.
+    const worldX=(px-z.tx)/z.scale, worldY=(py-z.ty)/z.scale;
+    z.tx=px-worldX*s; z.ty=py-worldY*s; z.scale=s;
+    apply();
+  };
+  svg.addEventListener("wheel",e=>{
+    e.preventDefault();
+    const delta=-Math.sign(e.deltaY);
+    if(delta===0) return;
+    const p=toSVG(e);
+    zoomAt(delta>0?1.15:1/1.15,p.x,p.y);
+  },{passive:false});
+  let dragging=false, dragStart={x:0,y:0}, zoomStart={tx:0,ty:0};
+  const startDrag=e=>{ if(e.button!==0) return; dragging=true; const p=toSVG(e); dragStart.x=p.x; dragStart.y=p.y; zoomStart.tx=z.tx; zoomStart.ty=z.ty; svg.style.cursor="grabbing"; };
+  const moveDrag=e=>{ if(!dragging) return; const p=toSVG(e); z.tx=zoomStart.tx+(p.x-dragStart.x)*z.scale; z.ty=zoomStart.ty+(p.y-dragStart.y)*z.scale; apply(); };
+  const endDrag=()=>{ dragging=false; svg.style.cursor="grab"; };
+  svg.addEventListener("mousedown",startDrag);
+  window.addEventListener("mousemove",moveDrag);
+  window.addEventListener("mouseup",endDrag);
+  svg.addEventListener("mouseleave",endDrag);
+  if(btnIn) btnIn.addEventListener("click",()=>{ const r=svg.getBoundingClientRect(); zoomAt(1.25,r.width/2,r.height/2); });
+  if(btnOut) btnOut.addEventListener("click",()=>{ const r=svg.getBoundingClientRect(); zoomAt(1/1.25,r.width/2,r.height/2); });
+  if(btnFit) btnFit.addEventListener("click",()=>{ z.scale=1; z.tx=0; z.ty=0; apply(); });
+  svg.style.cursor="grab";
+  apply();
 }
 
 /* ---------------- optional 3D evidence tree ---------------- */
@@ -1126,6 +1195,7 @@ document.getElementById("reset").addEventListener("click",()=>{
 document.getElementById("print").addEventListener("click",()=>{renderPrint();window.print();});
 
 document.getElementById("matrix").addEventListener("click",e=>{
+  const cat=e.target.closest("h3.cat"); if(cat) return toggleCat(cat.closest(".cat-group").dataset.cat);
   const b=e.target.closest(".tri button"); if(!b) return;
   const row=b.closest(".sign-row"), id=row.dataset.sign, st=Number(b.dataset.state);
   const o=obs(id); S.obs.set(id,{state:o.state===st?0:st,alpha:o.alpha});
@@ -1137,6 +1207,24 @@ document.getElementById("matrix").addEventListener("input",e=>{
   S.obs.set(id,{state:o.state,alpha:parseFloat(e.target.value)});
   row.querySelector(".alpha-val").textContent=o.alpha.toFixed(2);
   recompute();
+});
+
+function togglePanel(id){
+  const el=document.getElementById(id);
+  if(!el) return;
+  if(S.collapsed.has(id)){ S.collapsed.delete(id); el.classList.remove("collapsed"); }
+  else { S.collapsed.add(id); el.classList.add("collapsed"); }
+}
+function toggleCat(cat){
+  const el=document.querySelector(`.cat-group[data-cat="${esc(cat)}"]`);
+  if(!el) return;
+  if(S.collapsedCats.has(cat)){ S.collapsedCats.delete(cat); el.classList.remove("collapsed"); }
+  else { S.collapsedCats.add(cat); el.classList.add("collapsed"); }
+  applyFilter();
+}
+for(const h of document.querySelectorAll("#app .panel h2")) h.addEventListener("click",e=>{
+  if(e.target.closest("button,.tri,input,select,summary,details")) return;
+  togglePanel(h.closest(".panel").id);
 });
 </script>
 </body>

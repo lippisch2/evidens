@@ -33,8 +33,8 @@
     // Derived: larger metastases may outgrow their blood supply.
     "morph_necrosis": {"lr_pos": 2.0, "lr_neg": 0.6, "source": "PMID 32506935", "definition": "Central necrosis, liquefaction, or debris is present."},
     // morph_intralesional_gas — Gas is present within the lesion.
-    // No discriminative literature located; neutral LR 1/1 assumption.
-    "morph_intralesional_gas": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Gas is present within the lesion."},
+    // RECALIBRATED (review): was neutral 1/1; gas in an UNTREATED lesion is essentially abscess. Treated metastases may contain gas, but treatment context is not encoded as a sign.
+    "morph_intralesional_gas": {"lr_pos": 0.1, "lr_neg": 1.2, "source": "general imaging review (derived)", "definition": "Gas is present within the lesion."},
     // morph_central_scar — A central scar is present.
     // No discriminative literature located; neutral LR 1/1 assumption.
     "morph_central_scar": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "A central scar is present."},
@@ -113,12 +113,13 @@
     // No discriminative literature located; neutral LR 1/1 assumption.
     "mr_arterial_hyperenhancement": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Arterial-phase MRI shows enhancement greater than liver."},
     // mr_washout — Portal venous or delayed MRI shows washout relative to liver.
-    // MRI for colorectal liver metastasis: per-lesion sens 89%, per-patient spec 94%.
-    // LR+ 0.89/0.06 = 14.83; LR- 0.11/0.94 = 0.12.
-    "mr_washout": {"lr_pos": 14.83, "lr_neg": 0.12, "source": "PMID 32506935", "definition": "Portal venous or delayed MRI shows washout relative to liver."},
+    // RECALIBRATED (review): the cited per-lesion sens 89% / per-patient spec 94% describe MRI DETECTION of CRLM, not the washout sign; using them as a sign-level LR inflated LR+ to 14.83.
+    // Derived conservative magnitude: CRLM washout is typically rim-type; nonrim washout favors HCC. Approx LR+ 2.5; LR- 0.7.
+    "mr_washout": {"lr_pos": 2.5, "lr_neg": 0.7, "source": "PMID 32506935", "definition": "Portal venous or delayed MRI shows washout relative to liver."},
     // mr_hbp_hypointense — Lesion is hypointense relative to liver on hepatobiliary-phase MRI.
     // MRI sens 89%, spec 94% for colorectal metastasis; small-equivocal-lesion cohort reported sens 100%, spec 95.2%.
     // Conservative meta-analysis LR used.
+    // DETECTION-LEVEL anchor (like the HCC entry): these are study-level detection figures used as a magnitude anchor, not an isolated-sign LR.
     "mr_hbp_hypointense": {"lr_pos": 14.83, "lr_neg": 0.12, "source": "PMID 32506935; PMID 25609116", "definition": "Lesion is hypointense relative to liver on hepatobiliary-phase MRI."},
     // mr_hbp_isohyperintense — Lesion is iso- or hyperintense relative to liver on hepatobiliary-phase MRI.
     // Derived: metastases lack hepatocytes.

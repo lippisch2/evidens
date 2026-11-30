@@ -34,8 +34,8 @@
     // No discriminative literature located; neutral LR 1/1 assumption.
     "morph_necrosis": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Central necrosis, liquefaction, or debris is present."},
     // morph_intralesional_gas — Gas is present within the lesion.
-    // No discriminative literature located; neutral LR 1/1 assumption.
-    "morph_intralesional_gas": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "Gas is present within the lesion."},
+    // RECALIBRATED (review): was neutral 1/1; gas suggests infection, not an uncomplicated cystic neoplasm.
+    "morph_intralesional_gas": {"lr_pos": 0.1, "lr_neg": 1.2, "source": "general imaging review (derived)", "definition": "Gas is present within the lesion."},
     // morph_central_scar — A central scar is present.
     // No discriminative literature located; neutral LR 1/1 assumption.
     "morph_central_scar": {"lr_pos": 1, "lr_neg": 1, "source": "neutral default (no discriminative evidence located)", "definition": "A central scar is present."},
