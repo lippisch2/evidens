@@ -4,13 +4,58 @@ A zero-backend, single-file HTML/JS tool that scores **any user-supplied differe
 diagnosis bundle** against a case observation vector. Scoring is deterministic: no AI,
 no free-text sign matching, no server, no hidden model weights.
 
-The shipped bundles are a solid-renal-mass example (`demo_profiles.zip`) and a hepatic-mass
-example (`hepatic_mass.zip` / `hepatic_mass_skeleton.zip`), but the engine and schema are
-domain-agnostic. To author a bundle for another topic, follow [`Dk_guide.md`](Dk_guide.md).
+The shipped bundles are a solid-renal-mass example (`demo_profiles.zip`), a hepatic-mass
+example (`hepatic_mass.zip` / `hepatic_mass_skeleton.zip`), an adrenal-incidentaloma
+example (`adrenal_incidentaloma.zip`), and a diffuse-parenchymal-lung-disease example
+(`pid_interstitial.zip`). The engine and schema are domain-agnostic — to author a bundle
+for another topic, follow [`Dk_guide.md`](Dk_guide.md).
 
 > **Research / decision-support prototype only.** Conditional independence between signs
 > is assumed. Outputs are normalized *relative support*, not clinical probabilities.
-> The demo bundle is not a validated model and must not be used for patient care.
+> The demo bundles are not validated models and must not be used for patient care.
+
+## Principle
+
+Evidens treats every candidate diagnosis as a separate Bayesian hypothesis. For each
+observed sign `i` it looks up the sign's positive/negative likelihood ratio for that
+diagnosis (`lr_pos` / `lr_neg`), converts them to log-space, applies the user-set
+confidence weight `αᵢ`, and accumulates the evidence shift:
+
+```
+Δ'ₖᵢ = αᵢ · log(LRₖᵢ)      # LR+ if sign present, LR− if absent
+Sₖ   = log(prior_probₖ) + Σ Δ'ₖᵢ
+```
+
+Relative support is then the softmax over all diagnosis scores plus a residual
+hypothesis ("None of the above") that captures findings no top-3 diagnosis can explain:
+
+```
+S₀ = log(prior₀) + γ · U        # U = misfit, γ = residual gain
+```
+
+The result is fully auditable: every `Δ'` contribution carries its source citation,
+the print sheet records all coordinates and validation messages, and nothing is
+learned or fit — the math is the same on every run.
+
+### What you see
+
+- **Observations matrix** — collapsible sign categories (morphology first, then
+  modality-specific `us` / `ct` / `mri` signs for radiologic bundles), tri-state
+  `+` / `?` / `−` buttons, per-sign `α` weight slider, live filter.
+- **Ranked differential** — every diagnosis with relative support, `E` evidence
+  balance, and an expandable evidence breakdown showing each sign's contribution
+  and source.
+- **Evidence map** — four live views: 2D Evidence tree (zoomable, panable), 3D
+  tree (`z = log(prior)`), 3D embedding (classical MDS over the Δ matrix), and
+  Δ contribution heatmap. All render on a dependency-free canvas/SVG — no WebGL,
+  no Three.js, no CDN for the plots.
+- **Print audit** — browser print/screenshot as the export artifact.
+
+![Dashboard: observations matrix (left) and ranked differential (right)](docs/screenshots/hepatic-tree.png)
+
+![Evidence map — 3D tree](docs/screenshots/hepatic-tree3d.png)
+
+![Evidence map — 3D embedding](docs/screenshots/hepatic-embed.png)
 
 ## Run
 
